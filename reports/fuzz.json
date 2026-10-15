@@ -1,0 +1,42 @@
+[
+  {
+    "method": "exact",
+    "cases": 300,
+    "failures": 0,
+    "optimal": 300,
+    "maxGap": 0,
+    "meanGapAmongValid": 0
+  },
+  {
+    "method": "dp",
+    "cases": 300,
+    "failures": 0,
+    "optimal": 300,
+    "maxGap": 0,
+    "meanGapAmongValid": 0
+  },
+  {
+    "method": "auto",
+    "cases": 300,
+    "failures": 0,
+    "optimal": 300,
+    "maxGap": 0,
+    "meanGapAmongValid": 0
+  },
+  {
+    "method": "greedy",
+    "cases": 300,
+    "failures": 0,
+    "optimal": 290,
+    "maxGap": 3.757142857142857,
+    "meanGapAmongValid": 0.022280419475137682
+  },
+  {
+    "method": "dual",
+    "cases": 300,
+    "failures": 0,
+    "optimal": 293,
+    "maxGap": 1.0108695652173914,
+    "meanGapAmongValid": 0.007182646686005859
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v24.11.1",
+    "milliseconds": 1000
+  },
+  "rows": [
+    {
+      "kind": "mixed",
+      "seed": 1,
+      "n": 100000,
+      "method": "auto",
+      "elapsedMs": 1759.4572000000003,
+      "valid": true,
+      "cost": "61951134",
+      "error": null
+    },
+    {
+      "kind": "space",
+      "seed": 1,
+      "n": 100000,
+      "method": "auto",
+      "elapsedMs": 1441.2965000000004,
+      "valid": true,
+      "cost": "61951134",
+      "error": null
+    },
+    {
+      "kind": "time",
+      "seed": 1,
+      "n": 100000,
+      "method": "auto",
+      "elapsedMs": 1871.0679999999993,
+      "valid": true,
+      "cost": "61951134",
+      "error": null
+    },
+    {
+      "kind": "loose",
+      "seed": 1,
+      "n": 100000,
+      "method": "auto",
+      "elapsedMs": 1511.745899999998,
+      "valid": true,
+      "cost": "61951134",
+      "error": null
+    },
+    {
+      "kind": "ties",
+      "seed": 1,
+      "n": 100000,
+      "method": "auto",
+      "elapsedMs": 2387.9711000000025,
+      "valid": true,
+      "cost": "0",
+      "error": null
+    },
+    {
+      "kind": "tight",
+      "seed": 1,
+      "n": 100000,
+      "method": "auto",
+      "elapsedMs": 2507.9288000000015,
+      "valid": true,
+      "cost": "149498402",
+      "error": null
+    },
+    {
+      "kind": "coupled",
+      "seed": 1,
+      "n": 100000,
+      "method": "auto",
+      "elapsedMs": 2343.0664000000033,
+      "valid": false,
+      "cost": null,
+      "error": "Error: ERROR: NO_FEASIBLE_SOLUTION_FOUND case 1 (search incomplete is not proof of infeasibility)\r\n"
+    }
+  ]
+}

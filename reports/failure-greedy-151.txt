@@ -1,0 +1,1 @@
+Error: ERROR: NO_FEASIBLE_SOLUTION_FOUND case 1 (search incomplete is not proof of infeasibility)
