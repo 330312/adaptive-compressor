@@ -1,0 +1,3862 @@
+{
+  "complete": true,
+  "sourceSha256": "d110d8e5a6300a8af6f1c5033d338f59717615c1c744cf75a41d932c1fc3ede0",
+  "args": [
+    "--stats"
+  ],
+  "files": [
+    {
+      "relative": "checks/A-auto-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "18968709060",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "189687090600000"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "18181769429",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "181817694290000"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 26.2,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-A-auto-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "189687090600000",
+            "size": "18968709060",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "181817694290000",
+            "size": "18181769429",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/A-auto-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "18420955085",
+          "budget": "9011618574",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 1,
+          "witnessCost": "146306717574024"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "16870460600",
+          "budget": "8553674994",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 2,
+          "witnessCost": "119719650144595"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 31,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-A-auto-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "119934271645206",
+            "size": "10214159644",
+            "time": "8801991978",
+            "restore": "4018122",
+            "capacitySlack": "8206795441",
+            "timeSlack": "209626596"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "101944361243174",
+            "size": "8564258084",
+            "time": "8159908170",
+            "restore": "3703136",
+            "capacitySlack": "8306202516",
+            "timeSlack": "393766824"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/A-balanced-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "18968709060",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "189687090600000"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "18181769429",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "181817694290000"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 27.3,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-A-balanced-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "189687090600000",
+            "size": "18968709060",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "181817694290000",
+            "size": "18181769429",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/A-balanced-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "12909881533",
+          "budget": "5992838145",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 5,
+          "witnessCost": "147458882919613"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "10563000466",
+          "budget": "6738009612",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 3,
+          "witnessCost": "121171320625456"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 34.7,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-A-balanced-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "147458882919613",
+            "size": "12909881533",
+            "time": "5992838145",
+            "restore": "3276264",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "121171320625456",
+            "size": "10563000466",
+            "time": "6738009612",
+            "restore": "3872533",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/A-extreme-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "8241332418",
+          "budget": "9529980936",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "96791692613489"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "6867330020",
+          "budget": "9512668508",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "91057909040484"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 27.8,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-A-extreme-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "96791692613489",
+            "size": "8241332418",
+            "time": "9529980936",
+            "restore": "3743341",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "91057909040484",
+            "size": "6867330020",
+            "time": "9512668508",
+            "restore": "3064195",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/A-ties-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "18968709060",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "0"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "18181769429",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "0"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 28.7,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-A-ties-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "18968709060",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "18181769429",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/A-ties-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "12991541240",
+          "budget": "5911178438",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 7,
+          "witnessCost": "0"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "10446382758",
+          "budget": "6854627320",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 3,
+          "witnessCost": "0"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 28.9,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-A-ties-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "12991541240",
+            "time": "5911178438",
+            "restore": "3701092",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "10446382758",
+            "time": "6854627320",
+            "restore": "4851450",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/B-auto-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "18970605930",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "189687090600000"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "18183587605",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "181817694290000"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 33.5,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-B-auto-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "189687090600000",
+            "size": "18968709060",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "1896870",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "181817694290000",
+            "size": "18181769429",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "1818176",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/B-auto-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "13007960954",
+          "budget": "9011618574",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 1,
+          "witnessCost": "146306717574024"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "10385141766",
+          "budget": "8553674994",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 2,
+          "witnessCost": "119719650144595"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 32.8,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-B-auto-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "119934271645206",
+            "size": "10214159644",
+            "time": "8801991978",
+            "restore": "4018122",
+            "capacitySlack": "2793801310",
+            "timeSlack": "209626596"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "101944361243174",
+            "size": "8564258084",
+            "time": "8159908170",
+            "restore": "3703136",
+            "capacitySlack": "1820883682",
+            "timeSlack": "393766824"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/B-balanced-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "18968709060",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "189687090600000"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "18181769429",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "181817694290000"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 28.3,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-B-balanced-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "189687090600000",
+            "size": "18968709060",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "181817694290000",
+            "size": "18181769429",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/B-balanced-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "12909881533",
+          "budget": "5992838145",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 5,
+          "witnessCost": "147458882919613"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "10563000466",
+          "budget": "6738009612",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 3,
+          "witnessCost": "121171320625456"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 32,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-B-balanced-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "147458882919613",
+            "size": "12909881533",
+            "time": "5992838145",
+            "restore": "3276264",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "121171320625456",
+            "size": "10563000466",
+            "time": "6738009612",
+            "restore": "3872533",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/B-extreme-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "8241332418",
+          "budget": "9529980936",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "96791692613489"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "6867330020",
+          "budget": "9512668508",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "91057909040484"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 29.5,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-B-extreme-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "96791692613489",
+            "size": "8241332418",
+            "time": "9529980936",
+            "restore": "3743341",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "91057909040484",
+            "size": "6867330020",
+            "time": "9512668508",
+            "restore": "3064195",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/B-ties-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "18968709060",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "0"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "18181769429",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "0"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 40.5,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-B-ties-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "18968709060",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "18181769429",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/B-ties-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "12991541240",
+          "budget": "5911178438",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 7,
+          "witnessCost": "0"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "10446382758",
+          "budget": "6854627320",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 3,
+          "witnessCost": "0"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 44.2,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-B-ties-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "12991541240",
+            "time": "5911178438",
+            "restore": "3701092",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "10446382758",
+            "time": "6854627320",
+            "restore": "4851450",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/C-auto-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "18970605930",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "189687090600000"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "18183587605",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "181817694290000"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 41.5,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-C-auto-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "189687090600000",
+            "size": "18968709060",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "1896870",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "181817694290000",
+            "size": "18181769429",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "1818176",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/C-auto-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "13007960954",
+          "budget": "5889185978",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 1,
+          "witnessCost": "146306717574024"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "10385141766",
+          "budget": "6669336516",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 2,
+          "witnessCost": "119719650144595"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 35.1,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-C-auto-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "134614857269152",
+            "size": "12318880305",
+            "time": "5833324100",
+            "restore": "2951835",
+            "capacitySlack": "689080649",
+            "timeSlack": "55861878"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "109866945304500",
+            "size": "9693310925",
+            "time": "6475218622",
+            "restore": "2339650",
+            "capacitySlack": "691830841",
+            "timeSlack": "194117894"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/C-balanced-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "18968709060",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "189687090600000"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "18181769429",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "181817694290000"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 32.4,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-C-balanced-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "189687090600000",
+            "size": "18968709060",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "181817694290000",
+            "size": "18181769429",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/C-balanced-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "12909881533",
+          "budget": "5992838145",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 5,
+          "witnessCost": "147458882919613"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "10563000466",
+          "budget": "6738009612",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 3,
+          "witnessCost": "121171320625456"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 38.3,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-C-balanced-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "147458882919613",
+            "size": "12909881533",
+            "time": "5992838145",
+            "restore": "3276264",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "121171320625456",
+            "size": "10563000466",
+            "time": "6738009612",
+            "restore": "3872533",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/C-extreme-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "8241332418",
+          "budget": "9529980936",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "96791692613489"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "6867330020",
+          "budget": "9512668508",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "91057909040484"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 36.2,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-C-extreme-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "96791692613489",
+            "size": "8241332418",
+            "time": "9529980936",
+            "restore": "3743341",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "91057909040484",
+            "size": "6867330020",
+            "time": "9512668508",
+            "restore": "3064195",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/C-ties-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "18968709060",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "0"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "18181769429",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "0"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 29.3,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-C-ties-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "18968709060",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "18181769429",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/C-ties-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "12991541240",
+          "budget": "5911178438",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 7,
+          "witnessCost": "0"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "10446382758",
+          "budget": "6854627320",
+          "options": 28,
+          "stages": 21,
+          "latencyRejectedOptions": 3,
+          "witnessCost": "0"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 28.1,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-C-ties-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "12991541240",
+            "time": "5911178438",
+            "restore": "3701092",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "10446382758",
+            "time": "6854627320",
+            "restore": "4851450",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/D-auto-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "19083368134",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "190814599890000"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "17739295965",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "177375222130000"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 50,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-D-auto-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "190814599890000",
+            "size": "19081459989",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "1908145",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "177375222130000",
+            "size": "17737522213",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "1773752",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/D-auto-10.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "10067711728",
+          "budget": "6501748801",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 5,
+          "witnessCost": "113569496836156"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "11921615736",
+          "budget": "6930326346",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 9,
+          "witnessCost": "136240897316202"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 32.7,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-D-auto-10.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "98041067223026",
+            "size": "8794041484",
+            "time": "6498362333",
+            "restore": "2856697",
+            "capacitySlack": "1273670244",
+            "timeSlack": "3386468"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "114952282335004",
+            "size": "10339097385",
+            "time": "6792506469",
+            "restore": "2648877",
+            "capacitySlack": "1582518351",
+            "timeSlack": "137819877"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/D-balanced-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "19081459989",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "190814599890000"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "17737522213",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "177375222130000"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 32.1,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-D-balanced-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "190814599890000",
+            "size": "19081459989",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "177375222130000",
+            "size": "17737522213",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/D-balanced-10.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "11615763695",
+          "budget": "5519960030",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 4,
+          "witnessCost": "129276115138155"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "9526652379",
+          "budget": "8178239761",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 9,
+          "witnessCost": "115213715199287"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 35.8,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-D-balanced-10.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "129276115138155",
+            "size": "11615763695",
+            "time": "5519960030",
+            "restore": "3986092",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "115213715199287",
+            "size": "9526652379",
+            "time": "8178239761",
+            "restore": "3602250",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/D-extreme-10.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "10093084368",
+          "budget": "7820699809",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "113417488705856"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "7516936915",
+          "budget": "10094090260",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "91372920260925"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 37.4,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-D-extreme-10.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "105407757157132",
+            "size": "9581206504",
+            "time": "7803683010",
+            "restore": "1540007",
+            "capacitySlack": "511877864",
+            "timeSlack": "17016799"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "81944003157084",
+            "size": "6853329469",
+            "time": "10080213082",
+            "restore": "4066973",
+            "capacitySlack": "663607446",
+            "timeSlack": "13877178"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/D-ties-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "19081459989",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "0"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "17737522213",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "0"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 33,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-D-ties-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "19081459989",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "17737522213",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/D-ties-10.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "10938757107",
+          "budget": "6196966618",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 1,
+          "witnessCost": "0"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "8658401228",
+          "budget": "9046490912",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 8,
+          "witnessCost": "0"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 33,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-D-ties-10.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "10938757107",
+            "time": "6196966618",
+            "restore": "3620824",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "8658401228",
+            "time": "9046490912",
+            "restore": "3014444",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/E-auto-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "19083368134",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "190814599890000"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "17739295965",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "177375222130000"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 26.1,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-E-auto-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "190814599890000",
+            "size": "19081459989",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "1908145",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "177375222130000",
+            "size": "17737522213",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "1773752",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/E-auto-10.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "10341782146",
+          "budget": "6706066079",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 6,
+          "witnessCost": "122492799833886"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "10005516709",
+          "budget": "7248839313",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 8,
+          "witnessCost": "117005997356664"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 25.7,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-E-auto-10.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "111727377051330",
+            "size": "10124326589",
+            "time": "6657903368",
+            "restore": "1496161",
+            "capacitySlack": "217455557",
+            "timeSlack": "48162711"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "99713450112057",
+            "size": "8698960589",
+            "time": "7194605771",
+            "restore": "2750957",
+            "capacitySlack": "1306556120",
+            "timeSlack": "54233542"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/E-balanced-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "19081459989",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "190814599890000"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "17737522213",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "177375222130000"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 32.4,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-E-balanced-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "190814599890000",
+            "size": "19081459989",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "177375222130000",
+            "size": "17737522213",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/E-balanced-10.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "11615763695",
+          "budget": "5519960030",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 4,
+          "witnessCost": "129276115138155"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "9526652379",
+          "budget": "8178239761",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 9,
+          "witnessCost": "115213715199287"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 32.6,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-E-balanced-10.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "129276115138155",
+            "size": "11615763695",
+            "time": "5519960030",
+            "restore": "3986092",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "115213715199287",
+            "size": "9526652379",
+            "time": "8178239761",
+            "restore": "3602250",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/E-extreme-10.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "10093084368",
+          "budget": "7820699809",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "113417488705856"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "7516936915",
+          "budget": "10094090260",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "91372920260925"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 30.4,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-E-extreme-10.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "105407757157132",
+            "size": "9581206504",
+            "time": "7803683010",
+            "restore": "1540007",
+            "capacitySlack": "511877864",
+            "timeSlack": "17016799"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "81944003157084",
+            "size": "6853329469",
+            "time": "10080213082",
+            "restore": "4066973",
+            "capacitySlack": "663607446",
+            "timeSlack": "13877178"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/E-ties-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "19081459989",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "0"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "17737522213",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "0"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 24.6,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-E-ties-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "19081459989",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "17737522213",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/E-ties-10.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "10938757107",
+          "budget": "6196966618",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 1,
+          "witnessCost": "0"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "8658401228",
+          "budget": "9046490912",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 8,
+          "witnessCost": "0"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 29.6,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-E-ties-10.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "10938757107",
+            "time": "6196966618",
+            "restore": "3620824",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "8658401228",
+            "time": "9046490912",
+            "restore": "3014444",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/F-auto-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "19081459989000",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "190814599890000000"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "17737522213000",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "177375222130000000"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 26,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-F-auto-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "190814599890000000",
+            "size": "19081459989000",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "177375222130000000",
+            "size": "17737522213000",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/F-auto-10.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "11660055168000",
+          "budget": "6857893922000",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 28,
+          "witnessCost": "1718730526091569445602000000"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "11908121578000",
+          "budget": "6016904528000",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 22,
+          "witnessCost": "2453372701896936120308000000"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 27.7,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-F-auto-10.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "1718730526091569445602000000",
+            "size": "11660055168000",
+            "time": "6857893922000",
+            "restore": "7000000",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "2453372701896936120308000000",
+            "size": "11908121578000",
+            "time": "6016904528000",
+            "restore": "7000000",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/F-balanced-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "19081459989000",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "190814599890000000"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "17737522213000",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "177375222130000000"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 26.4,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-F-balanced-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "190814599890000000",
+            "size": "19081459989000",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "177375222130000000",
+            "size": "17737522213000",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/F-balanced-10.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "11615763695000",
+          "budget": "5519960030000",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 4,
+          "witnessCost": "121685195498158155"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "9526652379000",
+          "budget": "8178239761000",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 9,
+          "witnessCost": "103456532502648287"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 27.7,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-F-balanced-10.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "121685195498158155",
+            "size": "11615763695000",
+            "time": "5519960030000",
+            "restore": "3986092",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "103456532502648287",
+            "size": "9526652379000",
+            "time": "8178239761000",
+            "restore": "3602250",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/F-extreme-10.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "10093084370535",
+          "budget": "7820699810710",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "108756209461276856"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "7516936917737",
+          "budget": "10094090259273",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "85269568897493925"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 31.1,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-F-extreme-10.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "103499280037795248",
+            "size": "9570170694221",
+            "time": "7793953296457",
+            "restore": "2506943",
+            "capacitySlack": "522913676314",
+            "timeSlack": "26746514253"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "77339361768285590",
+            "size": "6724271268563",
+            "time": "10090952101587",
+            "restore": "4083616",
+            "capacitySlack": "792665649174",
+            "timeSlack": "3138157686"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/F-ties-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "19081459989000",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "0"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "17737522213000",
+          "budget": "0",
+          "options": 7,
+          "stages": 0,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "0"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 28.1,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-F-ties-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "19081459989000",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "17737522213000",
+            "time": "0",
+            "restore": "0",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "checks/F-ties-10.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 7,
+          "capacity": "10938757107000",
+          "budget": "6196966618000",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 1,
+          "witnessCost": "0"
+        },
+        {
+          "case": 2,
+          "n": 7,
+          "capacity": "8658401228000",
+          "budget": "9046490912000",
+          "options": 70,
+          "stages": 105,
+          "latencyRejectedOptions": 8,
+          "witnessCost": "0"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 32.1,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\nCase #2: small_complete=1 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-checks-F-ties-10.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "10938757107000",
+            "time": "6196966618000",
+            "restore": "3620824",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          },
+          {
+            "case": 2,
+            "n": 7,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "8658401228000",
+            "time": "9046490912000",
+            "restore": "3014444",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 2,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/A-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 1,
+          "capacity": "2740883075",
+          "budget": "1938560270",
+          "options": 4,
+          "stages": 3,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "16408124476350"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 25.4,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-suite-A-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 1,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "13304834196870",
+            "size": "1064639662",
+            "time": "1938560270",
+            "restore": "691770",
+            "capacitySlack": "1676243413",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/A-2.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 20,
+          "capacity": "50639183089",
+          "budget": "27035274993",
+          "options": 80,
+          "stages": 60,
+          "latencyRejectedOptions": 2,
+          "witnessCost": "385928817754280"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 26.8,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-suite-A-2.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 20,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "284674938432733",
+            "size": "22945611295",
+            "time": "26978405820",
+            "restore": "9862700",
+            "capacitySlack": "27693571794",
+            "timeSlack": "56869173"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/B-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 1,
+          "capacity": "1091969122",
+          "budget": "1376109935",
+          "options": 4,
+          "stages": 3,
+          "latencyRejectedOptions": 1,
+          "witnessCost": "13210071428512"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 26.6,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-suite-B-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 1,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "13210071428512",
+            "size": "1091859937",
+            "time": "1376109935",
+            "restore": "765764",
+            "capacitySlack": "109185",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/B-2.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 100,
+          "capacity": "147819906833",
+          "budget": "144608997866",
+          "options": 400,
+          "stages": 300,
+          "latencyRejectedOptions": 28,
+          "witnessCost": "1716743164041738"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 145.7,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-suite-B-2.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 100,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "1341705166649939",
+            "size": "107502276369",
+            "time": "140790325679",
+            "restore": "44329403",
+            "capacitySlack": "40317630464",
+            "timeSlack": "3818672187"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/B-3.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 200,
+          "capacity": "298439270203",
+          "budget": "276372168701",
+          "options": 800,
+          "stages": 600,
+          "latencyRejectedOptions": 50,
+          "witnessCost": "3500904411993026"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 161.2,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-suite-B-3.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 200,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "2795994931044109",
+            "size": "226407528599",
+            "time": "267847044489",
+            "restore": "94502855",
+            "capacitySlack": "72031741604",
+            "timeSlack": "8525124212"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/C-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 1,
+          "capacity": "1249376933",
+          "budget": "1723783918",
+          "options": 4,
+          "stages": 3,
+          "latencyRejectedOptions": 1,
+          "witnessCost": "15144931778126"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 30.1,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-suite-C-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 1,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "15144931778126",
+            "size": "1249252008",
+            "time": "1723611557",
+            "restore": "780923",
+            "capacitySlack": "124925",
+            "timeSlack": "172361"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/C-2.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 500,
+          "capacity": "786548057902",
+          "budget": "468021924108",
+          "options": 2000,
+          "stages": 1500,
+          "latencyRejectedOptions": 116,
+          "witnessCost": "8971057700556901"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 899.8,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=7 beam_done=7 beam_updates=1 beam_repairs=0 max_group=500 partial_repairs=0 stages=2,2,3 beam_ms=167.836",
+        "output": "reports/local/historical/hybrid-fixed-suite-C-2.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 500,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "8245029682939356",
+            "size": "748191433957",
+            "time": "468018351332",
+            "restore": "173391250",
+            "capacitySlack": "38356623945",
+            "timeSlack": "3572776"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/C-3.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 1000,
+          "capacity": "1570700691210",
+          "budget": "933300473193",
+          "options": 4000,
+          "stages": 3000,
+          "latencyRejectedOptions": 237,
+          "witnessCost": "18037120726619860"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 574.3,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=9 beam_done=9 beam_updates=4 beam_repairs=0 max_group=1000 partial_repairs=4 stages=3,2,4 beam_ms=220.386",
+        "output": "reports/local/historical/hybrid-fixed-suite-C-3.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 1000,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "16969768818010222",
+            "size": "1570700691210",
+            "time": "933300473193",
+            "restore": "245929940",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/C-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 1000,
+          "capacity": "1542751448745",
+          "budget": "948011840793",
+          "options": 4000,
+          "stages": 3000,
+          "latencyRejectedOptions": 236,
+          "witnessCost": "17823858311698923"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 642.6,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=0 beam_tried=6 beam_done=6 beam_updates=0 beam_repairs=0 max_group=1000 partial_repairs=0 stages=2,2,2 beam_ms=186.845",
+        "output": "reports/local/historical/hybrid-fixed-suite-C-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 1000,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "16209001675370061",
+            "size": "1462111670444",
+            "time": "947987365165",
+            "restore": "321969585",
+            "capacitySlack": "80639778301",
+            "timeSlack": "24475628"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/D-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 1,
+          "capacity": "1576278386",
+          "budget": "811212798",
+          "options": 10,
+          "stages": 15,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "18076170285686"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 28.2,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-suite-D-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 1,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "18076170285686",
+            "size": "1576120774",
+            "time": "811131685",
+            "restore": "838713",
+            "capacitySlack": "157612",
+            "timeSlack": "81113"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/D-2.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 5000,
+          "capacity": "7128540407168",
+          "budget": "5379204690235",
+          "options": 50000,
+          "stages": 75000,
+          "latencyRejectedOptions": 4898,
+          "witnessCost": "83483398370496921"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 663.1,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=8 beam_done=8 beam_updates=2 beam_repairs=0 max_group=1000 partial_repairs=0 stages=2,2,4 beam_ms=266.22",
+        "output": "reports/local/historical/hybrid-fixed-suite-D-2.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 5000,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "69626779838175813",
+            "size": "6137642397419",
+            "time": "5379193985946",
+            "restore": "1585018695",
+            "capacitySlack": "990898009749",
+            "timeSlack": "10704289"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/D-3.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 10000,
+          "capacity": "15438361382880",
+          "budget": "9546953074044",
+          "options": 100000,
+          "stages": 150000,
+          "latencyRejectedOptions": 10076,
+          "witnessCost": "177760058775915028"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 806.7,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=9 beam_done=9 beam_updates=3 beam_repairs=0 max_group=1000 partial_repairs=3 stages=3,3,3 beam_ms=320.827",
+        "output": "reports/local/historical/hybrid-fixed-suite-D-3.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 10000,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "166959308125736402",
+            "size": "15438361382880",
+            "time": "9546953074044",
+            "restore": "1586653628",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/D-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 10000,
+          "capacity": "14245840950442",
+          "budget": "10807907678131",
+          "options": 100000,
+          "stages": 150000,
+          "latencyRejectedOptions": 9990,
+          "witnessCost": "166770792528018624"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 803.7,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=0 beam_tried=6 beam_done=6 beam_updates=0 beam_repairs=0 max_group=1000 partial_repairs=0 stages=2,2,2 beam_ms=222.985",
+        "output": "reports/local/historical/hybrid-fixed-suite-D-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 10000,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "138969969570687023",
+            "size": "12237497721248",
+            "time": "10807907664474",
+            "restore": "3186665338",
+            "capacitySlack": "2008343229194",
+            "timeSlack": "13657"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/D-5.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 10000,
+          "capacity": "14360247069637",
+          "budget": "10903405416089",
+          "options": 100000,
+          "stages": 150000,
+          "latencyRejectedOptions": 10073,
+          "witnessCost": "166783021002491186"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 616.9,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=0 beam_tried=6 beam_done=6 beam_updates=0 beam_repairs=0 max_group=1000 partial_repairs=0 stages=2,2,2 beam_ms=207.413",
+        "output": "reports/local/historical/hybrid-fixed-suite-D-5.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 10000,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "138278721904149100",
+            "size": "12138029321537",
+            "time": "10903403165896",
+            "restore": "3237045726",
+            "capacitySlack": "2222217748100",
+            "timeSlack": "2250193"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/E-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 1,
+          "capacity": "1294173505",
+          "budget": "1730879930",
+          "options": 10,
+          "stages": 15,
+          "latencyRejectedOptions": 1,
+          "witnessCost": "15349984412560"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 40,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=0 core_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0",
+        "output": "reports/local/historical/hybrid-fixed-suite-E-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 1,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "15349984412560",
+            "size": "1294044101",
+            "time": "1730706860",
+            "restore": "768471",
+            "capacitySlack": "129404",
+            "timeSlack": "173070"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/E-2.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 50000,
+          "capacity": "77652552452923",
+          "budget": "47381044143116",
+          "options": 500000,
+          "stages": 750000,
+          "latencyRejectedOptions": 50174,
+          "witnessCost": "892383510774493137"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 1597.3,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=9 beam_done=9 beam_updates=3 beam_repairs=0 max_group=1000 partial_repairs=0 stages=2,2,5 beam_ms=200.882",
+        "output": "reports/local/historical/hybrid-fixed-suite-E-2.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 50000,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "761189212469961954",
+            "size": "68769534531479",
+            "time": "47381038876021",
+            "restore": "15189825123",
+            "capacitySlack": "8883017921444",
+            "timeSlack": "5267095"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/E-3.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 100000,
+          "capacity": "154967946304297",
+          "budget": "94915977581218",
+          "options": 1000000,
+          "stages": 1500000,
+          "latencyRejectedOptions": 100272,
+          "witnessCost": "1782031498898353838"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 3427.7,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=7 beam_done=7 beam_updates=1 beam_repairs=0 max_group=1000 partial_repairs=1 stages=2,3,2 beam_ms=256.103",
+        "output": "reports/local/historical/hybrid-fixed-suite-E-3.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 100000,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "1664434351540256735",
+            "size": "154967946304297",
+            "time": "94915977581218",
+            "restore": "13910327124",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/E-4.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 100000,
+          "capacity": "155107731914947",
+          "budget": "95046635547326",
+          "options": 1000000,
+          "stages": 1500000,
+          "latencyRejectedOptions": 100437,
+          "witnessCost": "1783816712393900416"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 2859,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=0 beam_tried=8 beam_done=8 beam_updates=2 beam_repairs=0 max_group=1000 partial_repairs=0 stages=2,2,4 beam_ms=264.855",
+        "output": "reports/local/historical/hybrid-fixed-suite-E-4.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 100000,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "1520022073106460675",
+            "size": "137249034998496",
+            "time": "95046633477325",
+            "restore": "30266449191",
+            "capacitySlack": "17858696916451",
+            "timeSlack": "2070001"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/F-1.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 20,
+          "capacity": "28452272609000",
+          "budget": "22244618955000",
+          "options": 200,
+          "stages": 300,
+          "latencyRejectedOptions": 24,
+          "witnessCost": "0"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 369.8,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=3000001 sample_queries=0 core_tried=1 core_hits=1 beam_tried=14 beam_done=14 beam_updates=9 beam_repairs=0 max_group=20 partial_repairs=9 stages=3,2,9 beam_ms=138.13",
+        "output": "reports/local/historical/hybrid-fixed-suite-F-1.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 20,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "0",
+            "size": "28452272609000",
+            "time": "22244618955000",
+            "restore": "6393639",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "suite/F-2.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 100000,
+          "capacity": "154745115174570000",
+          "budget": "95169368858227000",
+          "options": 1000000,
+          "stages": 1500000,
+          "latencyRejectedOptions": 400110,
+          "witnessCost": "25066153519818660025603927000000"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 2972.9,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=7 beam_done=7 beam_updates=2 beam_repairs=0 max_group=1000 partial_repairs=2 stages=2,2,3 beam_ms=201.223",
+        "output": "reports/local/historical/hybrid-fixed-suite-F-2.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 100000,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "6927686868585864481603927000000",
+            "size": "154745115174570000",
+            "time": "95169368858227000",
+            "restore": "62329000000",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "extreme/n1000.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 1000,
+          "capacity": "1227671123740",
+          "budget": "1255360194543",
+          "options": 10000,
+          "stages": 15000,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "14825627890403611"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 1033.9,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=17 beam_done=17 beam_updates=15 beam_repairs=0 max_group=1000 partial_repairs=0 stages=2,6,9 beam_ms=710.141",
+        "output": "reports/local/historical/hybrid-fixed-extreme-n1000.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 1000,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "13254864370151227",
+            "size": "1148271845085",
+            "time": "1255343894398",
+            "restore": "287463700",
+            "capacitySlack": "79399278655",
+            "timeSlack": "16300145"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "extreme/n10000.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 10000,
+          "capacity": "12466646076176",
+          "budget": "12541030445310",
+          "options": 100000,
+          "stages": 150000,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "150835179090310083"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 1503.5,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=16 beam_done=14 beam_updates=14 beam_repairs=0 max_group=1000 partial_repairs=0 stages=3,4,9 beam_ms=758.408",
+        "output": "reports/local/historical/hybrid-fixed-extreme-n10000.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 10000,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "134377464751119428",
+            "size": "11549814611231",
+            "time": "12540980994742",
+            "restore": "3316918300",
+            "capacitySlack": "916831464945",
+            "timeSlack": "49450568"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "extreme/n100000-wide.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 100000,
+          "capacity": "124852629677172061",
+          "budget": "124995049103577232",
+          "options": 1000000,
+          "stages": 1500000,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "1373658801425397537318"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 4513.5,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=12 beam_done=12 beam_updates=10 beam_repairs=0 max_group=1000 partial_repairs=0 stages=2,4,6 beam_ms=685.793",
+        "output": "reports/local/historical/hybrid-fixed-extreme-n100000-wide.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 100000,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "1275977255042510594387",
+            "size": "115085414451956542",
+            "time": "124995047347948458",
+            "restore": "46671310255",
+            "capacitySlack": "9767215225215519",
+            "timeSlack": "1755628774"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "extreme/n100000.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 100000,
+          "capacity": "125165717582169",
+          "budget": "124867684988445",
+          "options": 1000000,
+          "stages": 1500000,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "1514245916878454434"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 3681.4,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=0 sample_queries=0 core_tried=1 core_hits=1 beam_tried=12 beam_done=12 beam_updates=12 beam_repairs=0 max_group=1000 partial_repairs=0 stages=2,4,6 beam_ms=425.856",
+        "output": "reports/local/historical/hybrid-fixed-extreme-n100000.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 100000,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "1364827992105888783",
+            "size": "116032140631607",
+            "time": "124867673295415",
+            "restore": "36298110044",
+            "capacitySlack": "9133576950562",
+            "timeSlack": "11693030"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    },
+    {
+      "relative": "extreme/n20.in",
+      "inputs": [
+        {
+          "case": 1,
+          "n": 20,
+          "capacity": "26809847219",
+          "budget": "22359534579",
+          "options": 200,
+          "stages": 300,
+          "latencyRejectedOptions": 0,
+          "witnessCost": "315058263018064"
+        }
+      ],
+      "run": {
+        "model": "hybrid_fixed",
+        "wallMs": 451.6,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "stderr": "Case #1: small_complete=0 small_nodes=3000001 sample_queries=0 core_tried=1 core_hits=1 beam_tried=8 beam_done=8 beam_updates=2 beam_repairs=0 max_group=20 partial_repairs=0 stages=3,2,3 beam_ms=89.392",
+        "output": "reports/local/historical/hybrid-fixed-extreme-n20.in-hybrid_fixed.out",
+        "cases": [
+          {
+            "case": 1,
+            "n": 20,
+            "present": true,
+            "valid": true,
+            "error": null,
+            "cost": "285302336277421",
+            "size": "25759744628",
+            "time": "22354329551",
+            "restore": "3624781",
+            "capacitySlack": "1050102591",
+            "timeSlack": "5205028"
+          }
+        ],
+        "trailingOutput": false,
+        "validCases": 1,
+        "valid": true,
+        "status": "valid"
+      }
+    }
+  ],
+  "summary": {
+    "validFiles": 67,
+    "totalFiles": 67,
+    "validCases": 109,
+    "invalidOutputs": 0
+  }
+}

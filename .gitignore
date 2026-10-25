@@ -1,4 +1,11 @@
-build/
-reports/*.out
-reports/*.in
-reports/*.stderr
+/build/
+/data/generated/
+/reports/local/
+*.exe
+*.o
+*.obj
+*.a
+*.pdb
+*.log
+.DS_Store
+.vscode/

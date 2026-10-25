@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.in text eol=lf
+*.out text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary

@@ -1,0 +1,900 @@
+{
+  "testedAt": "2026-10-25T08:26:31.240Z",
+  "sourceSha256": "9288226b9a337a7b80d1780c12fd8b5710c60c4ae43033a3931c0b0a25751b99",
+  "exeSha256": "96f91005f923ff237f718e2aed52664fa1ff64930cdf82531228e3c9eb0eb1a9",
+  "summary": {
+    "inputs": 13,
+    "witnessesValid": 13,
+    "counterexamples": 12,
+    "controlsValid": 1,
+    "solverRuns": 52
+  },
+  "results": [
+    {
+      "name": "small20_many",
+      "n": 20,
+      "m": 10,
+      "seed": 101,
+      "sha256": "a74b751adab77f6d715649ea8157c34a0962a64af18f6601f05a11c1e57a9544",
+      "bytes": 14485,
+      "witness": {
+        "valid": true,
+        "cases": [
+          {
+            "case": 1,
+            "n": 20,
+            "options": 200,
+            "stages": 300,
+            "latencyRejectedOptions": 0,
+            "cost": "29689629670237",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ]
+      },
+      "runs": [
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 520,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 562,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 525,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats",
+            "--beam-ms",
+            "10000"
+          ],
+          "exitCode": 1,
+          "ms": 662,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        }
+      ]
+    },
+    {
+      "name": "binary32_exact",
+      "n": 32,
+      "m": 2,
+      "seed": 102,
+      "sha256": "5424e814f7fa631d090278dae968578a7f3f775e88deaeaa946d991b8f5758c3",
+      "bytes": 2623,
+      "witness": {
+        "valid": true,
+        "cases": [
+          {
+            "case": 1,
+            "n": 32,
+            "options": 64,
+            "stages": 32,
+            "latencyRejectedOptions": 0,
+            "cost": "36468313637124",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ]
+      },
+      "runs": [
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 94,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 105,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 88,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats",
+            "--beam-ms",
+            "10000"
+          ],
+          "exitCode": 1,
+          "ms": 106,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        }
+      ]
+    },
+    {
+      "name": "binary48_exact",
+      "n": 48,
+      "m": 2,
+      "seed": 103,
+      "sha256": "ea59ebf151a06782bb8eb38ad5f373ff1f66f69940c348d679b406ce5e18d32f",
+      "bytes": 3920,
+      "witness": {
+        "valid": true,
+        "cases": [
+          {
+            "case": 1,
+            "n": 48,
+            "options": 96,
+            "stages": 48,
+            "latencyRejectedOptions": 0,
+            "cost": "59957650441361",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ]
+      },
+      "runs": [
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 106,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 100,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 100,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats",
+            "--beam-ms",
+            "10000"
+          ],
+          "exitCode": 1,
+          "ms": 146,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        }
+      ]
+    },
+    {
+      "name": "binary32_slope",
+      "n": 32,
+      "m": 2,
+      "seed": 104,
+      "slope": 1000003,
+      "sha256": "03b32f9e4c86882eaa64c86c2d78ed2288d32cf8bf4dcc2efeb80356abb7b5db",
+      "bytes": 2432,
+      "witness": {
+        "valid": true,
+        "cases": [
+          {
+            "case": 1,
+            "n": 32,
+            "options": 64,
+            "stages": 32,
+            "latencyRejectedOptions": 0,
+            "cost": "20023269623968934",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ]
+      },
+      "runs": [
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 119,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 125,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 121,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats",
+            "--beam-ms",
+            "10000"
+          ],
+          "exitCode": 1,
+          "ms": 188,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        }
+      ]
+    },
+    {
+      "name": "binary48_slack",
+      "n": 48,
+      "m": 2,
+      "seed": 105,
+      "slack": 10,
+      "sha256": "b2276d843af98ac7e156b6b120cd89cc73e11f28834470d7cdfa47b81a0c2908",
+      "bytes": 3919,
+      "witness": {
+        "valid": true,
+        "cases": [
+          {
+            "case": 1,
+            "n": 48,
+            "options": 96,
+            "stages": 48,
+            "latencyRejectedOptions": 0,
+            "cost": "56839270581661",
+            "capacitySlack": "10",
+            "timeSlack": "10"
+          }
+        ]
+      },
+      "runs": [
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 121,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 125,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 141,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats",
+            "--beam-ms",
+            "10000"
+          ],
+          "exitCode": 1,
+          "ms": 113,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        }
+      ]
+    },
+    {
+      "name": "many32_perturbed",
+      "n": 32,
+      "m": 10,
+      "seed": 106,
+      "jitter": 7,
+      "sha256": "364ad4ddab1fcdc42bd33b17c68f911c70ff78f75e34091da6ae6b4f43c07207",
+      "bytes": 23146,
+      "witness": {
+        "valid": true,
+        "cases": [
+          {
+            "case": 1,
+            "n": 32,
+            "options": 320,
+            "stages": 480,
+            "latencyRejectedOptions": 0,
+            "cost": "45308634257349",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ]
+      },
+      "runs": [
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 430,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 301,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 280,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats",
+            "--beam-ms",
+            "10000"
+          ],
+          "exitCode": 1,
+          "ms": 326,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        }
+      ]
+    },
+    {
+      "name": "small10_perturbed",
+      "n": 10,
+      "m": 10,
+      "seed": 107,
+      "jitter": 7,
+      "sha256": "d55955e260ace66414566f1cdfb1440dbbca0855eadfd936e5ede04fdae37aad",
+      "bytes": 7252,
+      "witness": {
+        "valid": true,
+        "cases": [
+          {
+            "case": 1,
+            "n": 10,
+            "options": 100,
+            "stages": 150,
+            "latencyRejectedOptions": 0,
+            "cost": "14618873261727",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ]
+      },
+      "runs": [
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 213,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 216,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 243,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats",
+            "--beam-ms",
+            "10000"
+          ],
+          "exitCode": 1,
+          "ms": 190,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        }
+      ]
+    },
+    {
+      "name": "small12_slope",
+      "n": 12,
+      "m": 10,
+      "seed": 108,
+      "slope": 1000003,
+      "sha256": "d03e15c3d8f8efbb3286595149096d62155c7b4d1e6095c17e9ed9966c544e63",
+      "bytes": 8124,
+      "witness": {
+        "valid": true,
+        "cases": [
+          {
+            "case": 1,
+            "n": 12,
+            "options": 120,
+            "stages": 180,
+            "latencyRejectedOptions": 0,
+            "cost": "14699804627389716",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ]
+      },
+      "runs": [
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 302,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 202,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 386,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats",
+            "--beam-ms",
+            "10000"
+          ],
+          "exitCode": 1,
+          "ms": 201,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        }
+      ]
+    },
+    {
+      "name": "prefix84_blind",
+      "n": 84,
+      "m": 2,
+      "seed": 109,
+      "fixed": 64,
+      "sha256": "4de17887386d3de3a0f6312a7d32a5b7516de82f90017b6779b6290c58145472",
+      "bytes": 3763,
+      "witness": {
+        "valid": true,
+        "cases": [
+          {
+            "case": 1,
+            "n": 84,
+            "options": 104,
+            "stages": 20,
+            "latencyRejectedOptions": 0,
+            "cost": "89787025021341",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ]
+      },
+      "runs": [
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 78,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 80,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 83,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats",
+            "--beam-ms",
+            "10000"
+          ],
+          "exitCode": 1,
+          "ms": 95,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        }
+      ]
+    },
+    {
+      "name": "binary48_slack1m",
+      "n": 48,
+      "m": 2,
+      "seed": 110,
+      "slack": 1000000,
+      "sha256": "5ebeb35254d031ab58950ecbf85704d8e4ad156cdc80e55defb757250d65193d",
+      "bytes": 3920,
+      "witness": {
+        "valid": true,
+        "cases": [
+          {
+            "case": 1,
+            "n": 48,
+            "options": 96,
+            "stages": 48,
+            "latencyRejectedOptions": 0,
+            "cost": "60079474341999",
+            "capacitySlack": "1000000",
+            "timeSlack": "1000000"
+          }
+        ]
+      },
+      "runs": [
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 601,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 201,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 204,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats",
+            "--beam-ms",
+            "10000"
+          ],
+          "exitCode": 1,
+          "ms": 191,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        }
+      ]
+    },
+    {
+      "name": "small8_perturbed",
+      "n": 8,
+      "m": 10,
+      "seed": 111,
+      "jitter": 7,
+      "control": true,
+      "sha256": "bebea2d22aae0f394c345958a7f34555490451f022cd4d42543e74299d1c0065",
+      "bytes": 5814,
+      "witness": {
+        "valid": true,
+        "cases": [
+          {
+            "case": 1,
+            "n": 8,
+            "options": 80,
+            "stages": 120,
+            "latencyRejectedOptions": 0,
+            "cost": "14080245766076",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ]
+      },
+      "runs": [
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 0,
+          "ms": 90,
+          "stderr": "Case #1: face=0 small_complete=1 small_nodes=294631 bridge_tried=0 bridge_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\n",
+          "answer": {
+            "valid": true,
+            "cases": [
+              {
+                "case": 1,
+                "n": 8,
+                "options": 80,
+                "stages": 120,
+                "latencyRejectedOptions": 0,
+                "cost": "14080245766076",
+                "capacitySlack": "0",
+                "timeSlack": "0"
+              }
+            ]
+          }
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 0,
+          "ms": 93,
+          "stderr": "Case #1: face=0 small_complete=1 small_nodes=294631 bridge_tried=0 bridge_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\n",
+          "answer": {
+            "valid": true,
+            "cases": [
+              {
+                "case": 1,
+                "n": 8,
+                "options": 80,
+                "stages": 120,
+                "latencyRejectedOptions": 0,
+                "cost": "14080245766076",
+                "capacitySlack": "0",
+                "timeSlack": "0"
+              }
+            ]
+          }
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 0,
+          "ms": 162,
+          "stderr": "Case #1: face=0 small_complete=1 small_nodes=294631 bridge_tried=0 bridge_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\n",
+          "answer": {
+            "valid": true,
+            "cases": [
+              {
+                "case": 1,
+                "n": 8,
+                "options": 80,
+                "stages": 120,
+                "latencyRejectedOptions": 0,
+                "cost": "14080245766076",
+                "capacitySlack": "0",
+                "timeSlack": "0"
+              }
+            ]
+          }
+        },
+        {
+          "args": [
+            "--stats",
+            "--beam-ms",
+            "10000"
+          ],
+          "exitCode": 0,
+          "ms": 53,
+          "stderr": "Case #1: face=0 small_complete=1 small_nodes=294631 bridge_tried=0 bridge_hits=0 beam_tried=0 beam_done=0 beam_updates=0 beam_repairs=0 max_group=0 partial_repairs=0 stages=0,0,0 beam_ms=0\r\n",
+          "answer": {
+            "valid": true,
+            "cases": [
+              {
+                "case": 1,
+                "n": 8,
+                "options": 80,
+                "stages": 120,
+                "latencyRejectedOptions": 0,
+                "cost": "14080245766076",
+                "capacitySlack": "0",
+                "timeSlack": "0"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "padded1000_blind",
+      "n": 1000,
+      "m": 2,
+      "seed": 112,
+      "fixed": 968,
+      "sha256": "f1abe90f6680ae9a71c97ae347f8001b71eb87468d89f75e876dffc651e351cf",
+      "bytes": 35473,
+      "witness": {
+        "valid": true,
+        "cases": [
+          {
+            "case": 1,
+            "n": 1000,
+            "options": 1032,
+            "stages": 32,
+            "latencyRejectedOptions": 0,
+            "cost": "1012625097916962",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ]
+      },
+      "runs": [
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 183,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 129,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 170,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats",
+            "--beam-ms",
+            "10000"
+          ],
+          "exitCode": 1,
+          "ms": 151,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        }
+      ]
+    },
+    {
+      "name": "small9_perturbed",
+      "n": 9,
+      "m": 10,
+      "seed": 113,
+      "jitter": 7,
+      "sha256": "0f152005fdd462f0780361758b45b6d57ab609a60cb6d5e6bd012a6e8932d407",
+      "bytes": 6533,
+      "witness": {
+        "valid": true,
+        "cases": [
+          {
+            "case": 1,
+            "n": 9,
+            "options": 90,
+            "stages": 135,
+            "latencyRejectedOptions": 0,
+            "cost": "12183717892399",
+            "capacitySlack": "0",
+            "timeSlack": "0"
+          }
+        ]
+      },
+      "runs": [
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 158,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 167,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats"
+          ],
+          "exitCode": 1,
+          "ms": 167,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        },
+        {
+          "args": [
+            "--stats",
+            "--beam-ms",
+            "10000"
+          ],
+          "exitCode": 1,
+          "ms": 173,
+          "stderr": "Case #1: heuristic failed to find a feasible solution\r\n",
+          "answer": null
+        }
+      ]
+    }
+  ]
+}

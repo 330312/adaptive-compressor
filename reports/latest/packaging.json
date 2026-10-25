@@ -1,0 +1,42 @@
+{
+  "sourceSha256": "d110d8e5a6300a8af6f1c5033d338f59717615c1c744cf75a41d932c1fc3ede0",
+  "remoteBase": "42862fdba57b06107d5ecc6f9cd6a3a04db7aebe",
+  "remoteFilesPreserved": 34,
+  "built": [
+    "baseline",
+    "dp",
+    "beam",
+    "face",
+    "hybrid",
+    "gen_simple",
+    "gen_strong"
+  ],
+  "smoke": {
+    "passed": 3,
+    "total": 3
+  },
+  "oracle": {
+    "passed": 240,
+    "total": 240
+  },
+  "fixtures": {
+    "passed": 90,
+    "total": 91,
+    "failures": [
+      "data/fixtures/generalization/random-48-2-5011.in"
+    ]
+  },
+  "fixtureHashesVerified": 91,
+  "reproducedWithMatchingSha256": [
+    "suite/A-2.in",
+    "extreme/n20.in",
+    "checks/A-extreme-hard-4.in"
+  ],
+  "generatorChecks": {
+    "smallConfigurations": 48,
+    "cases": 96,
+    "invalidArgumentChecks": 12,
+    "deterministicReplay": true
+  },
+  "note": "Algorithm source unchanged. The known generalization failure is retained and not suppressed. Binaries, large generated data and local logs are ignored by Git."
+}

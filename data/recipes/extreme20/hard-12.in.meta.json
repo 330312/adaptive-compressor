@@ -1,0 +1,8 @@
+{
+  "version": 1, "group": "E", "mode": "extreme-hard",
+  "seed": "2026102512", "n": 100000, "options": 10, "slackPpm": 0, "scale": 1000,
+  "note": "Synthetic adversarial inputs. Witness proves feasibility, not optimality.",
+  "cases": [
+    {"capacity": "125039173146708255", "budget": "124917610392509480", "witnessSize": "125039173146708255", "witnessTime": "124917610392509480", "witnessRestore": "49907114361", "witnessCost": "1375446095722629918505", "latencyRejectedOptions": 0, "totalOptions": 1000000, "totalStages": 1500000, "randomSamples": 128, "uniformRandomPassed": 0, "middleRandomPassed": 0, "jitterPpm": 100}
+  ]
+}
