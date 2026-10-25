@@ -1,7 +1,0 @@
-{
-  "method": "auto",
-  "input": "reports/memory.in",
-  "elapsedMs": 2755.875,
-  "peakWorkingSetBytes": 142823424,
-  "note": "Windows PeakWorkingSet64 sampled from solver process; not Linux RSS"
-}

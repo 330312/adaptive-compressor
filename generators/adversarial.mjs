@@ -5,29 +5,17 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {ROOT,at} from '../tools/paths.mjs';
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const at=rel=>path.resolve(ROOT,rel);
 
-const dir=at('data/generated/adversarial');
+const dir=at('generated/adversarial');
 // 固定的 32 位随机数发生器，保证重新生成的输入逐字节相同。
 function random(seed) {
     let x = seed >>> 0;
     return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return x >>> 0; };
 }
-export const configs = [
-    {name:'small20_many', n:20, m:10, seed:101},
-    {name:'binary32_exact', n:32, m:2, seed:102},
-    {name:'binary48_exact', n:48, m:2, seed:103},
-    {name:'binary32_slope', n:32, m:2, seed:104, slope:1000003},
-    {name:'binary48_slack', n:48, m:2, seed:105, slack:10},
-    {name:'many32_perturbed', n:32, m:10, seed:106, jitter:7},
-    {name:'small10_perturbed', n:10, m:10, seed:107, jitter:7},
-    {name:'small12_slope', n:12, m:10, seed:108, slope:1000003},
-    {name:'prefix84_blind', n:84, m:2, seed:109, fixed:64},
-    {name:'binary48_slack1m', n:48, m:2, seed:110, slack:1000000},
-    {name:'small8_perturbed', n:8, m:10, seed:111, jitter:7, control:true},
-    {name:'padded1000_blind', n:1000, m:2, seed:112, fixed:968},
-    {name:'small9_perturbed', n:9, m:10, seed:113, jitter:7},
-];
+const cases=JSON.parse(fs.readFileSync(new URL('cases.json',import.meta.url)));
+export const configs=cases.filter(c=>c.file.startsWith('adversarial/')).map(c=>c.params);
 const chains = [[], [1], [2], [3], [1,2], [1,3], [2,1], [2,3], [3,1], [3,2]];
 export function generate(c,destination=dir) {
     const rnd = random(c.seed), slope = BigInt(c.slope || 1);
@@ -78,14 +66,14 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
     const args=process.argv.slice(2);
     const family=args.length===0?'adversarial':args[0]==='--family'?args[1]:null;
     if(!['adversarial','generalization'].includes(family))throw Error('参数：--family adversarial|generalization');
-    const selected=family==='adversarial'?configs:JSON.parse(fs.readFileSync(at('data/recipes/generalization/configs.json')));
+    const selected=family==='adversarial'?configs:cases.filter(c=>c.file.startsWith('generalization/')).map(c=>c.params);
     const result=[];
     for(const c of selected){
-        const file=generate(c,at('data/generated/'+family));
-        const check=spawnSync(process.execPath,[at('tools/validate_gen.mjs'),file],{cwd:ROOT,encoding:'utf8',windowsHide:true});
+        const file=generate(c,at('generated/'+family));
+        const check=spawnSync(process.execPath,[at('check.mjs'),file],{cwd:ROOT,encoding:'utf8',windowsHide:true});
         if(check.status!==0)throw Error(check.stderr);
         result.push({...c,sha256:createHash('sha256').update(fs.readFileSync(file)).digest('hex')});
         console.log(c.name+': generated, witness valid');
     }
-    fs.writeFileSync(at('data/generated/'+family+'/generation.json'),JSON.stringify(result,null,2)+'\n');
+    fs.writeFileSync(at('generated/'+family+'/generation.json'),JSON.stringify(result,null,2)+'\n');
 }

@@ -1,6 +1,7 @@
-/build/
-/data/generated/
-/reports/local/
+/generated/
+/solver
+/gen
+/*.out
 *.exe
 *.o
 *.obj

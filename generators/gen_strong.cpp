@@ -1,4 +1,4 @@
-// C++17, GCC/Clang (__int128). See gen_strong说明.md.
+// C++17, GCC/Clang (__int128). See README.md.
 #include <algorithm>
 #include <array>
 #include <chrono>
