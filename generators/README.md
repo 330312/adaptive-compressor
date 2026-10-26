@@ -77,6 +77,6 @@ node generators/stress.mjs ./solver.exe --family validation --no-mod
 | performance | 5 | 十万对象、百万候选，含独立资源、紧预算、大整数和同代价情况 |
 | time-validation | 8 | 算法确定后追加的新种子，48～50 对象、大整数、扰动和编号重排 |
 
-`controls` 仍有 3 份低密度数据未找到解，因此该组会返回非零退出码。`controls/control-1.in` 对应 `data/unresolved.in`；已能解决的 `stress/wide-20-9305.in` 对应 `data/many.in`。失败数据继续保留，不跳过，也不将失败解释为无解。
+`controls` 为 `8/10`，仍有两份低密度数据未找到解，因此该组会返回非零退出码。`controls/control-1.in` 对应保留历史名称的 `data/unresolved.in`，现已可解；已能解决的 `stress/wide-20-9305.in` 对应 `data/many.in`。失败数据继续保留，不跳过，也不将失败解释为无解。
 
 `time-validation` 为 `7/8`，比较基准在同一份 `time-check-3.in` 上也失败；本次八份均在 2 秒内结束。该失败含更多未被下界剪掉的候选，超过全量四段搜索的组合数上限，仍保留以供后续优化。
