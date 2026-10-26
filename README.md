@@ -26,9 +26,11 @@ node check.mjs data/sample.in answer.out
 
 Linux 可将程序命名为 `solver`，使用 `./solver < data/sample.in > answer.out`。
 
-生成数据见 [generators/README.md](generators/README.md)。247 份输入的参数和 SHA256 合并在一个 `cases.json` 中，按需生成即可。输出目录 `generated/` 和编译产物均不提交 Git。
+生成数据见 [generators/README.md](generators/README.md)。260 份输入的参数和 SHA256 合并在一个 `cases.json` 中，按需生成即可。输出目录 `generated/` 和编译产物均不提交 Git。
 
-`data/*.witness.out` 是可行见证，不保证最优。`data/sparse.in` 和 `data/many.in` 分别是已能解决的 48 对象、20 对象反例；`data/unresolved.in` 保留仍会失败的 18 对象、每对象 8 个候选的低密度反例。启发式部分仍可能找不到可行解，也尚未保证 2 秒时限。
+主版本默认从每例读入前计时，搜索软截止为 1800 毫秒，给输出等留余量。采用批量读入、连续价格数组、分区流式搜索和整数桶归并。154 组回归均在 2 秒内结束，可行数保持 151/154；另补测 5 组十万对象数据均通过。两组百万候选输入由 2.91/3.24 秒降至 1.14/1.06 秒，目标值相同。详见算法说明中的实测与适用边界。
+
+`data/*.witness.out` 是可行见证，不保证最优。`data/sparse.in` 和 `data/many.in` 分别是已能解决的 48 对象、20 对象反例；`data/unresolved.in` 保留仍会失败的 18 对象、每对象 8 个候选的低密度反例。启发式部分仍可能找不到可行解，软预算也不构成任意机器上严格 2 秒的保证。
 
 运行固定对抗集并独立检查答案：
 
@@ -36,8 +38,9 @@ Linux 可将程序命名为 `solver`，使用 `./solver < data/sample.in > answe
 node generators/stress.mjs ./solver.exe
 node generators/stress.mjs ./solver.exe --family validation
 node generators/stress.mjs ./solver.exe --family controls
+node generators/stress.mjs ./solver.exe --family performance
 ```
 
-固定 `stress` 集为 `18/18`；不同种子的 `validation` 集为 `52/52`；`controls` 为 `7/10`，包含未解反例，会返回非零退出码。详细结果写入对应数据族的 `results.json`。
+脚本默认设置 2000 毫秒外部超时，`--limit-ms 0` 可取消。固定 `stress` 集为 `18/18`；不同种子的 `validation` 集为 `52/52`；`controls` 为 `7/10`，包含未解反例，会返回非零退出码。详细结果写入对应数据族的 `results.json`。求解器的 `--search-ms 0` 可取消整例搜索截止，适合离线分析。
 
 模搜索根据整数下界证明的资源区间触发，覆盖精确平衡、扰动、余量、比例变化及固定对象等情况。普通数据继续使用价格与近似搜索，详见算法说明中的泛化测试。

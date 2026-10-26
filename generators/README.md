@@ -3,7 +3,7 @@
 - `gen_simple.cpp`：队友的小生成器，固定规模、时间种子，输出输入数据。
 - `gen_strong.cpp`：固定种子、多规模、多阶段和紧预算，输出输入、可行见证及元数据。
 - `adversarial.mjs`：小型对抗数据；`--family generalization` 生成另一组紧预算数据。
-- `cases.json`：247 份输入的精简生成参数及 SHA256。
+- `cases.json`：260 份输入的精简生成参数及 SHA256。
 - `reproduce.mjs`：按参数恢复指定输入，校验见证并核对 SHA256。
 - `stress.mjs`：按数据族运行并校验，可同时比较两个可执行程序，默认运行 18 份固定对抗数据。
 
@@ -63,9 +63,9 @@ node generators/stress.mjs ./solver.exe --family controls
 node generators/stress.mjs ./solver.exe --family validation --no-mod
 ```
 
-脚本通过 `reproduce.mjs` 逐个恢复输入，校验见证及 SHA256，运行程序，再用 `check.mjs` 检查输出。结果写入 `generated/数据族/results.json`；没有找到解会单独记录，非法答案直接报错。单次运行有 60 秒保护上限。
+脚本通过 `reproduce.mjs` 逐个恢复输入，校验见证及 SHA256，运行程序，再用 `check.mjs` 检查输出。结果写入 `generated/数据族/results.json`；没有找到解会单独记录，非法答案直接报错。默认对每次程序运行设置 **2000 毫秒外部超时**，包含进程启动和输出，生成与校验不计入。超时单独记录，并返回非零退出码。
 
-`--no-mod`、`--no-regret` 只传给第一个程序，便于做消融；第二个程序使用默认参数。涉及 C++ 强生成器的数据族需要先编译根目录的 `gen.exe`。
+`--limit-ms 0` 取消外部超时；`--limit-ms 4000` 可改为 4 秒。`--search-ms`、`--beam-ms`、`--no-mod`、`--no-regret` 只传给第一个程序；第二个程序使用默认参数。例如离线放宽预算：`node generators/stress.mjs ./solver.exe --search-ms 0 --limit-ms 0`。涉及 C++ 强生成器的数据族需要先编译根目录的 `gen.exe`。
 
 | 数据族 | 数量 | 主要内容 |
 | --- | --- | --- |
@@ -74,5 +74,9 @@ node generators/stress.mjs ./solver.exe --family validation --no-mod
 | validation | 52 | 使用不同种子的验证集，当前全部找到可行解 |
 | controls | 10 | 低密度、固定对象、宽余量、比例和等价数值缩放 |
 | literature-strong | 13 | 强生成器的普通数据，最大十万对象 |
+| performance | 5 | 十万对象、百万候选，含独立资源、紧预算、大整数和同代价情况 |
+| time-validation | 8 | 算法确定后追加的新种子，48～50 对象、大整数、扰动和编号重排 |
 
 `controls` 仍有 3 份低密度数据未找到解，因此该组会返回非零退出码。`controls/control-1.in` 对应 `data/unresolved.in`；已能解决的 `stress/wide-20-9305.in` 对应 `data/many.in`。失败数据继续保留，不跳过，也不将失败解释为无解。
+
+`time-validation` 为 `7/8`，比较基准在同一份 `time-check-3.in` 上也失败；本次八份均在 2 秒内结束。该失败含更多未被下界剪掉的候选，超过全量四段搜索的组合数上限，仍保留以供后续优化。

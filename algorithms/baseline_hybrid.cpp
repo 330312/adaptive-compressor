@@ -5,15 +5,41 @@ using ll = long long;
 using i128 = __int128_t;
 using ld = long double;
 
+// 百万候选会产生数百万个整数。批量读入，避免逐个调用格式化输入。
+struct FastInput {
+    static constexpr int size = 1 << 16;
+    char buf[size];
+    int pos = 0, len = 0;
+    bool good = true;
+    int get() {
+        if (pos == len) { len = fread(buf, 1, size, stdin); pos = 0; }
+        return pos < len ? (unsigned char)buf[pos++] : EOF;
+    }
+    template<class T> FastInput& operator>>(T& x) {
+        int c;
+        do { c = get(); } while (c != EOF && c <= ' ');
+        if (c == EOF) { x = 0; good = false; return *this; }
+        bool neg = c == '-';
+        if (neg) c = get();
+        unsigned long long v = 0;
+        while (c >= '0' && c <= '9') { v = v * 10 + c - '0'; c = get(); }
+        x = neg ? (T)(-v) : (T)v;
+        return *this;
+    }
+    explicit operator bool() const { return good; }
+} input;
+
 // 资源下界剪枝 + 折半 / 模筛选搜索 + 价格差值指导的大范围重选。
 // 编译：g++ -std=c++17 -O2 baseline_hybrid.cpp -o baseline_hybrid.exe
-// --stats 输出搜索统计；--beam-ms 800 设置近似 DP 软预算，0 表示关闭。
-// 默认按状态数和查询次数限制工作量；--search-ms 1800 可另设搜索软时限。
+// --stats 输出搜索统计；--beam-ms 400 设置近似 DP 软预算，0 表示关闭。
+// 默认每例从读入前计时，1800ms 停止搜索，给输出等留余量；--search-ms 0 取消时限。
 // 不依赖生成器的算法排序，也不保证所有紧预算实例都能找到可行解。
 struct Option {
     ll id;
     i128 s = 0, t = 0, d = 0, cost = 0;
-    ld value = 0, space = 0, time = 0; // 归一化后的搜索指标
+    // 这里只控制启发式排序，用 double 减小候选体积并加快反复扫描。
+    // 实际资源、代价及最终决胜仍使用 i128。
+    double value = 0, space = 0, time = 0;
 };
 
 struct Object {
@@ -27,6 +53,8 @@ struct Solution {
 };
 
 struct Solver {
+    using Clock = chrono::steady_clock;
+    Clock::time_point begin=Clock::now(),deadline=Clock::time_point::max();
     bool smallComplete = false;
     long long smallNodes = 0;
     int coreTried = 0, coreHits = 0;
@@ -40,15 +68,19 @@ struct Solver {
     bool useMod=true,useRegret=true; // 可关闭两项实验，便于在相同输入上作消融比较。
     ld guideS=0,guideT=0,costScale=1;
     i128 costBase=0;
-    int searchLimit = 0; // 0：只限制工作量；正数：另外限制搜索毫秒数。
+    int searchLimit = 1800; // 包括本例读入；0 表示只限制工作量。
+    int priceRounds=0;
     int n;
     i128 capacity, budget;
     ld spaceScale, timeScale;
     vector<Object> obj;
+    // 价格扫描只读三个浮点数，连续存放，避免每轮跨过整块宽整数候选。
+    struct Price { double value,space,time; };
+    vector<Price> prices;
     Solution best;
     bool found = false;
     vector<Solution> near; // 最接近可行的三个不同组合
-    int beamLimit = 800, beamTried = 0, beamDone = 0, beamHit = 0, beamRepair = 0;
+    int beamLimit = 400, beamTried = 0, beamDone = 0, beamHit = 0, beamRepair = 0;
     int beamGroup = 0; // 完整处理过的最大组大小
     int beamProgress = 0; // 降低了超限程度，但尚未完全可行的次数
     array<int, 3> stageCalls{};
@@ -122,22 +154,24 @@ struct Solver {
     // mode：0 为价格选择，1/2/3 分别为最小代价/空间/时间起点。
     Solution choose(int mode, ld ls = 0, ld lt = 0) const {
         vector<int> x(n, 0);
+        double ps = (double)ls, pt = (double)lt;
+        const Price* price=prices.data();
         for (int i = 0; i < n; ++i) {
             const auto& opt = obj[i].opt;
-            auto score = [&](const Option& o) {
-                return o.value + ls * o.space + lt * o.time;
+            auto score = [&](const Price& o) {
+                return o.value + ps * o.space + pt * o.time;
             };
             // 保存当前最优分数，价格搜索中每个候选只计算一次。
             if (mode == 0) {
-                ld lowest = score(opt[0]);
+                double lowest = score(price[0]);
                 for (int j = 1; j < (int)opt.size(); ++j) {
-                    ld v = score(opt[j]);
+                    double v = score(price[j]);
                     if (v < lowest || (v == lowest && lessOption(opt[j], opt[x[i]]))) {
                         lowest = v;
                         x[i] = j;
                     }
                 }
-                continue;
+                price+=opt.size();continue;
             }
             for (int j = 1; j < (int)opt.size(); ++j) {
                 const auto& a = opt[j];
@@ -158,6 +192,7 @@ struct Solver {
         for (int pass = 0; pass < 4 && !feasible(a); ++pass) {
             bool changed = false;
             for (int i = 0; i < n; ++i) {
+                if((i&255)==0 && Clock::now()>=deadline)return;
                 const auto& opt = obj[i].opt;
                 int old = a.x[i], pick = old;
                 ld current = violation(a.s, a.t), lowest = current;
@@ -184,6 +219,7 @@ struct Solver {
         for (int pass = 0; pass < 2; ++pass) {
             bool changed = false;
             for (int i = 0; i < n; ++i) {
+                if((i&255)==0 && Clock::now()>=deadline)return;
                 const auto& opt = obj[i].opt;
                 int old = a.x[i], pick = old;
                 for (int j = 0; j < (int)opt.size(); ++j) {
@@ -200,7 +236,6 @@ struct Solver {
         }
     }
 
-    using Clock = chrono::steady_clock;
     struct Node { int prev, choice; }; // 只记录保留状态的父节点，避免复制千个选择
     struct State {
         i128 s = 0, t = 0, d = 0, cost = 0;
@@ -506,7 +541,8 @@ struct Solver {
 
     void largeSearch() {
         if (beamLimit <= 0) return;
-        auto begin = Clock::now(), end = begin + chrono::milliseconds(beamLimit);
+        auto begin = Clock::now(), end = min(deadline,begin + chrono::milliseconds(beamLimit));
+        if(begin>=end)return;
         vector<int> ids;
         size_t m = 0;
         for (int i = 0; i < n; ++i) {
@@ -567,7 +603,7 @@ struct Solver {
 
     bool read() {
         ll c, b, wr, wc, ws;
-        cin >> n >> c >> b >> wr >> wc >> ws;
+        input >> n >> c >> b >> wr >> wc >> ws;
         capacity = c; budget = b;
         spaceScale = max(1LL, c); timeScale = max(1LL, b);
         obj.resize(n);
@@ -575,16 +611,17 @@ struct Solver {
         for (auto& item : obj) {
             ll type, original, freq, priority, latency;
             int m;
-            cin >> item.id >> type >> original >> freq >> priority >> latency >> m;
+            input >> item.id >> type >> original >> freq >> priority >> latency >> m;
+            item.opt.reserve(m);
             for (int j = 0; j < m; ++j) {
                 Option o;
                 int stages, previous = -1;
-                cin >> o.id >> stages;
+                input >> o.id >> stages;
                 o.s = original;
                 bool legal = stages >= 0 && stages <= 2;
                 for (int k = 0; k < stages; ++k) {
                     ll alg, input, output, t, d;
-                    cin >> alg >> input >> output >> t >> d;
+                    ::input >> alg >> input >> output >> t >> d;
                     if (alg < 1 || alg > 3 || alg == previous || input != o.s
                         || input < 0 || output < 0 || t < 0 || d < 0) legal = false;
                     previous = (int)alg;
@@ -600,7 +637,7 @@ struct Solver {
             }
             if (item.opt.empty()) valid = false;
         }
-        if (!cin || !valid) return false;
+        if (!input || !valid) return false;
 
         // 减去每组最小代价不影响选择；按总代价变化范围统一缩放。
         // 相比按最大绝对代价缩放，这能消除各候选共有的大额常数。
@@ -629,17 +666,23 @@ struct Solver {
     // 安全支配删除：资源都不更多，且完整决胜顺序更优时，才可替代。
     // 不按浮点价格或“接近”关系删除候选。
     void simplify() {
+        vector<char> keep;
         for (auto& item : obj) {
-            vector<Option> keep;
-            for (const auto& a : item.opt) {
+            // 先标记再原地压缩，省去每个对象一次分配和整组复制。
+            keep.assign(item.opt.size(), true);
+            for (int j = 0; j < (int)item.opt.size(); ++j) {
+                const auto& a = item.opt[j];
                 bool dominated = false;
                 for (const auto& b : item.opt)
                     if (b.s <= a.s && b.t <= a.t && b.cost <= a.cost && lessOption(b,a)) {
                         dominated = true; break;
                     }
-                if (!dominated) keep.push_back(a);
+                keep[j] = !dominated;
             }
-            item.opt = move(keep);
+            int count = 0;
+            for (int j = 0; j < (int)item.opt.size(); ++j)
+                if (keep[j]) { if (count != j) item.opt[count] = item.opt[j]; ++count; }
+            item.opt.resize(count);
         }
     }
 
@@ -870,6 +913,9 @@ struct Solver {
         enumerate(0,mid,left); if(stopped)return false;
         enumerate(mid,k,right); if(stopped)return false;
         if(left.empty() || right.empty())return true;
+        // 排序不能中途打断。剩余时间很少时，避免再开始一大批可选排序。
+        if(end!=Clock::time_point::max() && chrono::duration_cast<chrono::milliseconds>(end-Clock::now()).count()
+            < 15+(ll)(left.size()+right.size())/4000)return false;
         sort(left.begin(),left.end(),[](const Half& x,const Half& y){return x.t>y.t;});
         sort(right.begin(),right.end(),[](const Half& x,const Half& y){return x.t<y.t;});
         vector<i128> coord; coord.reserve(right.size());
@@ -1073,7 +1119,11 @@ struct Solver {
                     if(!feasible(result))return false;
                     // 找到解后继续少量搜索，按真实目标挑更好的组合。
                     // 所有工作仍计入原有上限；最多多检查 400 万配对、32 份可行解。
-                    if(!hit)stopAt=min(workLimit,modPairs+4000000);
+                    if(!hit){
+                        stopAt=min(workLimit,modPairs+4000000);
+                        // 有解后只留少量时间降代价，优先确保及时输出可行解。
+                        if(searchLimit>0)end=min(end,Clock::now()+chrono::milliseconds(80));
+                    }
                     if(!hit || better(result,start))start=result;
                     hit=true;++modHits;save(result);
                     if(modHits>=32)stopAt=modPairs;
@@ -1084,6 +1134,7 @@ struct Solver {
                     size_t size=1;while(size<rightPairs.size()*2)size*=2;
                     vector<int> slots(size,-1);
                     for(int j=0;j<(int)rightPairs.size();++j){
+                        if((j&4095)==0 && Clock::now()>=end)return hit;
                         size_t p=hashValue(rightPairs[j].x)&(size-1);
                         while(slots[p]>=0 && rightPairs[slots[p]].x!=rightPairs[j].x)p=(p+1)&(size-1);
                         if(slots[p]<0 || rightPairs[j].y<rightPairs[slots[p]].y)slots[p]=j;
@@ -1095,6 +1146,8 @@ struct Solver {
                     });
                 }else{
                     // 窄区间：右表按 x 排序，前缀最小 y 同时处理两个预算。
+                    if(end!=Clock::time_point::max() && chrono::duration_cast<chrono::milliseconds>(end-Clock::now()).count()
+                        < 10+(ll)rightPairs.size()/5000)return hit;
                     sort(rightPairs.begin(),rightPairs.end(),[](const Pair& a,const Pair& b){return a.x<b.x;});
                     vector<int> bestPrefix(rightPairs.size());int best=0;
                     for(int j=0;j<(int)rightPairs.size();++j){
@@ -1128,6 +1181,17 @@ struct Solver {
         i128 c=capacity-start.s,b=budget-start.t;
         for(int i:group){const auto&o=obj[i].opt[start.x[i]];c+=o.s;b+=o.t;}
         if(c<0 || b<0)return false;
+        // 两种资源可以对调。按各自“最小值到最大值”的区间衡量预算松紧，
+        // 让左流从较宽松资源的大值开始，通常更早碰到紧资源下的可行搭配。
+        // 只改变扫描顺序，不限制候选，不影响完整执行时的精确性。
+        i128 loS=0,loT=0,spanS=0,spanT=0;
+        for(int i:group){
+            i128 s0=obj[i].opt[0].s,s1=s0,t0=obj[i].opt[0].t,t1=t0;
+            for(const auto&o:obj[i].opt){s0=min(s0,o.s);s1=max(s1,o.s);t0=min(t0,o.t);t1=max(t1,o.t);}
+            loS+=s0;loT+=t0;spanS+=s1-s0;spanT+=t1-t0;
+        }
+        bool exchange=(ld)(c-loS)/max((ld)1,(ld)spanS)>(ld)(b-loT)/max((ld)1,(ld)spanT);
+        if(exchange)swap(c,b);
         struct Entry { ll s,t; uint32_t code; };
         array<vector<Entry>,4> part;
         bool stopped=false;
@@ -1140,8 +1204,9 @@ struct Solver {
                 const auto& opts=obj[group[p]].opt;
                 for(int j=0;j<(int)opts.size();++j){
                     const auto&o=opts[j];
-                    if(o.s>c-a.s || o.t>b-a.t)continue;
-                    dfs(p+1,{a.s+(ll)o.s,a.t+(ll)o.t,a.code*(uint32_t)opts.size()+(uint32_t)j});
+                    ll s=(ll)(exchange?o.t:o.s),t=(ll)(exchange?o.s:o.t);
+                    if(s>c-a.s || t>b-a.t)continue;
+                    dfs(p+1,{a.s+s,a.t+t,a.code*(uint32_t)opts.size()+(uint32_t)j});
                 }
             };
             dfs(cut[h],{0,0,0});
@@ -1151,74 +1216,160 @@ struct Solver {
             });
         }
         // 每行是一条有序序列：固定第一段状态，依次配第二段状态。
-        // 堆里每行只放一个元素，所以不需要保存整张笛卡尔积。
+        // 每行只保留一个待访问元素，按整数键分桶，再用小堆归并当前桶。
         struct Item { ll t; int x,y; };
         struct Stream {
             const vector<Entry>& a;
             const vector<Entry>& b;
             ll limit;
+            ll after;
             bool descending;
-            vector<Item> heap;
-            bool cmp(const Item& x,const Item& y)const{
-                return descending ? tie(x.t,x.x,x.y)<tie(y.t,y.x,y.y)
-                                  : tie(x.t,x.x,x.y)>tie(y.t,y.x,y.y);
+            vector<Item> row;
+            vector<uint64_t> key;
+            vector<int> head,next,heap;
+            uint64_t base=0;
+            unsigned shift=0;
+            size_t cell=0;
+            bool cmp(int x,int y)const{return key[x]>key[y];}
+            void enqueue(int i){
+                size_t h=key[i]>>shift;
+                next[i]=head[h];head[h]=i;
             }
-            Stream(const vector<Entry>& a,const vector<Entry>& b,ll limit,bool descending)
-                :a(a),b(b),limit(limit),descending(descending){
+            void prepare(){
+                if(!heap.empty())return;
+                while(cell<head.size() && head[cell]<0)++cell;
+                if(cell==head.size())return;
+                for(int i=head[cell];i>=0;i=next[i])heap.push_back(i);
+                head[cell]=-1;
+                make_heap(heap.begin(),heap.end(),[&](int x,int y){return cmp(x,y);});
+            }
+            Stream(const vector<Entry>& a,const vector<Entry>& b,ll limit,bool descending,ll after=-1)
+                :a(a),b(b),limit(limit),after(after),descending(descending){
+                if(limit<=after)return;
+                size_t pairs=0;
                 for(int i=0;i<(int)a.size();++i){
                     if(a[i].t>limit)continue;
-                    int j=0;
-                    if(descending)j=(int)(upper_bound(b.begin(),b.end(),limit-a[i].t,
-                        [](ll t,const Entry& e){return t<e.t;})-b.begin())-1;
-                    if(j>=0 && b[j].t<=limit-a[i].t)heap.push_back({a[i].t+b[j].t,i,j});
+                    int lo=after>=a[i].t ? upper_bound(b.begin(),b.end(),after-a[i].t,
+                        [](ll t,const Entry& e){return t<e.t;})-b.begin():0;
+                    int hi=upper_bound(b.begin(),b.end(),limit-a[i].t,
+                        [](ll t,const Entry& e){return t<e.t;})-b.begin();
+                    if(lo>=hi)continue;
+                    pairs+=hi-lo;
+                    int j=descending?hi-1:lo;
+                    row.push_back({a[i].t+b[j].t,i,j});
                 }
-                make_heap(heap.begin(),heap.end(),[&](const Item& x,const Item& y){return cmp(x,y);});
+                // 键单调递增。高位分桶，只在当前桶内维护小堆；整数桶不丢弃状态。
+                // 按组合数分配桶，平均约两个组合一桶；桶头每张流最多 64 MB。
+                // 大枚举用内存换更小的桶内堆，小枚举不分配整张大桶表。
+                base=after<0?0:(uint64_t)after+1;
+                uint64_t range=(uint64_t)limit-base;
+                size_t cells=min(size_t(1)<<24,max(size_t(4096),pairs/2));
+                while((range>>shift)>=cells)++shift;
+                head.assign((range>>shift)+1,-1);
+                key.resize(row.size());next.resize(row.size());
+                for(int i=0;i<(int)row.size();++i){
+                    key[i]=descending ? limit-row[i].t : row[i].t-base;
+                    enqueue(i);
+                }
+                prepare();
             }
             bool empty()const{return heap.empty();}
-            const Item& top()const{return heap.front();}
+            const Item& top()const{return row[heap[0]];}
             Item pop(){
-                Item z=heap.front(),next;
+                int cur=heap[0];Item z=row[cur];
                 int j=z.y+(descending?-1:1);
-                if(j>=0 && j<(int)b.size() && b[j].t<=limit-a[z.x].t){
-                    next={a[z.x].t+b[j].t,z.x,j};
-                }else{
-                    next=heap.back();heap.pop_back();
+                bool same=false;
+                if(j>=0 && j<(int)b.size() && b[j].t<=limit-a[z.x].t
+                    && a[z.x].t+b[j].t>after){
+                    row[cur]={a[z.x].t+b[j].t,z.x,j};
+                    key[cur]=descending ? limit-row[cur].t : row[cur].t-base;
+                    same=(key[cur]>>shift)==cell;
+                    if(!same)enqueue(cur);
                 }
-                // 行内下一个元素的优先级只会降低；替换堆顶后向下调整一次即可。
+                int v;
+                if(same)v=cur;
+                else{v=heap.back();heap.pop_back();}
+                // 替换堆顶，只向下调整；跨桶时挂到桶链表，当前桶处理完才建下一桶。
                 size_t p=0;
                 while(p*2+1<heap.size()){
                     size_t child=p*2+1;
                     if(child+1<heap.size() && cmp(heap[child],heap[child+1]))++child;
-                    if(!cmp(next,heap[child]))break;
+                    if(!cmp(v,heap[child]))break;
                     heap[p]=heap[child];p=child;
                 }
-                if(!heap.empty())heap[p]=next;
-                return z;
+                if(!heap.empty())heap[p]=v;
+                prepare();return z;
             }
         };
-        Stream ls(part[0],part[1],(ll)b,true),rs(part[2],part[3],(ll)b,false);
-        i128 minSpace=c+1;
-        Item bestRight{};
-        while(!ls.empty()){
-            if((streamPairs&4095)==0 && Clock::now()>=end)return false;
-            Item l=ls.pop();++streamPairs;
-            i128 sl=(i128)part[0][l.x].s+part[1][l.y].s;
-            if(sl>c)continue;
-            while(!rs.empty() && rs.top().t<=b-l.t){
-                Item r=rs.pop();++streamPairs;
-                i128 sr=(i128)part[2][r.x].s+part[3][r.y].s;
-                if(sr<minSpace){minSpace=sr;bestRight=r;}
+        // 把左半时间切成若干不相交的区间，优先扫靠近预计可行位置的区间。
+        // 每个区间都精确初始化右前缀，左右组合不重复出堆；全部区间仍覆盖完整搜索。
+        // 各组选项的均值、方差只用于访问顺序，不据此删状态或判无解。
+        ld mean[2]={},var[2]={};
+        for(int p=0;p<k;++p){
+            const auto& opts=obj[group[p]].opt;ld avg=0,v=0;
+            for(const auto&o:opts)avg+=(ld)(exchange?o.s:o.t)/opts.size();
+            for(const auto&o:opts){ld d=(ld)(exchange?o.s:o.t)-avg;v+=d*d/opts.size();}
+            mean[p>=mid]+=avg;var[p>=mid]+=v;
+        }
+        ld total=var[0]+var[1],target=(ld)b/2,sigma=0;
+        if(total>0){
+            target=mean[0]+((ld)b-mean[0]-mean[1])*var[0]/total;
+            sigma=sqrtl(var[0]*var[1]/total);
+        }
+        vector<ll> borders={-1,(ll)b};
+        for(int q=-5;q<=5;++q)
+            borders.push_back((ll)max((ld)-1,min((ld)b,floorl(target+q*sigma/2))));
+        sort(borders.begin(),borders.end());borders.erase(unique(borders.begin(),borders.end()),borders.end());
+        vector<int> bands(borders.size()-1);iota(bands.begin(),bands.end(),0);
+        sort(bands.begin(),bands.end(),[&](int x,int y){
+            return fabsl(((ld)borders[x]+borders[x+1])/2-target)
+                 < fabsl(((ld)borders[y]+borders[y+1])/2-target);
+        });
+        // 第四表前缀最小空间：O(第三表大小 * log 第四表大小) 跳过整个右前缀。
+        vector<int> prefix(part[3].size());int pick=0;
+        for(int j=0;j<(int)part[3].size();++j){
+            if(part[3][j].s<part[3][pick].s)pick=j;
+            prefix[j]=pick;
+        }
+        for(int band:bands){
+            if(Clock::now()>=end)return false;
+            ll leftLimit=borders[band+1],leftAfter=borders[band];
+            ll rightAfter=(ll)b-leftLimit,rightLimit=leftAfter<0?(ll)b:(ll)b-leftAfter-1;
+            Stream ls(part[0],part[1],leftLimit,true,leftAfter),rs(part[2],part[3],rightLimit,false,rightAfter);
+            // 每段资源均已限制在 int64 预算内。两段相加用无符号 64 位可精确容纳，
+            // 热循环不必反复做 i128 运算；恢复完整答案后仍用 i128 验算。
+            uint64_t cap=(uint64_t)c, time=(uint64_t)b, minSpace=cap+1;
+            Item bestRight{};
+            for(int i=0;i<(int)part[2].size();++i){
+                if(part[2][i].t>rightAfter)continue;
+                int j=upper_bound(part[3].begin(),part[3].end(),rightAfter-part[2][i].t,
+                    [](ll t,const Entry& e){return t<e.t;})-part[3].begin();
+                if(!j)continue;
+                j=prefix[j-1];
+                uint64_t s=(uint64_t)part[2][i].s+part[3][j].s;
+                if(s<minSpace){minSpace=s;bestRight={part[2][i].t+part[3][j].t,i,j};}
+            }
+            while(!ls.empty()){
                 if((streamPairs&4095)==0 && Clock::now()>=end)return false;
+                Item l=ls.pop();++streamPairs;
+                uint64_t sl=(uint64_t)part[0][l.x].s+part[1][l.y].s;
+                if(sl>cap)continue;
+                while(!rs.empty() && (uint64_t)rs.top().t<=time-l.t){
+                    Item r=rs.pop();++streamPairs;
+                    uint64_t sr=(uint64_t)part[2][r.x].s+part[3][r.y].s;
+                    if(sr<minSpace){minSpace=sr;bestRight=r;}
+                    if((streamPairs&4095)==0 && Clock::now()>=end)return false;
+                }
+                if(minSpace>cap-sl)continue;
+                vector<int> x=start.x;
+                uint32_t code[4]={part[0][l.x].code,part[1][l.y].code,
+                    part[2][bestRight.x].code,part[3][bestRight.y].code};
+                for(int h=0;h<4;++h)for(int p=cut[h+1]-1;p>=cut[h];--p){
+                    size_t radix=obj[group[p]].opt.size();x[group[p]]=code[h]%radix;code[h]/=radix;
+                }
+                Solution result=evaluate(x);
+                if(feasible(result)){start=move(result);save(start);return true;}
             }
-            if(minSpace>c-sl)continue;
-            vector<int> x=start.x;
-            uint32_t code[4]={part[0][l.x].code,part[1][l.y].code,
-                part[2][bestRight.x].code,part[3][bestRight.y].code};
-            for(int h=0;h<4;++h)for(int p=cut[h+1]-1;p>=cut[h];--p){
-                size_t radix=obj[group[p]].opt.size();x[group[p]]=code[h]%radix;code[h]/=radix;
-            }
-            Solution result=evaluate(x);
-            if(feasible(result)){start=move(result);save(start);return true;}
         }
         // 只有覆盖所有可调整对象、且没有被时限打断，才能据此判断无可行解。
         streamComplete=true;
@@ -1328,7 +1479,7 @@ struct Solver {
     }
 
     bool solve() {
-        auto end=searchLimit>0 ? Clock::now()+chrono::milliseconds(searchLimit) : Clock::time_point::max();
+        auto end=deadline;
         simplify();
         Solution a=choose(1);
         if(feasible(a)){save(a);return true;}
@@ -1357,6 +1508,9 @@ struct Solver {
             if(streamComplete)return false;
         }
         if(!found && useMod && modularCore(cur,ids,end)){improve(best);return true;}
+        // 已有可行解时，精确核心只是降代价。时间不足就直接保存答案。
+        if(found && end!=Clock::time_point::max()
+            && end-Clock::now()<chrono::milliseconds(500))return true;
         auto pool=buildPools(cur,64,&ids);
         ld logCount=0;
         for(int i:ids)logCount+=logl((ld)obj[i].opt.size());
@@ -1365,10 +1519,13 @@ struct Solver {
             if(!found && !near.empty())cur=near[round%near.size()];
             auto group=selectGroup(cur,pool,ids,count,round);
             sort(group.begin(),group.end());
-            while(!group.empty() && splitCore(group,coreLimit)<0)group.pop_back();
+            // 已经可行时用较小核心降代价，避免仅枚举就吃完整个优化时段。
+            size_t localLimit=found && searchLimit>0?min(coreLimit,size_t(200000)):coreLimit;
+            while(!group.empty() && splitCore(group,localLimit)<0)group.pop_back();
             if(group.empty())break;
             auto remaining=chrono::duration_cast<chrono::milliseconds>(end-Clock::now()).count();
-            auto coreEnd=found?end:Clock::now()+chrono::milliseconds(max(0LL,remaining)/2);
+            auto coreEnd=found?min(end,Clock::now()+chrono::milliseconds(250))
+                              :Clock::now()+chrono::milliseconds(max(0LL,remaining)/2);
             bool complete=exactCore(cur,group,coreEnd);
             if(complete && group.size()==ids.size()){smallComplete=true;return found;}
             if(found){cur=best;break;} // 首先修好可行性，避免反复花费大枚举预算。
@@ -1392,9 +1549,16 @@ struct Solver {
         ld ls = 0, lt = 0;
         size_t m = 0;
         for (const auto& item : obj) m += item.opt.size();
-        int rounds = max(40, min(80, (int)(8000000 / max((size_t)1, m))));
+        prices.clear();prices.reserve(m);
+        for(const auto& item:obj)for(const auto& o:item.opt)
+            prices.push_back({o.value,o.space,o.time});
+        int rounds = max(16, min(80, (int)(8000000 / max((size_t)1, m))));
+        auto priceEnd=deadline;
+        if(searchLimit>0)priceEnd=Clock::now()+(deadline-Clock::now())/3;
         ld bestBound=-numeric_limits<ld>::infinity();
         for (int round = 0; round < rounds; ++round) {
+            if(Clock::now()>=priceEnd)break;
+            ++priceRounds;
             a = choose(0, ls, lt);
             save(a);
             // 用近似拉格朗日下界挑选价格；浮点结果仅用于选组，不作安全剪枝。
@@ -1432,8 +1596,8 @@ int main(int argc, char** argv) {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     bool stats = false;
-    int beamLimit = 800;
-    int searchLimit = 0;
+    int beamLimit = 400;
+    int searchLimit = 1800;
     bool useMod=true,useRegret=true;
     for (int i = 1; i < argc; ++i) {
         string arg = argv[i];
@@ -1444,19 +1608,22 @@ int main(int argc, char** argv) {
             beamLimit = max(0, min(60000, atoi(argv[++i])));
         else if (arg == "--search-ms" && i + 1 < argc)
             searchLimit = max(0, min(60000, atoi(argv[++i])));
-        else { cerr << "Usage: baseline_hybrid [--stats] [--beam-ms 800] [--search-ms 0] [--no-mod] [--no-regret]\n"; return 1; }
+        else { cerr << "Usage: baseline_hybrid [--stats] [--beam-ms 400] [--search-ms 1800] [--no-mod] [--no-regret]\n"; return 1; }
     }
     int q;
-    if (!(cin >> q)) return 0;
+    if (!(input >> q)) return 0;
+    auto totalEnd=Solver::Clock::now()+chrono::milliseconds(18500);
     for (int tc = 1; tc <= q; ++tc) {
         Solver solver;
         solver.beamLimit = beamLimit;
         solver.searchLimit = searchLimit;
+        if(searchLimit>0)solver.deadline=min(totalEnd,solver.begin+chrono::milliseconds(searchLimit));
         solver.useMod=useMod;solver.useRegret=useRegret;
         if (!solver.read()) {
             cerr << "Case #" << tc << ": invalid input or no legal candidate\n";
             return 1;
         }
+        double readMs=chrono::duration<double,milli>(Solver::Clock::now()-solver.begin).count();
         if (!solver.solve()) {
             if(stats)cerr<<"mod_hits="<<solver.modHits<<" mod_rounds="<<solver.modRounds<<" mod_pairs="<<solver.modPairs
                          <<" bound_removed="<<solver.boundRemoved<<" stream_pairs="<<solver.streamPairs
@@ -1479,11 +1646,16 @@ int main(int argc, char** argv) {
                  << " beam_repairs=" << solver.beamRepair << " max_group=" << solver.beamGroup
                  << " partial_repairs=" << solver.beamProgress
                  << " stages=" << solver.stageCalls[0] << ',' << solver.stageCalls[1] << ',' << solver.stageCalls[2]
+                 << " price_rounds=" << solver.priceRounds
                  << " beam_ms=" << solver.beamMs << '\n';
-        cout << "Case #" << tc << ":\n";
+        // 拼成连续缓冲区再输出，避免十万行逐字段格式化。
+        string output="Case #"+to_string(tc)+":\n";
+        output.reserve(32*(size_t)solver.n);
         for (int i = 0; i < solver.n; ++i)
-            cout << solver.obj[i].id << ' '
-                 << solver.obj[i].opt[solver.best.x[i]].id << '\n';
+            output+=to_string(solver.obj[i].id)+' '+to_string(solver.obj[i].opt[solver.best.x[i]].id)+'\n';
+        fwrite(output.data(),1,output.size(),stdout);fflush(stdout);
+        if(stats)cerr<<"read_ms="<<readMs<<" case_ms="
+                    <<chrono::duration<double,milli>(Solver::Clock::now()-solver.begin).count()<<'\n';
     }
     return 0;
 }
