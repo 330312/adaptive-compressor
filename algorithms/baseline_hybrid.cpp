@@ -5,7 +5,7 @@ using ll = long long;
 using i128 = __int128_t;
 using ld = long double;
 
-// 通用双资源折半搜索 + 安全支配删除 + 分阶段近似搜索。
+// 资源下界剪枝 + 双资源折半 / 四段流式搜索 + 分阶段近似搜索。
 // 编译：g++ -std=c++17 -O2 baseline_hybrid.cpp -o baseline_hybrid.exe
 // --stats 输出搜索统计；--beam-ms 800 设置近似 DP 软预算，0 表示关闭。
 // 默认按状态数和查询次数限制工作量；--search-ms 1800 可另设搜索软时限。
@@ -31,6 +31,9 @@ struct Solver {
     long long smallNodes = 0;
     int coreTried = 0, coreHits = 0;
     long long sampleQueries = 0;
+    long long streamPairs = 0;
+    bool streamComplete = false; // 只表示全量可行性检查结束，不表示目标最优。
+    int boundRemoved = 0;
     int searchLimit = 0; // 0：只限制工作量；正数：另外限制搜索毫秒数。
     int n;
     i128 capacity, budget;
@@ -616,6 +619,114 @@ struct Solver {
         }
     }
 
+    // 其余对象即使各取最小资源，该候选仍超预算，就不可能出现在可行解里。
+    // 删除后立即更新下界，使一个对象的确定选择继续约束其他对象。
+    bool resourceBounds() {
+        vector<i128> ms(n), mt(n);
+        i128 sumS=0,sumT=0;
+        vector<int> order(n);iota(order.begin(),order.end(),0);
+        vector<ld> span(n);
+        for(int i=0;i<n;++i){
+            auto& opt=obj[i].opt;
+            ms[i]=opt[0].s;mt[i]=opt[0].t;
+            i128 hiS=ms[i],hiT=mt[i];
+            for(const auto& o:opt){
+                ms[i]=min(ms[i],o.s);mt[i]=min(mt[i],o.t);
+                hiS=max(hiS,o.s);hiT=max(hiT,o.t);
+            }
+            sumS+=ms[i];sumT+=mt[i];
+            span[i]=(ld)(hiS-ms[i])/spaceScale+(ld)(hiT-mt[i])/timeScale;
+        }
+        // 大影响对象先处理，减少下界传播需要的扫描次数。
+        sort(order.begin(),order.end(),[&](int x,int y){
+            return span[x]!=span[y]?span[x]>span[y]:x<y;
+        });
+        if(sumS>capacity || sumT>budget)return false;
+        // 任意非负整数 a、b 都给出必要条件 sum(a*s+b*t)<=a*C+b*B。
+        // 下界取每组最小加权资源；排除一个候选时，其他组仍按最乐观情况计算。
+        vector<pair<ll,ll>> cuts={{1,0},{0,1},{1,1}};
+        auto addCut=[&](ll a,ll b){
+            ll g=gcd(a,b);a/=g;b/=g;
+            // 限制系数只是选择搜索方向；所有剪枝仍用精确整数，不会舍入资源。
+            // N<=100000、资源为 int64 时，乘积与求和都能放进 i128。
+            ll scale=(ll)(((i128)max(a,b)+999999999999LL)/1000000000000LL);
+            if(scale>1){a=max(1LL,a/scale);b=max(1LL,b/scale);}
+            if(find(cuts.begin(),cuts.end(),make_pair(a,b))==cuts.end())cuts.push_back({a,b});
+        };
+        for(ld factor:{(ld)0.0625,(ld)0.25,(ld)1,(ld)4,(ld)16}){
+            ld ratio=timeScale/spaceScale*factor;
+            if(ratio>=1)addCut(1000000,max(1LL,(ll)roundl(1000000/ratio)));
+            else addCut(max(1LL,(ll)roundl(1000000*ratio)),1000000);
+        }
+        // 资源变化最大的两个对象提供额外方向：取 (s,t) 下凸包的边法向量。
+        // 这能精确表示明显的资源取舍比例，同时避免遍历全体对象的所有斜率。
+        for(int p=0;p<min(n,2);++p){
+            const auto& opt=obj[order[p]].opt;
+            vector<int> sorted(opt.size()),hull;
+            iota(sorted.begin(),sorted.end(),0);
+            sort(sorted.begin(),sorted.end(),[&](int x,int y){return tie(opt[x].s,opt[x].t)<tie(opt[y].s,opt[y].t);});
+            for(int j:sorted){
+                if(!hull.empty() && (opt[j].s==opt[hull.back()].s || opt[j].t>=opt[hull.back()].t))continue;
+                while(hull.size()>=2){
+                    const auto& a=opt[hull[hull.size()-2]];const auto& b=opt[hull.back()];
+                    i128 cross=(b.s-a.s)*(opt[j].t-b.t)-(b.t-a.t)*(opt[j].s-b.s);
+                    if(cross>0)break;
+                    hull.pop_back();
+                }
+                hull.push_back(j);
+            }
+            for(int j=1;j<(int)hull.size();++j){
+                const auto& a=opt[hull[j-1]];const auto& b=opt[hull[j]];
+                addCut((ll)(a.t-b.t),(ll)(b.s-a.s));
+            }
+        }
+        int q=cuts.size();
+        vector<vector<i128>> low(q,vector<i128>(n));
+        vector<i128> sum(q),limit(q);
+        bool canPrune=false;
+        for(int h=0;h<q;++h){
+            auto [a,b]=cuts[h];limit[h]=(i128)a*capacity+(i128)b*budget;
+            i128 maxGap=0;
+            for(int i=0;i<n;++i){
+                low[h][i]=(i128)a*obj[i].opt[0].s+(i128)b*obj[i].opt[0].t;
+                i128 hi=low[h][i];
+                for(const auto&o:obj[i].opt){
+                    i128 v=a*o.s+b*o.t;low[h][i]=min(low[h][i],v);hi=max(hi,v);
+                }
+                sum[h]+=low[h][i];
+                maxGap=max(maxGap,hi-low[h][i]);
+            }
+            if(sum[h]>limit[h])return false;
+            if(maxGap>limit[h]-sum[h])canPrune=true;
+        }
+        // 若每个方向的余量都覆盖任意单个候选的增量，本轮不可能删项，省去扫描。
+        if(!canPrune)return true;
+        for(int pass=0;pass<8;++pass){
+            bool changed=false;
+            for(int i:order){
+                auto& opt=obj[i].opt;size_t old=opt.size();
+                opt.erase(remove_if(opt.begin(),opt.end(),[&](const Option& o){
+                    for(int h=0;h<q;++h){
+                        auto [a,b]=cuts[h];
+                        if(sum[h]-low[h][i]+a*o.s+b*o.t>limit[h])return true;
+                    }
+                    return false;
+                }),opt.end());
+                if(opt.empty())return false;
+                if(opt.size()==old)continue;
+                boundRemoved+=(int)(old-opt.size());changed=true;
+                for(int h=0;h<q;++h){
+                    auto [a,b]=cuts[h];i128 v=a*opt[0].s+b*opt[0].t;
+                    for(const auto&o:opt)v=min(v,a*o.s+b*o.t);
+                    sum[h]+=v-low[h][i];low[h][i]=v;
+                    if(sum[h]>limit[h])return false;
+                }
+            }
+            if(!changed)break;
+        }
+        return true;
+    }
+
     // 小规模 DFS：不离散化资源。完整搜完才标记 smallComplete。
     // N=20、每组10项仍可能很难，因此同时限制节点和时间。
     void exactSmall(const vector<int>& ids, Clock::time_point deadline) {
@@ -659,6 +770,7 @@ struct Solver {
     // 每半至多约 100 万状态：两半状态、坐标和树状数组约 200 MB。
     // 编码用混合进制，长度由候选组合数决定，不限制对象数或每项占几位。
     static constexpr size_t coreLimit = 1100000;
+    static constexpr size_t streamLimit = size_t(1)<<25; // 每半至多约 3355 万组合，只流式访问。
     struct Half { i128 s, t, cost, d; uint32_t code; };
 
     // 按原输入顺序切分，并找两半枚举量最均衡的位置。
@@ -774,10 +886,120 @@ struct Solver {
         return !stopped;
     }
 
+    // 四段折半：只保存四张小表，用堆按时间生成两半的组合。
+    // 左半时间递减，右半时间递增；所有已满足时间的右状态中，只需记最小空间。
+    // 它精确检查可行性，不比较全部可行组合的目标值。
+    bool streamCore(Solution& start, const vector<int>& group, Clock::time_point end) {
+        int mid=splitCore(group,streamLimit),k=group.size();
+        if(mid<0 || Clock::now()>=end)return false;
+        vector<int> left(group.begin(),group.begin()+mid),right(group.begin()+mid,group.end());
+        int lm=splitCore(left,coreLimit),rm=splitCore(right,coreLimit);
+        if(lm<0 || rm<0)return false;
+        int cut[5]={0,lm,mid,mid+rm,k};
+        i128 c=capacity-start.s,b=budget-start.t;
+        for(int i:group){const auto&o=obj[i].opt[start.x[i]];c+=o.s;b+=o.t;}
+        if(c<0 || b<0)return false;
+        struct Entry { ll s,t; uint32_t code; };
+        array<vector<Entry>,4> part;
+        bool stopped=false;
+        size_t nodes=0;
+        for(int h=0;h<4;++h){
+            function<void(int,Entry)> dfs=[&](int p,Entry a){
+                if(stopped)return;
+                if((++nodes&4095)==0 && Clock::now()>=end){stopped=true;return;}
+                if(p==cut[h+1]){part[h].push_back(a);return;}
+                const auto& opts=obj[group[p]].opt;
+                for(int j=0;j<(int)opts.size();++j){
+                    const auto&o=opts[j];
+                    if(o.s>c-a.s || o.t>b-a.t)continue;
+                    dfs(p+1,{a.s+(ll)o.s,a.t+(ll)o.t,a.code*(uint32_t)opts.size()+(uint32_t)j});
+                }
+            };
+            dfs(cut[h],{0,0,0});
+            if(stopped || part[h].empty())return false;
+            sort(part[h].begin(),part[h].end(),[](const Entry& x,const Entry& y){
+                return tie(x.t,x.s,x.code)<tie(y.t,y.s,y.code);
+            });
+        }
+        // 每行是一条有序序列：固定第一段状态，依次配第二段状态。
+        // 堆里每行只放一个元素，所以不需要保存整张笛卡尔积。
+        struct Item { ll t; int x,y; };
+        struct Stream {
+            const vector<Entry>& a;
+            const vector<Entry>& b;
+            ll limit;
+            bool descending;
+            vector<Item> heap;
+            bool cmp(const Item& x,const Item& y)const{
+                return descending ? tie(x.t,x.x,x.y)<tie(y.t,y.x,y.y)
+                                  : tie(x.t,x.x,x.y)>tie(y.t,y.x,y.y);
+            }
+            Stream(const vector<Entry>& a,const vector<Entry>& b,ll limit,bool descending)
+                :a(a),b(b),limit(limit),descending(descending){
+                for(int i=0;i<(int)a.size();++i){
+                    if(a[i].t>limit)continue;
+                    int j=0;
+                    if(descending)j=(int)(upper_bound(b.begin(),b.end(),limit-a[i].t,
+                        [](ll t,const Entry& e){return t<e.t;})-b.begin())-1;
+                    if(j>=0 && b[j].t<=limit-a[i].t)heap.push_back({a[i].t+b[j].t,i,j});
+                }
+                make_heap(heap.begin(),heap.end(),[&](const Item& x,const Item& y){return cmp(x,y);});
+            }
+            bool empty()const{return heap.empty();}
+            const Item& top()const{return heap.front();}
+            Item pop(){
+                Item z=heap.front(),next;
+                int j=z.y+(descending?-1:1);
+                if(j>=0 && j<(int)b.size() && b[j].t<=limit-a[z.x].t){
+                    next={a[z.x].t+b[j].t,z.x,j};
+                }else{
+                    next=heap.back();heap.pop_back();
+                }
+                // 行内下一个元素的优先级只会降低；替换堆顶后向下调整一次即可。
+                size_t p=0;
+                while(p*2+1<heap.size()){
+                    size_t child=p*2+1;
+                    if(child+1<heap.size() && cmp(heap[child],heap[child+1]))++child;
+                    if(!cmp(next,heap[child]))break;
+                    heap[p]=heap[child];p=child;
+                }
+                if(!heap.empty())heap[p]=next;
+                return z;
+            }
+        };
+        Stream ls(part[0],part[1],(ll)b,true),rs(part[2],part[3],(ll)b,false);
+        i128 minSpace=c+1;
+        Item bestRight{};
+        while(!ls.empty()){
+            if((streamPairs&4095)==0 && Clock::now()>=end)return false;
+            Item l=ls.pop();++streamPairs;
+            i128 sl=(i128)part[0][l.x].s+part[1][l.y].s;
+            if(sl>c)continue;
+            while(!rs.empty() && rs.top().t<=b-l.t){
+                Item r=rs.pop();++streamPairs;
+                i128 sr=(i128)part[2][r.x].s+part[3][r.y].s;
+                if(sr<minSpace){minSpace=sr;bestRight=r;}
+                if((streamPairs&4095)==0 && Clock::now()>=end)return false;
+            }
+            if(minSpace>c-sl)continue;
+            vector<int> x=start.x;
+            uint32_t code[4]={part[0][l.x].code,part[1][l.y].code,
+                part[2][bestRight.x].code,part[3][bestRight.y].code};
+            for(int h=0;h<4;++h)for(int p=cut[h+1]-1;p>=cut[h];--p){
+                size_t radix=obj[group[p]].opt.size();x[group[p]]=code[h]%radix;code[h]/=radix;
+            }
+            Solution result=evaluate(x);
+            if(feasible(result)){start=move(result);save(start);return true;}
+        }
+        // 只有覆盖所有可调整对象、且没有被时限打断，才能据此判断无可行解。
+        streamComplete=true;
+        return false;
+    }
+
     // 全枚举太大时，保留较大的一侧为随机游走，另一侧仍完整枚举。
     // 右半按时间排序，前缀最小空间可回答“有没有可行搭配”，每次 O(log M)。
     // 左半每次只改一个对象，O(1) 更新资源，因此能查询远多于 M 个组合。
-    // 这里仅找可行解，不声称已遍历全部组合，也不要求恰好取满任何预算。
+    // 这里只找可行解，不声称已遍历全部组合，也不要求恰好取满任何预算。
     bool sampleCore(Solution& start, vector<int> group, Clock::time_point end) {
         sort(group.begin(),group.end());
         int k=group.size(), mid=k;
@@ -879,7 +1101,10 @@ struct Solver {
     bool solve() {
         auto end=searchLimit>0 ? Clock::now()+chrono::milliseconds(searchLimit) : Clock::time_point::max();
         simplify();
-        Solution a=choose(1); save(a);
+        Solution a=choose(1);
+        if(feasible(a)){save(a);return true;}
+        if(!resourceBounds())return false;
+        a=choose(1); save(a);
         if(feasible(a))return true;
         vector<int> ids;
         for(int i=0;i<n;++i)if(obj[i].opt.size()>1)ids.push_back(i);
@@ -897,6 +1122,11 @@ struct Solver {
         solveBase(); beamLimit=oldLimit;
         if(Clock::now()>=end)return found;
         Solution cur=found?best:(!near.empty()?near[0]:a);
+        // 全体组合仍能流式扫完时，先补上确定性的可行性搜索，避免靠随机碰关键组合。
+        if(!found && splitCore(ids,streamLimit)>=0){
+            if(streamCore(cur,ids,end)){improve(best);return true;}
+            if(streamComplete)return false;
+        }
         auto pool=buildPools(cur,64,&ids);
         ld logCount=0;
         for(int i:ids)logCount+=logl((ld)obj[i].opt.size());
@@ -989,14 +1219,17 @@ int main(int argc, char** argv) {
             return 1;
         }
         if (!solver.solve()) {
-            if(stats)cerr<<"small_nodes="<<solver.smallNodes<<" sample_queries="<<solver.sampleQueries
+            if(stats)cerr<<"bound_removed="<<solver.boundRemoved<<" stream_pairs="<<solver.streamPairs
+                         <<" stream_complete="<<solver.streamComplete<<" small_nodes="<<solver.smallNodes<<" sample_queries="<<solver.sampleQueries
                          <<" core_tried="<<solver.coreTried<<" core_hits="<<solver.coreHits<<'\n';
             // 启发式没找到解不等于题目无解；不输出超预算的伪答案。
             cerr << "Case #" << tc << ": heuristic failed to find a feasible solution\n";
             return 1;
         }
         if (stats)
-            cerr << "Case #" << tc << ": small_complete=" << solver.smallComplete << " small_nodes=" << solver.smallNodes
+            cerr << "Case #" << tc << ": bound_removed=" << solver.boundRemoved
+                 << " stream_pairs=" << solver.streamPairs << " stream_complete=" << solver.streamComplete
+                 << " small_complete=" << solver.smallComplete << " small_nodes=" << solver.smallNodes
                  << " sample_queries=" << solver.sampleQueries
                  << " core_tried=" << solver.coreTried << " core_hits=" << solver.coreHits
                  << " beam_tried=" << solver.beamTried

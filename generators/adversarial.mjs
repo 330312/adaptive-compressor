@@ -20,23 +20,28 @@ const chains = [[], [1], [2], [3], [1,2], [1,3], [2,1], [2,3], [3,1], [3,2]];
 export function generate(c,destination=dir) {
     const rnd = random(c.seed), slope = BigInt(c.slope || 1);
     const unit = c.slope ? 1000n : 1n;
-    const original = 1000000000000n/unit, objects = [];
+    // bits 调整数值跨度，用于检查组合数相同、数值精度不同时的表现。
+    if(c.bits!==undefined && (!Number.isInteger(c.bits)||c.bits<8||c.bits>60))throw Error('bits: 8..60');
+    const base=c.bits===undefined?1000000000000n:1n<<BigInt(c.bits);
+    const original = base/unit, objects = [];
     let capacity = 0n, budget = 0n;
     for (let i=0; i<c.n; ++i) {
         const opts = [{w:0n, t:0n}];
         for (let j=1; j<(i<(c.fixed||0) ? 1 : c.m); ++j) {
             // 两次取随机数，避免只随机低 32 位。这里所有单项和预算均在 int64 内。
-            const w = (100000000000n + (BigInt(rnd()) * 4294967296n + BigInt(rnd())) % 800000000000n)/unit;
-            const t = slope*w + BigInt(c.jitter ? rnd()%(c.jitter+1) : 0);
+            const w = (base/10n + (BigInt(rnd()) * 4294967296n + BigInt(rnd())) % (base*4n/5n))/unit;
+            const extra=c.overhead && j>=2 ? 1+rnd()%c.overhead : 0;
+            const t = slope*w + BigInt(c.jitter ? rnd()%(c.jitter+1) : 0)+BigInt(extra);
             opts.push({w,t});
         }
-        const pick = rnd()%opts.length;
+        const pick = rnd()%(c.overhead?Math.min(2,opts.length):opts.length);
         objects.push({opts,pick});
         capacity += original-opts[pick].w;
         budget += opts[pick].t;
     }
     capacity += BigInt(c.slack || 0);
     budget += BigInt(c.slack || 0);
+    if(capacity>9223372036854775807n || budget>9223372036854775807n)throw Error('预算超出 int64');
     const input = ['1', `${c.n} ${capacity} ${budget} 1 2 1`];
     const witness = ['Case #1:'];
     objects.forEach(({opts,pick},i) => {

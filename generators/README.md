@@ -3,8 +3,9 @@
 - `gen_simple.cpp`：队友的小生成器，固定规模、时间种子，输出输入数据。
 - `gen_strong.cpp`：固定种子、多规模、多阶段和紧预算，输出输入、可行见证及元数据。
 - `adversarial.mjs`：小型对抗数据；`--family generalization` 生成另一组紧预算数据。
-- `cases.json`：122 份历史输入的精简生成参数及 SHA256。
+- `cases.json`：140 份输入的精简生成参数及 SHA256。
 - `reproduce.mjs`：按参数恢复指定输入，校验见证并核对 SHA256。
+- `stress.mjs`：运行 18 份固定对抗数据，可同时比较两个可执行程序。
 
 在仓库根目录运行：
 
@@ -33,6 +34,18 @@ node check.mjs generated/test.in
 node generators/reproduce.mjs suite/A-2.in
 node generators/reproduce.mjs adversarial
 node generators/reproduce.mjs generalization/random-48-2-5011.in
+node generators/reproduce.mjs stress
 ```
 
 不带参数只列出用法，不会直接生成大数据。`extreme20` 整组约 1.5 GB，按需生成；输出写入忽略的 `generated/`，同名文件会覆盖。Linux 将 C++ 生成器命名为 `gen`。
+
+对抗数据的 `bits` 控制数值跨度；`overhead` 为部分候选增加压缩时间，使预算极紧时混入大量必然不可行的选择。与 `jitter`、`slack`、`slope` 等参数组合，可以分别检查数值精度、资源下界剪枝、余量和不同资源量纲。见证只用于校验，不会传给求解器。
+
+```powershell
+node generators/stress.mjs ./solver.exe
+node generators/stress.mjs ./solver.exe ./another_solver.exe
+```
+
+脚本逐个生成输入，校验见证及 SHA256，运行程序，再用 `check.mjs` 检查输出。结果写入 `generated/stress/results.json`；没有找到解会单独记录，非法答案则直接报错。单次运行有 60 秒保护上限。
+
+固定对抗集包含数值跨度很大的二选一、多候选、额外时间开销、资源比例差异和预算扰动。目前 `stress/wide-20-9305.in` 仍未找到可行解，对应 `data/unresolved.in`；脚本保留它并返回非零退出码，不跳过失败。
