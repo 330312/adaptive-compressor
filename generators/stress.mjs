@@ -1,24 +1,30 @@
 // 生成并运行本轮对抗数据。可传入第二个程序，在同一批输入上比较。
-// node generators/stress.mjs ./solver.exe [./before.exe]
+// node generators/stress.mjs ./solver.exe [./before.exe] [--family literature]
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {generate} from './adversarial.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const args=process.argv.slice(2);
+let family='stress';const solverArgs=[];
+for(let i=0;i<args.length;){
+    if(args[i]==='--family'){
+        if(!args[i+1])throw Error('--family 缺少数据族');
+        family=args[i+1];args.splice(i,2);
+    }else if(['--no-mod','--no-regret'].includes(args[i]))solverArgs.push(...args.splice(i,1));
+    else ++i;
+}
 if(args.length<1||args.length>2)throw Error('参数：solver [another_solver]');
 const solvers=args.map(s=>path.resolve(s));
 const cases=JSON.parse(fs.readFileSync(new URL('cases.json',import.meta.url)))
-    .filter(c=>c.file.startsWith('stress/'));
+    .filter(c=>c.file.startsWith(family+'/'));
+if(!cases.length)throw Error('找不到数据族：'+family);
 const results=[];
 let failed=false;
 for(const c of cases){
-    const file=generate(c.params,path.join(root,'generated/stress'));
-    const hash=createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-    if(hash!==c.sha256)throw Error('输入 SHA256 不符：'+c.file);
-    const witness=spawnSync(process.execPath,[path.join(root,'check.mjs'),file],
+    const file=path.join(root,'generated',c.file);
+    // 统一复现入口，同时检查可行见证和 SHA256；兼容两种生成器。
+    const witness=spawnSync(process.execPath,[path.join(root,'generators/reproduce.mjs'),c.file],
         {encoding:'utf8',windowsHide:true});
     if(witness.status!==0)throw Error(witness.stderr);
     const row={file:c.file,runs:[]};
@@ -28,9 +34,10 @@ for(const c of cases){
         const start=performance.now();
         let run;
         try{
-            run=spawnSync(solvers[i],['--stats'],{stdio:[inputFd,outputFd,'pipe'],
+            run=spawnSync(solvers[i],['--stats',...(i===0?solverArgs:[])],{stdio:[inputFd,outputFd,'pipe'],
                 encoding:'utf8',windowsHide:true,timeout:60000});
         }finally{fs.closeSync(inputFd);fs.closeSync(outputFd);}
+        if(run.error && run.error.code!=='ETIMEDOUT')throw run.error;
         const ms=Math.round(performance.now()-start);
         let valid=false;
         if(run.status===0){
@@ -41,12 +48,12 @@ for(const c of cases){
             valid=true;
         }
         if(!valid)failed=true;
-        row.runs.push({solver:solvers[i],valid,ms,stats:run.stderr?.trim(),error:run.error?.message});
+        row.runs.push({solver:solvers[i],valid,exitCode:run.status,ms,stats:run.stderr?.trim(),error:run.error?.message});
     }
     results.push(row);
     console.log(c.file+': '+row.runs.map(r=>(r.valid?'通过':'未找到')+' '+r.ms+'ms').join(' / '));
 }
-const report=path.join(root,'generated/stress/results.json');
+const report=path.join(root,'generated',family,'results.json');
 fs.writeFileSync(report,JSON.stringify(results,null,2)+'\n');
 for(let i=0;i<solvers.length;++i)
     console.log(solvers[i]+': '+results.filter(r=>r.runs[i].valid).length+'/'+results.length);

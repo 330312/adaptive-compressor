@@ -3,9 +3,9 @@
 - `gen_simple.cpp`：队友的小生成器，固定规模、时间种子，输出输入数据。
 - `gen_strong.cpp`：固定种子、多规模、多阶段和紧预算，输出输入、可行见证及元数据。
 - `adversarial.mjs`：小型对抗数据；`--family generalization` 生成另一组紧预算数据。
-- `cases.json`：140 份输入的精简生成参数及 SHA256。
+- `cases.json`：247 份输入的精简生成参数及 SHA256。
 - `reproduce.mjs`：按参数恢复指定输入，校验见证并核对 SHA256。
-- `stress.mjs`：运行 18 份固定对抗数据，可同时比较两个可执行程序。
+- `stress.mjs`：按数据族运行并校验，可同时比较两个可执行程序，默认运行 18 份固定对抗数据。
 
 在仓库根目录运行：
 
@@ -39,13 +39,40 @@ node generators/reproduce.mjs stress
 
 不带参数只列出用法，不会直接生成大数据。`extreme20` 整组约 1.5 GB，按需生成；输出写入忽略的 `generated/`，同名文件会覆盖。Linux 将 C++ 生成器命名为 `gen`。
 
-对抗数据的 `bits` 控制数值跨度；`overhead` 为部分候选增加压缩时间，使预算极紧时混入大量必然不可行的选择。与 `jitter`、`slack`、`slope` 等参数组合，可以分别检查数值精度、资源下界剪枝、余量和不同资源量纲。见证只用于校验，不会传给求解器。
+对抗数据的参数可以组合使用，见证只用于校验，不会传给求解器：
+
+| 参数 | 用途 |
+| --- | --- |
+| bits | 数值跨度 |
+| ratio: [a,b]、slope | 压缩时间与节省空间的比例，ratio 支持整数除法产生的舍入 |
+| jitter、slack | 时间扰动与预算余量 |
+| overhead | 部分候选额外增加压缩时间，检查联合资源下界剪枝 |
+| varySize、varyOptions | 不同对象大小、不同候选数 |
+| permute | 随机对象顺序、候选顺序及编号 |
+| costs、weights | 不同频率、优先级、解压时间、权重及恢复时延过滤 |
+| independent | 时间与节省空间独立采样，作为普通数据对照 |
+| fixed | 前若干对象只有一个候选，检查有效组合数与总 N 的区别 |
+| resourceScale | 同时缩放空间、压缩时间和 Wr，保持可行性与目标排序等价 |
 
 ```powershell
 node generators/stress.mjs ./solver.exe
 node generators/stress.mjs ./solver.exe ./another_solver.exe
+node generators/stress.mjs ./solver.exe --family literature
+node generators/stress.mjs ./solver.exe --family validation
+node generators/stress.mjs ./solver.exe --family controls
+node generators/stress.mjs ./solver.exe --family validation --no-mod
 ```
 
-脚本逐个生成输入，校验见证及 SHA256，运行程序，再用 `check.mjs` 检查输出。结果写入 `generated/stress/results.json`；没有找到解会单独记录，非法答案则直接报错。单次运行有 60 秒保护上限。
+脚本通过 `reproduce.mjs` 逐个恢复输入，校验见证及 SHA256，运行程序，再用 `check.mjs` 检查输出。结果写入 `generated/数据族/results.json`；没有找到解会单独记录，非法答案直接报错。单次运行有 60 秒保护上限。
 
-固定对抗集包含数值跨度很大的二选一、多候选、额外时间开销、资源比例差异和预算扰动。目前 `stress/wide-20-9305.in` 仍未找到可行解，对应 `data/unresolved.in`；脚本保留它并返回非零退出码，不跳过失败。
+`--no-mod`、`--no-regret` 只传给第一个程序，便于做消融；第二个程序使用默认参数。涉及 C++ 强生成器的数据族需要先编译根目录的 `gen.exe`。
+
+| 数据族 | 数量 | 主要内容 |
+| --- | --- | --- |
+| stress | 18 | 固定对抗集，当前全部找到可行解 |
+| literature | 32 | 文献思路开发集，窄区间、不同组合数及普通数据 |
+| validation | 52 | 使用不同种子的验证集，当前全部找到可行解 |
+| controls | 10 | 低密度、固定对象、宽余量、比例和等价数值缩放 |
+| literature-strong | 13 | 强生成器的普通数据，最大十万对象 |
+
+`controls` 仍有 3 份低密度数据未找到解，因此该组会返回非零退出码。`controls/control-1.in` 对应 `data/unresolved.in`；已能解决的 `stress/wide-20-9305.in` 对应 `data/many.in`。失败数据继续保留，不跳过，也不将失败解释为无解。
