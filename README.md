@@ -26,11 +26,11 @@ node check.mjs data/sample.in answer.out
 
 Linux 可将程序命名为 `solver`，使用 `./solver < data/sample.in > answer.out`。
 
-生成数据见 [generators/README.md](generators/README.md)。260 份输入的参数和 SHA256 合并在一个 `cases.json` 中，按需生成即可。输出目录 `generated/` 和编译产物均不提交 Git。
+生成数据见 [generators/README.md](generators/README.md)。272 份输入的参数和 SHA256 合并在一个 `cases.json` 中，按需生成即可。输出目录 `generated/` 和编译产物均不提交 Git。
 
-主版本默认从每例读入前计时，搜索软截止为 1800 毫秒，给输出等留余量。取得可行解后统一进行联合改进，扩展流式试探用于补充可行性搜索。154 组回归的可行数由 151 提升至 152，另 5 组十万对象数据均通过。包含 8 组验证种子的完整 167 份输入中，41 组代价降低、121 组相同、1 组略高，新增解出 1 组；本轮均在 2 秒内结束。详见算法说明中的实测与适用边界。
+主版本默认从每例读入前计时，搜索软截止为 1800 毫秒，给输出等留余量。尚未找到解时，可沿联合资源方向选少量候选进行四段试探；取得可行解后，用代价上界和整数价格安全删项，再尝试精确缩核。167 份回归单轮由 164 份成功到 165 份，最慢约 1.89 秒；新增 12 份多候选数据由 0 份成功到 3 份。80 对象的一组测试缩到 20 个可调整对象后，求得了可证明的全局最优解。详见算法说明中的实测与适用边界。
 
-`data/*.witness.out` 是可行见证，不保证最优。`data/sparse.in` 和 `data/many.in` 分别是已能解决的 48 对象、20 对象反例；`data/unresolved.in` 保留历史名称，对应的 18 对象反例现已可解。仍有三个生成参数中的紧预算样例未解决。启发式部分仍可能找不到可行解，软预算也不构成任意机器上严格 2 秒的保证。
+`data/*.witness.out` 是可行见证，不保证最优。`data/sparse.in` 和 `data/many.in` 分别是已能解决的 48 对象、20 对象反例；`data/unresolved.in` 保留历史名称，对应的 18 对象反例现已可解。仍有低密度、多候选紧预算样例未解决，部分实例在时间边界附近波动。启发式部分仍可能找不到可行解，软预算也不构成任意机器上严格 2 秒的保证。
 
 运行固定对抗集并独立检查答案：
 
@@ -39,8 +39,9 @@ node generators/stress.mjs ./solver.exe
 node generators/stress.mjs ./solver.exe --family validation
 node generators/stress.mjs ./solver.exe --family controls
 node generators/stress.mjs ./solver.exe --family performance
+node generators/stress.mjs ./solver.exe --family candidate-validation
 ```
 
-脚本默认设置 2000 毫秒外部超时，`--limit-ms 0` 可取消。固定 `stress` 集为 `18/18`；不同种子的 `validation` 集为 `52/52`；`controls` 为 `8/10`，包含未解反例，会返回非零退出码。详细结果写入对应数据族的 `results.json`。求解器的 `--search-ms 0` 可取消整例搜索截止，适合离线分析。
+脚本默认设置 2000 毫秒外部超时，`--limit-ms 0` 可取消。本轮固定 `stress` 集为 `18/18`；不同种子的 `validation` 集为 `52/52`；`controls` 为 `9/10`，复测存在波动；`candidate-validation` 为 `3/12`。含失败的数据族返回非零退出码。详细结果写入对应数据族的 `results.json`。`--no-price-cut`、`--no-shortlist` 可分别关闭两项新方法；`--search-ms 0` 可取消整例搜索截止，适合离线分析。
 
 模搜索根据整数下界证明的资源区间触发，覆盖精确平衡、扰动、余量、比例变化及固定对象等情况。普通数据继续使用价格与近似搜索，详见算法说明中的泛化测试。

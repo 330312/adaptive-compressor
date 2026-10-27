@@ -15,7 +15,7 @@ for(let i=0;i<args.length;){
         if(!/^\d+$/.test(args[i+1]??''))throw Error(args[i]+' 需要非负整数');
         if(args[i]==='--limit-ms'){limitMs=Number(args[i+1]);args.splice(i,2);}
         else solverArgs.push(...args.splice(i,2));
-    }else if(['--no-mod','--no-regret'].includes(args[i]))solverArgs.push(...args.splice(i,1));
+    }else if(['--no-mod','--no-regret','--no-price-cut','--no-shortlist'].includes(args[i]))solverArgs.push(...args.splice(i,1));
     else ++i;
 }
 if(args.length<1||args.length>2)throw Error('参数：solver [another_solver]');

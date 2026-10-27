@@ -3,7 +3,7 @@
 - `gen_simple.cpp`：队友的小生成器，固定规模、时间种子，输出输入数据。
 - `gen_strong.cpp`：固定种子、多规模、多阶段和紧预算，输出输入、可行见证及元数据。
 - `adversarial.mjs`：小型对抗数据；`--family generalization` 生成另一组紧预算数据。
-- `cases.json`：260 份输入的精简生成参数及 SHA256。
+- `cases.json`：272 份输入的精简生成参数及 SHA256。
 - `reproduce.mjs`：按参数恢复指定输入，校验见证并核对 SHA256。
 - `stress.mjs`：按数据族运行并校验，可同时比较两个可执行程序，默认运行 18 份固定对抗数据。
 
@@ -65,7 +65,7 @@ node generators/stress.mjs ./solver.exe --family validation --no-mod
 
 脚本通过 `reproduce.mjs` 逐个恢复输入，校验见证及 SHA256，运行程序，再用 `check.mjs` 检查输出。结果写入 `generated/数据族/results.json`；没有找到解会单独记录，非法答案直接报错。默认对每次程序运行设置 **2000 毫秒外部超时**，包含进程启动和输出，生成与校验不计入。超时单独记录，并返回非零退出码。
 
-`--limit-ms 0` 取消外部超时；`--limit-ms 4000` 可改为 4 秒。`--search-ms`、`--beam-ms`、`--no-mod`、`--no-regret` 只传给第一个程序；第二个程序使用默认参数。例如离线放宽预算：`node generators/stress.mjs ./solver.exe --search-ms 0 --limit-ms 0`。涉及 C++ 强生成器的数据族需要先编译根目录的 `gen.exe`。
+`--limit-ms 0` 取消外部超时；`--limit-ms 4000` 可改为 4 秒。`--search-ms`、`--beam-ms`、`--no-mod`、`--no-regret`、`--no-price-cut`、`--no-shortlist` 只传给第一个程序；第二个程序使用默认参数。例如离线放宽预算：`node generators/stress.mjs ./solver.exe --search-ms 0 --limit-ms 0`。涉及 C++ 强生成器的数据族需要先编译根目录的 `gen.exe`。
 
 | 数据族 | 数量 | 主要内容 |
 | --- | --- | --- |
@@ -76,7 +76,12 @@ node generators/stress.mjs ./solver.exe --family validation --no-mod
 | literature-strong | 13 | 强生成器的普通数据，最大十万对象 |
 | performance | 5 | 十万对象、百万候选，含独立资源、紧预算、大整数和同代价情况 |
 | time-validation | 8 | 算法确定后追加的新种子，48～50 对象、大整数、扰动和编号重排 |
+| candidate-validation | 12 | 8 个多候选紧预算种子及 4 个资源比例变化种子，保留未解样例 |
 
-`controls` 为 `8/10`，仍有两份低密度数据未找到解，因此该组会返回非零退出码。`controls/control-1.in` 对应保留历史名称的 `data/unresolved.in`，现已可解；已能解决的 `stress/wide-20-9305.in` 对应 `data/many.in`。失败数据继续保留，不跳过，也不将失败解释为无解。
+`controls` 本轮为 `9/10`，其中 52 对象二选一的数据在复测中存在时间边界波动；16 对象十选一的数据仍失败。`controls/control-1.in` 对应保留历史名称的 `data/unresolved.in`，现已可解；已能解决的 `stress/wide-20-9305.in` 对应 `data/many.in`。失败数据继续保留，不跳过，也不将失败解释为无解。
 
-`time-validation` 为 `7/8`，比较基准在同一份 `time-check-3.in` 上也失败；本次八份均在 2 秒内结束。该失败含更多未被下界剪掉的候选，超过全量四段搜索的组合数上限，仍保留以供后续优化。
+`time-validation` 首轮为 `7/8`：候选分层试探解出了 `time-check-3.in`，`time-check-7.in` 因接近搜索截止而失败。之后在 2 秒外部超时下交错复测三次，前者为比较程序 0/3、本程序 3/3，后者均为 3/3。完整首轮结果没有用后续成功覆盖。
+
+增加试探收尾余量后的最终严格复测为 `7/8`、无超时，但 `time-check-3` 在这次较慢的试探中未找到解。它仍有时限风险，不能视为稳定通过。
+
+`candidate-validation` 为比较程序 0/12、本程序 3/12；前八份为 3/8，资源比例变化四份为 0/4。增加试探分支的收尾余量后，2 秒外部超时复测为 3 份成功、9 份未找到、0 份超时，最慢约 1.97 秒。可用 `node generators/stress.mjs ./solver.exe --family candidate-validation --no-shortlist` 关闭候选试探，检验这一类数据上的实际收益。结果和局限见 [算法说明](../algorithms/baseline_hybrid.md)。

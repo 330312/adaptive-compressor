@@ -88,6 +88,10 @@ struct Solver {
     double firstMs = -1, polishMs = 0;
     int polishRounds = 0, polishHits = 0, extendedTried = 0;
     Clock::time_point polishDeadline=Clock::time_point::max();
+    bool usePriceCut=true,useShortlist=true;
+    int priceRemoved=0,priceFixed=0,shortTried=0,shortHits=0;
+    double priceCutMs=0,shortMs=0;
+    ll tightS=0,tightT=0; // 联合资源变化中，预算相对最紧的方向。
 
     // 目标相同后，依次比较空间、压缩时间、解压时间、方案编号。
     static bool lessOption(const Option& a, const Option& b) {
@@ -755,9 +759,10 @@ struct Solver {
         vector<vector<i128>> low(q,vector<i128>(n));
         vector<i128> sum(q),limit(q);
         bool canPrune=false;
+        ld tightRatio=numeric_limits<ld>::infinity();
         for(int h=0;h<q;++h){
             auto [a,b]=cuts[h];limit[h]=(i128)a*capacity+(i128)b*budget;
-            i128 maxGap=0;
+            i128 maxGap=0,range=0;
             for(int i=0;i<n;++i){
                 low[h][i]=(i128)a*obj[i].opt[0].s+(i128)b*obj[i].opt[0].t;
                 i128 hi=low[h][i];
@@ -765,9 +770,14 @@ struct Solver {
                     i128 v=a*o.s+b*o.t;low[h][i]=min(low[h][i],v);hi=max(hi,v);
                 }
                 sum[h]+=low[h][i];
+                range+=hi-low[h][i];
                 maxGap=max(maxGap,hi-low[h][i]);
             }
             if(sum[h]>limit[h])return false;
+            if(a && b && range>0){
+                ld ratio=(ld)(limit[h]-sum[h])/(ld)range;
+                if(ratio<tightRatio){tightRatio=ratio;tightS=a;tightT=b;}
+            }
             if(maxGap>limit[h]-sum[h])canPrune=true;
         }
         auto recordBounds=[&](){
@@ -1488,6 +1498,138 @@ struct Solver {
         return false;
     }
 
+    // 已有可行解后，用有理价格安全删除不可能改善答案的候选。
+    // Q=D*c+A*s+H*t，L=sum(min Q)-A*capacity-H*budget。
+    // 若 Q-min Q>D*UB-L 就可删除；严格大于才删，保留同代价的决胜方案。
+    // 每组先减去各项最小值，减少量级。浮点只用来选整数系数，删除条件全部用整数。
+    bool pruneByPrice(Clock::time_point end) {
+        if(!found)return false;
+        size_t m=0;for(const auto& item:obj)m+=item.opt.size();
+        if(end-Clock::now()<chrono::milliseconds(80+m/2000))return false;
+        auto start=Clock::now();
+        auto done=[&](bool changed){priceCutMs+=chrono::duration<double,milli>(Clock::now()-start).count();return changed;};
+        const i128 limit=i128(1)<<120;
+        auto add=[&](i128& x,i128 y){if(y<0 || y>limit-x)return false;x+=y;return true;};
+        auto mul=[&](i128 x,i128 y){return !x || y<=limit/x;};
+        struct Base { i128 c,s,t,low; };
+        vector<Base> base(n);
+        i128 sumC=0,sumS=0,sumT=0,rangeC=0,rangeS=0,rangeT=0;
+        for(int i=0;i<n;++i){
+            if((i&1023)==0 && Clock::now()>=end)return done(false);
+            const auto& opt=obj[i].opt;
+            if(opt.size()>15)return done(false);
+            auto& v=base[i];v={opt[0].cost,opt[0].s,opt[0].t,0};
+            i128 hc=v.c,hs=v.s,ht=v.t;
+            for(const auto&o:opt){v.c=min(v.c,o.cost);v.s=min(v.s,o.s);v.t=min(v.t,o.t);
+                hc=max(hc,o.cost);hs=max(hs,o.s);ht=max(ht,o.t);}
+            if(!add(sumC,v.c)||!add(sumS,v.s)||!add(sumT,v.t)||!add(rangeC,hc-v.c)
+                ||!add(rangeS,hs-v.s)||!add(rangeT,ht-v.t))return done(false);
+        }
+        i128 c=capacity-sumS,b=budget-sumT;
+        if(c<0 || b<0)return done(false);
+        ld ps=guideS*costScale/spaceScale,pt=guideT*costScale/timeScale;
+        if(!isfinite(ps)||!isfinite(pt)||ps<0||pt<0)return done(false);
+        i128 d=1000000,a=0,t=0;
+        for(;d;d/=10){
+            if(ps*(ld)d>=(ld)(limit/2)||pt*(ld)d>=(ld)(limit/2))continue;
+            a=(i128)roundl(ps*(ld)d);t=(i128)roundl(pt*(ld)d);
+            // 检查一个覆盖全部后续运算的上界，避免乘加溢出。
+            i128 rs=rangeS,rt=rangeT;
+            if(!add(rs,c)||!add(rt,b)||!mul(d,rangeC)||!mul(a,rs)||!mul(t,rt))continue;
+            i128 bound=d*rangeC;
+            if(add(bound,a*rs)&&add(bound,t*rt))break;
+        }
+        if(!d)return done(false);
+        vector<i128> q;q.reserve(m);i128 low=0;
+        for(int i=0;i<n;++i){
+            if((i&1023)==0 && Clock::now()>=end)return done(false);
+            auto& v=base[i];v.low=limit;
+            for(const auto&o:obj[i].opt){
+                i128 value=d*(o.cost-v.c)+a*(o.s-v.s)+t*(o.t-v.t);
+                q.push_back(value);v.low=min(v.low,value);
+            }
+            low+=v.low;
+        }
+        i128 lower=low-a*c-t*b,gap=d*(best.cost-sumC)-lower;
+        if(gap<0)return done(false);
+        vector<unsigned short> keep(n);size_t pos=0;int removed=0,fixed=0;
+        for(int i=0;i<n;++i){
+            for(int j=0;j<(int)obj[i].opt.size();++j,++pos)
+                if(q[pos]-base[i].low<=gap)keep[i]|=1U<<j;else ++removed;
+            // 先全部检查，再修改候选。当前最好解必须完整保留。
+            if(!(keep[i]&(1U<<best.x[i])))return done(false);
+            if(obj[i].opt.size()>1 && __builtin_popcount(keep[i])==1)++fixed;
+        }
+        if(!removed || end-Clock::now()<chrono::milliseconds(20+m/10000))return done(false);
+        near.clear();prices.clear(); // 旧的不可行组合和连续缓存使用旧下标，不能继续引用。
+        for(int i=0;i<n;++i){
+            auto& opt=obj[i].opt;int count=0,old=best.x[i];
+            for(int j=0;j<(int)opt.size();++j)if(keep[i]&(1U<<j)){
+                if(j==old)best.x[i]=count;
+                if(count!=j)opt[count]=opt[j];
+                ++count;
+            }
+            opt.resize(count);
+            for(const auto&o:opt)prices.push_back({o.value,o.space,o.time});
+        }
+        priceRemoved+=removed;priceFixed+=fixed;
+        return done(true);
+    }
+
+    // 联合资源余量很紧时，先在少量低额外占用候选中试探；失败后恢复完整候选。
+    // 只用于完整候选集已超出流式搜索范围的实例，不把子空间搜完当作无解证明。
+    bool shortlist(Solution& start,const vector<int>& ids,Clock::time_point end) {
+        const size_t halfLimit=size_t(1)<<27;
+        if(found||!tightS||!tightT||ids.empty())return false;
+        size_t left=1,right=1;
+        for(int p=0;p<(int)ids.size();++p){auto& v=p<(int)ids.size()/2?left:right;
+            if(v>halfLimit/2)return false;
+            v*=2;
+        }
+        i128 low=0,range=0;
+        auto value=[&](const Option&o){return tightS*o.s+tightT*o.t;};
+        for(const auto& item:obj){i128 lo=value(item.opt[0]),hi=lo;
+            for(const auto&o:item.opt){lo=min(lo,value(o));hi=max(hi,value(o));}
+            low+=lo;range+=hi-lo;
+        }
+        i128 slack=(i128)tightS*capacity+(i128)tightT*budget-low;
+        // 已做必要条件剪枝后，单项增量往往都不超过余量，不能要求比例极小。
+        // 只要总增量跨度至少是余量的四倍，就值得试探低占用候选。
+        if(slack<0 || range==0 || slack>range/4 || end-Clock::now()<chrono::milliseconds(250))return false;
+        auto begin=Clock::now();++shortTried;
+        vector<vector<int>> order(ids.size());
+        vector<vector<Option>> full(ids.size());
+        vector<pair<i128,int>> extra;
+        for(int p=0;p<(int)ids.size();++p){
+            int i=ids[p];full[p]=move(obj[i].opt);
+            auto& rank=order[p];rank.resize(full[p].size());iota(rank.begin(),rank.end(),0);
+            sort(rank.begin(),rank.end(),[&](int x,int y){
+                i128 a=value(full[p][x]),b=value(full[p][y]);
+                return a!=b?a<b:lessOption(full[p][x],full[p][y]);
+            });
+            obj[i].opt={full[p][rank[0]],full[p][rank[1]]};
+            if(rank.size()>2)extra.push_back({value(full[p][rank[2]])-value(full[p][rank[1]]),p});
+        }
+        sort(extra.begin(),extra.end());
+        for(auto [gap,p]:extra){
+            int i=ids[p];obj[i].opt.push_back(full[p][order[p][2]]);
+            if(splitCore(ids,halfLimit)<0)obj[i].opt.pop_back();
+        }
+        Solution cur=choose(1);
+        bool complete=streamComplete;
+        bool hit=streamCore(cur,ids,min(end-chrono::milliseconds(120),begin+chrono::milliseconds(1600)),halfLimit);
+        streamComplete=complete; // 子空间的完整性不能传给主问题。
+        for(int p=0;p<(int)ids.size();++p){
+            int i=ids[p];
+            if(hit){ll id=obj[i].opt[best.x[i]].id;
+                for(int j=0;j<(int)full[p].size();++j)if(full[p][j].id==id){best.x[i]=j;break;}}
+            obj[i].opt=move(full[p]);
+        }
+        if(hit){start=best;++shortHits;}
+        shortMs+=chrono::duration<double,milli>(Clock::now()-begin).count();
+        return hit;
+    }
+
     // 规模过大时重新选一组更少的对象，保持收益、互补资源的选组比例。
     // 不能排序后按编号删末尾，否则会破坏之前的评分结果。
     vector<int> coreGroup(const Solution& a,const Pools& pool,const vector<int>& ids,
@@ -1502,7 +1644,7 @@ struct Solver {
 
     // 所有未证明最优的可行解都从这里收尾，而不是各分支找到解就直接退出。
     // 每次替换都保留当前最好答案；两次不同选组均无改善时停止，不必用满时限。
-    void polish(const vector<int>& ids,Clock::time_point end) {
+    void polish(vector<int> ids,Clock::time_point end) {
         auto start=Clock::now();
         end=min({end-chrono::milliseconds(120),polishDeadline,start+chrono::milliseconds(700)});
         if(!found || ids.empty() || end-start<chrono::milliseconds(40))return;
@@ -1519,27 +1661,43 @@ struct Solver {
             if(smallComplete){polishMs=chrono::duration<double,milli>(Clock::now()-start).count();return;}
         }
         const size_t limit=200000;
-        ld logs=0;size_t candidates=0;
-        for(int i:ids){logs+=logl((ld)obj[i].opt.size());candidates+=obj[i].opt.size();}
-        int count=min((int)ids.size(),max(1,(int)(2*logl((ld)limit)*ids.size()/logs)));
-        auto poolBudget=chrono::milliseconds(20+candidates/5000);
-        if(end-Clock::now()<poolBudget+chrono::milliseconds(40)){
-            polishMs=chrono::duration<double,milli>(Clock::now()-start).count();return;
-        }
-        auto pool=buildPools(best,64,&ids);
-        int stale=0;
-        for(int round=0;round<4 && end-Clock::now()>chrono::milliseconds(40);++round){
-            auto group=coreGroup(best,pool,ids,count,round,limit);
-            if(group.empty())break;
-            Solution old=best,cur=best;
-            ++polishRounds;
-            bool complete=exactCore(cur,group,min(end,Clock::now()+chrono::milliseconds(220)));
-            if(complete && group.size()==ids.size()){smallComplete=true;break;}
-            if(better(best,old)){
-                ++polishHits;stale=0;
-                improve(best);
-                if(end-Clock::now()>poolBudget+chrono::milliseconds(80))pool=buildPools(best,64,&ids);
-            }else if(++stale>=2)break;
+        // 先做完整候选上的局部改进，取得更紧的上界，再安全缩核。
+        // 这样也保留已有搜索路径，避免候选减少后选组变化反而错过一次改进。
+        for(int phase=0;phase<2;++phase){
+            if(phase){
+                if(!usePriceCut || !pruneByPrice(end))break;
+                ids.clear();for(int i=0;i<n;++i)if(obj[i].opt.size()>1)ids.push_back(i);
+                if(ids.empty()){smallComplete=true;break;}
+                // 若全部剩余对象已能完整枚举，求完即证明全局最优。
+                if(splitCore(ids,limit)>=0){
+                    Solution cur=best;
+                    if(exactCore(cur,ids,min(end,Clock::now()+chrono::milliseconds(220)))){
+                        smallComplete=true;break;
+                    }
+                }
+            }
+            ld logs=0;size_t candidates=0;
+            for(int i:ids){logs+=logl((ld)obj[i].opt.size());candidates+=obj[i].opt.size();}
+            int count=min((int)ids.size(),max(1,(int)(2*logl((ld)limit)*ids.size()/logs)));
+            auto poolBudget=chrono::milliseconds(20+candidates/5000);
+            if(end-Clock::now()<poolBudget+chrono::milliseconds(40))break;
+            auto pool=buildPools(best,64,&ids);
+            int stale=0;
+            int rounds=phase?2:4;
+            for(int round=0;round<rounds && end-Clock::now()>chrono::milliseconds(40);++round){
+                auto group=coreGroup(best,pool,ids,count,round,limit);
+                if(group.empty())break;
+                Solution old=best,cur=best;
+                ++polishRounds;
+                bool complete=exactCore(cur,group,min(end,Clock::now()+chrono::milliseconds(220)));
+                if(complete && group.size()==ids.size()){smallComplete=true;break;}
+                if(better(best,old)){
+                    ++polishHits;stale=0;
+                    improve(best);
+                    if(end-Clock::now()>poolBudget+chrono::milliseconds(80))pool=buildPools(best,64,&ids);
+                }else if(++stale>=2)break;
+            }
+            if(smallComplete)break;
         }
         polishMs=chrono::duration<double,milli>(Clock::now()-start).count();
     }
@@ -1581,6 +1739,12 @@ struct Solver {
             if(streamComplete)return false;
         }
         if(!found && useMod)modularCore(cur,ids,end);
+        if(!found && useShortlist && !normalStream && !extended){
+            shortlist(cur,ids,end);
+            // 试探会分配和释放较大的桶表，后面的兜底不能再吃满整例截止。
+            // 只对实际进入过试探的分支留额外收尾时间，不影响其他搜索路径。
+            if(shortTried)end-=chrono::milliseconds(120);
+        }
         // 扩大的是可试探范围，不承诺扫完。四张小表仍各受 coreLimit 限制。
         // 留出 120ms 给释放桶表和其他搜索，避免仅改大组合数常量造成超时。
         if(!found && extended && end-Clock::now()>chrono::milliseconds(180)){
@@ -1676,17 +1840,19 @@ int main(int argc, char** argv) {
     bool stats = false;
     int beamLimit = 400;
     int searchLimit = 1800;
-    bool useMod=true,useRegret=true;
+    bool useMod=true,useRegret=true,usePriceCut=true,useShortlist=true;
     for (int i = 1; i < argc; ++i) {
         string arg = argv[i];
         if (arg == "--stats") stats = true;
         else if(arg=="--no-mod")useMod=false;
         else if(arg=="--no-regret")useRegret=false;
+        else if(arg=="--no-price-cut")usePriceCut=false;
+        else if(arg=="--no-shortlist")useShortlist=false;
         else if (arg == "--beam-ms" && i + 1 < argc)
             beamLimit = max(0, min(60000, atoi(argv[++i])));
         else if (arg == "--search-ms" && i + 1 < argc)
             searchLimit = max(0, min(60000, atoi(argv[++i])));
-        else { cerr << "Usage: baseline_hybrid [--stats] [--beam-ms 400] [--search-ms 1800] [--no-mod] [--no-regret]\n"; return 1; }
+        else { cerr << "Usage: baseline_hybrid [--stats] [--beam-ms 400] [--search-ms 1800] [--no-mod] [--no-regret] [--no-price-cut] [--no-shortlist]\n"; return 1; }
     }
     int q;
     if (!(input >> q)) return 0;
@@ -1699,6 +1865,7 @@ int main(int argc, char** argv) {
         if(searchLimit>0)solver.polishDeadline=min(solver.deadline,
             solver.begin+(totalEnd-solver.begin)/(q-tc+1)); // 多例输入按剩余例数分配优化余量。
         solver.useMod=useMod;solver.useRegret=useRegret;
+        solver.usePriceCut=usePriceCut;solver.useShortlist=useShortlist;
         if (!solver.read()) {
             cerr << "Case #" << tc << ": invalid input or no legal candidate\n";
             return 1;
@@ -1709,6 +1876,7 @@ int main(int argc, char** argv) {
                          <<" bound_removed="<<solver.boundRemoved<<" stream_pairs="<<solver.streamPairs
                          <<" stream_complete="<<solver.streamComplete<<" small_nodes="<<solver.smallNodes<<" sample_queries="<<solver.sampleQueries
                          <<" core_tried="<<solver.coreTried<<" core_hits="<<solver.coreHits
+                         <<" short_tried="<<solver.shortTried<<" short_hits="<<solver.shortHits
                          <<" extended_tried="<<solver.extendedTried<<'\n';
             // 启发式没找到解不等于题目无解；不输出超预算的伪答案。
             cerr << "Case #" << tc << ": heuristic failed to find a feasible solution\n";
@@ -1728,6 +1896,9 @@ int main(int argc, char** argv) {
                  << " partial_repairs=" << solver.beamProgress
                  << " stages=" << solver.stageCalls[0] << ',' << solver.stageCalls[1] << ',' << solver.stageCalls[2]
                  << " price_rounds=" << solver.priceRounds
+                 << " price_removed=" << solver.priceRemoved << " price_fixed=" << solver.priceFixed
+                 << " price_cut_ms=" << solver.priceCutMs
+                 << " short_tried=" << solver.shortTried << " short_hits=" << solver.shortHits << " short_ms=" << solver.shortMs
                  << " first_feasible_ms=" << solver.firstMs
                  << " polish_rounds=" << solver.polishRounds << " polish_hits=" << solver.polishHits
                  << " polish_ms=" << solver.polishMs << " extended_tried=" << solver.extendedTried
