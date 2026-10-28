@@ -26,9 +26,11 @@ node check.mjs data/sample.in answer.out
 
 Linux 可将程序命名为 `solver`，使用 `./solver < data/sample.in > answer.out`。
 
-生成数据见 [generators/README.md](generators/README.md)。272 份输入的参数和 SHA256 合并在一个 `cases.json` 中，按需生成即可。输出目录 `generated/` 和编译产物均不提交 Git。
+生成数据见 [generators/README.md](generators/README.md)。352 份输入的参数和 SHA256 合并在一个 `cases.json` 中，按需生成即可。输出目录 `generated/` 和编译产物均不提交 Git。
 
-主版本默认从每例读入前计时，搜索软截止为 1800 毫秒，给输出等留余量。尚未找到解时，可沿联合资源方向选少量候选进行四段试探；取得可行解后，用代价上界和整数价格安全删项，再尝试精确缩核。167 份回归单轮由 164 份成功到 165 份，最慢约 1.89 秒；新增 12 份多候选数据由 0 份成功到 3 份。80 对象的一组测试缩到 20 个可调整对象后，求得了可证明的全局最优解。详见算法说明中的实测与适用边界。
+主版本默认从每例读入前计时，搜索软截止为 1800 毫秒，给输出等留余量。价格选择、近似修复、整数下界和安全缩核之后，默认增加全量双点收尾、简单整数方向与阶段调度。低密度哈希和较小候选集已实现并比较，保留为实验开关，未默认开启。
+
+相对提交 `0ec362a`，三批共 72 份新种子的可行数由 **55/72 提升到 61/72**，没有丢掉基准成功的数据；共同成功的 55 份中，8 份代价降低、46 份相同、1 份仅有极小增加。本轮默认程序均在 2 秒外部超时内结束，最长约 1.92 秒。历史 167 份回归为 165/167、无超时。完整比较、退步记录和参数冻结方式见 [算法说明](algorithms/baseline_hybrid.md)。
 
 `data/*.witness.out` 是可行见证，不保证最优。`data/sparse.in` 和 `data/many.in` 分别是已能解决的 48 对象、20 对象反例；`data/unresolved.in` 保留历史名称，对应的 18 对象反例现已可解。仍有低密度、多候选紧预算样例未解决，部分实例在时间边界附近波动。启发式部分仍可能找不到可行解，软预算也不构成任意机器上严格 2 秒的保证。
 
@@ -40,8 +42,11 @@ node generators/stress.mjs ./solver.exe --family validation
 node generators/stress.mjs ./solver.exe --family controls
 node generators/stress.mjs ./solver.exe --family performance
 node generators/stress.mjs ./solver.exe --family candidate-validation
+node generators/stress.mjs ./solver.exe --family final-validation
 ```
 
-脚本默认设置 2000 毫秒外部超时，`--limit-ms 0` 可取消。本轮固定 `stress` 集为 `18/18`；不同种子的 `validation` 集为 `52/52`；`controls` 为 `9/10`，复测存在波动；`candidate-validation` 为 `3/12`。含失败的数据族返回非零退出码。详细结果写入对应数据族的 `results.json`。`--no-price-cut`、`--no-shortlist` 可分别关闭两项新方法；`--search-ms 0` 可取消整例搜索截止，适合离线分析。
+脚本默认设置 2000 毫秒外部超时，`--limit-ms 0` 可取消。本轮历史 `stress` 集为 `18/18`，`validation` 为 `52/52`，`controls` 为 `8/10`；仍有低密度反例，时间边界也有波动。含失败的数据族返回非零退出码，结果写入对应数据族的 `results.json`。
+
+`--no-pair`、`--no-simple-cuts`、`--no-schedule` 分别关闭默认三项新增方法。`--low-hash`、`--small-shortlist` 开启实验功能；`--search-ms 0` 取消整例搜索截止，适合离线分析。不能把全部开启视为最优配置，未知数据上的收益仍需独立验证。
 
 模搜索根据整数下界证明的资源区间触发，覆盖精确平衡、扰动、余量、比例变化及固定对象等情况。普通数据继续使用价格与近似搜索，详见算法说明中的泛化测试。

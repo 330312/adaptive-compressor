@@ -3,7 +3,7 @@
 - `gen_simple.cpp`：队友的小生成器，固定规模、时间种子，输出输入数据。
 - `gen_strong.cpp`：固定种子、多规模、多阶段和紧预算，输出输入、可行见证及元数据。
 - `adversarial.mjs`：小型对抗数据；`--family generalization` 生成另一组紧预算数据。
-- `cases.json`：272 份输入的精简生成参数及 SHA256。
+- `cases.json`：352 份输入的精简生成参数及 SHA256。
 - `reproduce.mjs`：按参数恢复指定输入，校验见证并核对 SHA256。
 - `stress.mjs`：按数据族运行并校验，可同时比较两个可执行程序，默认运行 18 份固定对抗数据。
 
@@ -65,7 +65,7 @@ node generators/stress.mjs ./solver.exe --family validation --no-mod
 
 脚本通过 `reproduce.mjs` 逐个恢复输入，校验见证及 SHA256，运行程序，再用 `check.mjs` 检查输出。结果写入 `generated/数据族/results.json`；没有找到解会单独记录，非法答案直接报错。默认对每次程序运行设置 **2000 毫秒外部超时**，包含进程启动和输出，生成与校验不计入。超时单独记录，并返回非零退出码。
 
-`--limit-ms 0` 取消外部超时；`--limit-ms 4000` 可改为 4 秒。`--search-ms`、`--beam-ms`、`--no-mod`、`--no-regret`、`--no-price-cut`、`--no-shortlist` 只传给第一个程序；第二个程序使用默认参数。例如离线放宽预算：`node generators/stress.mjs ./solver.exe --search-ms 0 --limit-ms 0`。涉及 C++ 强生成器的数据族需要先编译根目录的 `gen.exe`。
+`--limit-ms 0` 取消外部超时；`--limit-ms 4000` 可改为 4 秒。求解器开关只传给第一个程序，第二个程序使用默认参数。除既有开关外，还支持 `--pair/--no-pair`、`--simple-cuts/--no-simple-cuts`、`--schedule/--no-schedule`、`--low-hash/--no-low-hash`、`--small-shortlist/--large-shortlist`。例如离线放宽预算：`node generators/stress.mjs ./solver.exe --search-ms 0 --limit-ms 0`。涉及 C++ 强生成器的数据族需要先编译根目录的 `gen.exe`。
 
 | 数据族 | 数量 | 主要内容 |
 | --- | --- | --- |
@@ -77,11 +77,15 @@ node generators/stress.mjs ./solver.exe --family validation --no-mod
 | performance | 5 | 十万对象、百万候选，含独立资源、紧预算、大整数和同代价情况 |
 | time-validation | 8 | 算法确定后追加的新种子，48～50 对象、大整数、扰动和编号重排 |
 | candidate-validation | 12 | 8 个多候选紧预算种子及 4 个资源比例变化种子，保留未解样例 |
+| low-density-validation | 8 | 低密度模哈希开发数据，不作为未知数据成绩 |
+| selection-validation | 44 | 实现与参数冻结后的新种子，含 16 份普通、4 份十万规模、24 份紧预算输入 |
+| confirmation-validation | 16 | 另一批新种子，含独立资源、新比例、低密度和十万规模输入 |
+| final-validation | 12 | 调度适用条件修正后再生成的新种子，最终配置不再调参 |
 
-`controls` 本轮为 `9/10`，其中 52 对象二选一的数据在复测中存在时间边界波动；16 对象十选一的数据仍失败。`controls/control-1.in` 对应保留历史名称的 `data/unresolved.in`，现已可解；已能解决的 `stress/wide-20-9305.in` 对应 `data/many.in`。失败数据继续保留，不跳过，也不将失败解释为无解。
+`controls` 在最终历史回归中为 `8/10`。52 对象二选一的数据在不同次运行中有时间边界波动；16 对象十选一的数据仍失败。`controls/control-1.in` 对应保留历史名称的 `data/unresolved.in`，现已可解；`stress/wide-20-9305.in` 对应 `data/many.in`。失败数据继续保留，不跳过，也不将失败解释为无解。
 
-`time-validation` 首轮为 `7/8`：候选分层试探解出了 `time-check-3.in`，`time-check-7.in` 因接近搜索截止而失败。之后在 2 秒外部超时下交错复测三次，前者为比较程序 0/3、本程序 3/3，后者均为 3/3。完整首轮结果没有用后续成功覆盖。
+`time-validation` 在最终历史回归中为 `8/8`、无超时，但此前已有因运行速度变化而失败的记录。`candidate-validation` 和低密度数据仍含未解反例，不宣称所有紧预算输入都能解决。
 
-增加试探收尾余量后的最终严格复测为 `7/8`、无超时，但 `time-check-3` 在这次较慢的试探中未找到解。它仍有时限风险，不能视为稳定通过。
+三批新种子的配置和种子在测试前冻结，失败数据也全部记录。`selection-validation` 为比较基准 31/44、默认配置 35/44；`confirmation-validation` 为 13/16 → 15/16；`final-validation` 为 11/12 → 11/12。最后一批共同成功的答案中，3 份代价降低、7 份相同、1 份增加量约为 `2.96×10^-14%`。所有参数保持通用，没有按文件、种子或对象编号设分支。
 
-`candidate-validation` 为比较程序 0/12、本程序 3/12；前八份为 3/8，资源比例变化四份为 0/4。增加试探分支的收尾余量后，2 秒外部超时复测为 3 份成功、9 份未找到、0 份超时，最慢约 1.97 秒。可用 `node generators/stress.mjs ./solver.exe --family candidate-validation --no-shortlist` 关闭候选试探，检验这一类数据上的实际收益。结果和局限见 [算法说明](../algorithms/baseline_hybrid.md)。
+选择集含 4 份十万规模输入，后两批各含 2 份，整组生成会产生数百 MB 数据，可按文件单独复现。默认开启双点收尾、简单方向和调度；低密度哈希与较小候选上限没有取得最好的总体结果，保留开关。完整比较和失败边界见 [算法说明](../algorithms/baseline_hybrid.md)。

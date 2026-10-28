@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {generate} from './adversarial.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const selection=process.argv[2];
-if(!selection){console.log('指定文件或数据族，例如 suite/A-2.in、adversarial、stress、literature、validation、controls、performance、time-validation、candidate-validation。');process.exit(0);}
+if(!selection){console.log('指定文件或数据族，例如 suite/A-2.in、adversarial、stress、literature、validation、controls、performance、time-validation、candidate-validation、selection-validation、confirmation-validation、final-validation。');process.exit(0);}
 const cases=JSON.parse(fs.readFileSync(new URL('cases.json',import.meta.url)));
 const selected=cases.filter(c=>c.file===selection||c.file.startsWith(selection+'/'));
 if(!selected.length)throw Error('找不到参数：'+selection);
