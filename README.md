@@ -74,3 +74,5 @@ node generators/stress.mjs ./solver.exe --family final-validation
 
 
 最终已合并远端有界交换方法并重新验证，见 [最终合并版报告](reports/RESIDUE_MERGED_TEST_REPORT.md)。公开三轮为 14.917074、14.929512、14.917074 / 15；52 个独立用例全部通过，共 84 次运行无超时。合并前记录及旧版均保留。
+
+第二次合并远端重复双点交换后的[最终上传版报告](reports/RESIDUE_FINAL_TEST_REPORT.md)：52/52 公开用例通过，本轮 14.927128 / 15，X 组四例达到目标。前文三轮分数属于之前合并版；各版源码和报告均保留。
