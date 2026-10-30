@@ -1,0 +1,71 @@
+{
+  "source_sha256": "0d68785b504a113ccdbe7b1b55930cceea1f3ebc4fb2578dffa30cb0e172b93f",
+  "checks": [
+    {
+      "test": "profit_neighborhood",
+      "passed": true,
+      "seconds": 0.26701309997588396,
+      "output": "200 varying cost repairs and profit groups match exact net gain\n"
+    },
+    {
+      "test": "core_bounds_cache",
+      "passed": true,
+      "seconds": 0.7923549999832176,
+      "output": "800 random local cores match exhaustive complete-tie optima\nCache reuse, invalidation, interrupted-search and completion checks passed\nSingle-direction nodes=28386, multiple-direction nodes=28094; fewer/equal/more=33/767/0\n"
+    },
+    {
+      "test": "residue_bounds",
+      "passed": true,
+      "seconds": 2.0271369999973103,
+      "output": "1200 residue safety/full-solver comparisons passed (200 varied congruence families)\n"
+    },
+    {
+      "test": "narrow_residue",
+      "passed": true,
+      "seconds": 1.1159585999557748,
+      "output": "75330 signed interval checks; large-i128 boundary checks passed\n1200 narrow grouped problems match exhaustive complete-tie optima; feasible combinations preserved=27454\n200 varied positive-width families; candidates excluded=1148\n"
+    },
+    {
+      "test": "incumbent_search",
+      "passed": true,
+      "seconds": 0.6552193999523297,
+      "output": "2000 exhaustive safety/core comparisons passed\n"
+    },
+    {
+      "test": "extra_schedule",
+      "passed": true,
+      "seconds": 1.2707892000325955,
+      "output": "12 generated scheduling problems: feasible/non-worsening and bounded time; expired/disabled/proven-optimal calls unchanged\nRaised node budgets preserve interrupted-search cache safety\n"
+    },
+    {
+      "test": "fallback_interface",
+      "passed": true,
+      "seconds": 2.3879555000457913,
+      "output": "N=10000 interface: 1427.98ms, fallback=44662972, result=40824358\n400 exhaustive fallback interface comparisons passed\n"
+    },
+    {
+      "test": "contestant_api",
+      "passed": true,
+      "seconds": 2.0055938999867067,
+      "output": "150 API calls match exhaustive optimum and resource totals\n"
+    },
+    {
+      "test": "pair_exchange",
+      "passed": true,
+      "seconds": 2.1367728000041097,
+      "output": "10000 randomized exhaustive comparisons passed\n300 repeated-pair exhaustive comparisons and expired-budget checks passed\n10000 objects / 90000 moves: 35.168ms, queries=90000\n"
+    },
+    {
+      "test": "incumbent_exchange",
+      "passed": true,
+      "seconds": 2.0223731999867596,
+      "output": "300 independent random neighborhoods: feasible and non-worsening; improved 145\n200 varying multi-object exchanges: improved 200/200\n"
+    },
+    {
+      "test": "objective_contract",
+      "passed": true,
+      "seconds": 0.807573800033424,
+      "output": "200 temporarily costly cross-resource exchanges, 300 repair preservation checks and 400 full-solver exact comparisons passed\n"
+    }
+  ]
+}

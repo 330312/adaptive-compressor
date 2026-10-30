@@ -1,0 +1,95 @@
+{
+  "binary_sha256": {
+    "v9": "44430b2437f572d371918fabc2e71bca8730239e854303758e2e0fd68f642859",
+    "pools": "d67c7889c3c9c2e59ffa670fd1bf380a689ae186095df48613b77c7e02d10b87",
+    "repair_moves": "fcdca025c38e7df4934835deba0f5a2eec60fed9fe0635ea38288f172e42ba55",
+    "starts": "4d44d66731ebfc498bb857189253775472c1c09a3fd7dd0d1dc7f28c3c0cbc55"
+  },
+  "executions": [
+    {
+      "n": 512,
+      "repetition": 0,
+      "variant": "v9",
+      "J": "1032632795",
+      "seconds": 1.4780863000196405
+    },
+    {
+      "n": 512,
+      "repetition": 0,
+      "variant": "pools",
+      "J": "1034102636",
+      "seconds": 1.4966570000397041
+    },
+    {
+      "n": 512,
+      "repetition": 0,
+      "variant": "repair_moves",
+      "J": "1099184336",
+      "seconds": 1.6129318000166677
+    },
+    {
+      "n": 512,
+      "repetition": 0,
+      "variant": "starts",
+      "J": "1032632795",
+      "seconds": 1.7817936000064947
+    },
+    {
+      "n": 512,
+      "repetition": 1,
+      "variant": "pools",
+      "J": "1034102636",
+      "seconds": 1.562620299984701
+    },
+    {
+      "n": 512,
+      "repetition": 1,
+      "variant": "repair_moves",
+      "J": "1099184336",
+      "seconds": 1.5360189999919385
+    },
+    {
+      "n": 512,
+      "repetition": 1,
+      "variant": "starts",
+      "J": "1032632795",
+      "seconds": 1.5168165999930352
+    },
+    {
+      "n": 512,
+      "repetition": 1,
+      "variant": "v9",
+      "J": "1032632795",
+      "seconds": 1.476851399987936
+    },
+    {
+      "n": 512,
+      "repetition": 2,
+      "variant": "repair_moves",
+      "J": "1104733334",
+      "seconds": 1.516897399968002
+    },
+    {
+      "n": 512,
+      "repetition": 2,
+      "variant": "starts",
+      "J": "1032632795",
+      "seconds": 1.5451581000234
+    },
+    {
+      "n": 512,
+      "repetition": 2,
+      "variant": "v9",
+      "J": "1032632795",
+      "seconds": 1.5530546000227332
+    },
+    {
+      "n": 512,
+      "repetition": 2,
+      "variant": "pools",
+      "J": "1034102636",
+      "seconds": 1.5086460000020452
+    }
+  ],
+  "source": "development-only decomposition; reused integral cases from seed 26301071"
+}

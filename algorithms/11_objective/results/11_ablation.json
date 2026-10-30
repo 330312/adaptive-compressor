@@ -1,0 +1,327 @@
+{
+  "binary_sha256": {
+    "v9": "44430b2437f572d371918fabc2e71bca8730239e854303758e2e0fd68f642859",
+    "v11": "87f1d276d011629d85d6d694c6e72be7fa1ea4aa3dfd4ec6e969a490d23bbefd",
+    "repair": "c35d8b2f21ec0d32acab1d21aae804a42a65cd81cd1f9d1527988c5d88eab4e0",
+    "groups": "f1e4cab56945b24f2c4177500325ede55e99f99b5eb1b93d665136d388e404ba",
+    "pools": "d67c7889c3c9c2e59ffa670fd1bf380a689ae186095df48613b77c7e02d10b87"
+  },
+  "executions": [
+    {
+      "n": 64,
+      "repetition": 0,
+      "variant": "v9",
+      "J": "129570440",
+      "seconds": 1.4102846999885514
+    },
+    {
+      "n": 64,
+      "repetition": 0,
+      "variant": "v11",
+      "J": "128449799",
+      "seconds": 1.463843800011091
+    },
+    {
+      "n": 64,
+      "repetition": 0,
+      "variant": "repair",
+      "J": "129570440",
+      "seconds": 1.5243271000217646
+    },
+    {
+      "n": 64,
+      "repetition": 0,
+      "variant": "groups",
+      "J": "128449799",
+      "seconds": 1.5596452999743633
+    },
+    {
+      "n": 64,
+      "repetition": 0,
+      "variant": "pools",
+      "J": "128449799",
+      "seconds": 1.6142165000201203
+    },
+    {
+      "n": 64,
+      "repetition": 1,
+      "variant": "v11",
+      "J": "128449799",
+      "seconds": 1.4628910000319593
+    },
+    {
+      "n": 64,
+      "repetition": 1,
+      "variant": "repair",
+      "J": "129570440",
+      "seconds": 1.4490966000012122
+    },
+    {
+      "n": 64,
+      "repetition": 1,
+      "variant": "groups",
+      "J": "128449799",
+      "seconds": 1.4619570999639109
+    },
+    {
+      "n": 64,
+      "repetition": 1,
+      "variant": "pools",
+      "J": "128449799",
+      "seconds": 1.4540598000166938
+    },
+    {
+      "n": 64,
+      "repetition": 1,
+      "variant": "v9",
+      "J": "129867785",
+      "seconds": 1.511996499961242
+    },
+    {
+      "n": 64,
+      "repetition": 2,
+      "variant": "repair",
+      "J": "129570440",
+      "seconds": 1.5647860000026412
+    },
+    {
+      "n": 64,
+      "repetition": 2,
+      "variant": "groups",
+      "J": "128449799",
+      "seconds": 1.5544038999942131
+    },
+    {
+      "n": 64,
+      "repetition": 2,
+      "variant": "pools",
+      "J": "128449799",
+      "seconds": 1.4929393999627791
+    },
+    {
+      "n": 64,
+      "repetition": 2,
+      "variant": "v9",
+      "J": "129741410",
+      "seconds": 1.524495100020431
+    },
+    {
+      "n": 64,
+      "repetition": 2,
+      "variant": "v11",
+      "J": "128449799",
+      "seconds": 1.5409372000140138
+    },
+    {
+      "n": 512,
+      "repetition": 0,
+      "variant": "v9",
+      "J": "1032632795",
+      "seconds": 1.4829822999890894
+    },
+    {
+      "n": 512,
+      "repetition": 0,
+      "variant": "v11",
+      "J": "1104733334",
+      "seconds": 1.4728374000405893
+    },
+    {
+      "n": 512,
+      "repetition": 0,
+      "variant": "repair",
+      "J": "1133372999",
+      "seconds": 1.5366904999827966
+    },
+    {
+      "n": 512,
+      "repetition": 0,
+      "variant": "groups",
+      "J": "1126772528",
+      "seconds": 1.5294019000139087
+    },
+    {
+      "n": 512,
+      "repetition": 0,
+      "variant": "pools",
+      "J": "1034102636",
+      "seconds": 1.4862081999890506
+    },
+    {
+      "n": 512,
+      "repetition": 1,
+      "variant": "v11",
+      "J": "1228113740",
+      "seconds": 1.572493699961342
+    },
+    {
+      "n": 512,
+      "repetition": 1,
+      "variant": "repair",
+      "J": "1133628428",
+      "seconds": 1.5464948000153527
+    },
+    {
+      "n": 512,
+      "repetition": 1,
+      "variant": "groups",
+      "J": "1228113740",
+      "seconds": 1.5011071999906562
+    },
+    {
+      "n": 512,
+      "repetition": 1,
+      "variant": "pools",
+      "J": "1034102636",
+      "seconds": 1.5783793999580666
+    },
+    {
+      "n": 512,
+      "repetition": 1,
+      "variant": "v9",
+      "J": "1034722670",
+      "seconds": 1.5301167000434361
+    },
+    {
+      "n": 512,
+      "repetition": 2,
+      "variant": "repair",
+      "J": "1226190023",
+      "seconds": 1.639407399983611
+    },
+    {
+      "n": 512,
+      "repetition": 2,
+      "variant": "groups",
+      "J": "1123647344",
+      "seconds": 1.5617864000378177
+    },
+    {
+      "n": 512,
+      "repetition": 2,
+      "variant": "pools",
+      "J": "1034102636",
+      "seconds": 1.5098213000455871
+    },
+    {
+      "n": 512,
+      "repetition": 2,
+      "variant": "v9",
+      "J": "1032632795",
+      "seconds": 1.5209632000187412
+    },
+    {
+      "n": 512,
+      "repetition": 2,
+      "variant": "v11",
+      "J": "1228113740",
+      "seconds": 1.4762982000247575
+    },
+    {
+      "n": 4096,
+      "repetition": 0,
+      "variant": "v9",
+      "J": "11287861681",
+      "seconds": 1.480471699964255
+    },
+    {
+      "n": 4096,
+      "repetition": 0,
+      "variant": "v11",
+      "J": "11608410994",
+      "seconds": 1.4931040999945253
+    },
+    {
+      "n": 4096,
+      "repetition": 0,
+      "variant": "repair",
+      "J": "11663237422",
+      "seconds": 1.4835280999541283
+    },
+    {
+      "n": 4096,
+      "repetition": 0,
+      "variant": "groups",
+      "J": "11419404919",
+      "seconds": 1.4954174000304192
+    },
+    {
+      "n": 4096,
+      "repetition": 0,
+      "variant": "pools",
+      "J": "11433539872",
+      "seconds": 1.483744100027252
+    },
+    {
+      "n": 4096,
+      "repetition": 1,
+      "variant": "v11",
+      "J": "11702914003",
+      "seconds": 1.4814787000068463
+    },
+    {
+      "n": 4096,
+      "repetition": 1,
+      "variant": "repair",
+      "J": "11150666641",
+      "seconds": 1.4725360000156797
+    },
+    {
+      "n": 4096,
+      "repetition": 1,
+      "variant": "groups",
+      "J": "10864277659",
+      "seconds": 1.4907782999798656
+    },
+    {
+      "n": 4096,
+      "repetition": 1,
+      "variant": "pools",
+      "J": "11086512652",
+      "seconds": 1.4752495000138879
+    },
+    {
+      "n": 4096,
+      "repetition": 1,
+      "variant": "v9",
+      "J": "11295632104",
+      "seconds": 1.4822963000042364
+    },
+    {
+      "n": 4096,
+      "repetition": 2,
+      "variant": "repair",
+      "J": "11150666641",
+      "seconds": 1.4778126000310294
+    },
+    {
+      "n": 4096,
+      "repetition": 2,
+      "variant": "groups",
+      "J": "11385556726",
+      "seconds": 1.4805408000247553
+    },
+    {
+      "n": 4096,
+      "repetition": 2,
+      "variant": "pools",
+      "J": "10754388859",
+      "seconds": 1.4976633000187576
+    },
+    {
+      "n": 4096,
+      "repetition": 2,
+      "variant": "v9",
+      "J": "11295632104",
+      "seconds": 1.4733789000310935
+    },
+    {
+      "n": 4096,
+      "repetition": 2,
+      "variant": "v11",
+      "J": "11187100690",
+      "seconds": 1.4704547000001185
+    }
+  ],
+  "source": "development-only decomposition; reused integral cases from seed 26301071"
+}

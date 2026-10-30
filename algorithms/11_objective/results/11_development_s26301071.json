@@ -1,0 +1,2023 @@
+{
+  "split": "development",
+  "seed": 26301071,
+  "runs": 3,
+  "timeout_seconds": 2,
+  "build": {
+    "v9": {
+      "source_sha256": "1ec52a39fc4208c3d417972ddd51768f2f6a0ee39778548f218c5780a3ea4cd8",
+      "binary_sha256": "2d6311b381027f7774f865912826460d8f823a905d337b8a218e3f75acc543ac"
+    },
+    "v10": {
+      "source_sha256": "72e12a6025e03473f40f25547a4d91e68fa11ea2912ec860cb982dfda6ededcb",
+      "binary_sha256": "992bf53c553baf231a9afc611a879ed8d5fbd06350253a1d0b5d76c809b69cc7"
+    },
+    "v11": {
+      "source_sha256": "0d68785b504a113ccdbe7b1b55930cceea1f3ebc4fb2578dffa30cb0e172b93f",
+      "binary_sha256": "1a2fe97625a3a6c9382bc72d229f0e133b3695a00e1c0033c026a10574d95697"
+    }
+  },
+  "execution_order": "rotate by case and repetition; serial execution",
+  "source": "independent generator; no public inputs or targets",
+  "cases": [
+    {
+      "family": "independent",
+      "n": 64,
+      "seed": 26301071,
+      "input_sha256": "1abf23676084588eb7fd9015176375470df445d5a60d817a40ef614a83ddc97b",
+      "fallback_J": "9200045",
+      "executions": [
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.3675443999818526,
+          "J": "1527932",
+          "complete_key": [
+            "1527932",
+            "334115",
+            "181213",
+            "82827"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.037865000020247,
+          "J": "1527932",
+          "complete_key": [
+            "1527932",
+            "334115",
+            "181213",
+            "82827"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.44056100002489984,
+          "J": "1527932",
+          "complete_key": [
+            "1527932",
+            "334115",
+            "181213",
+            "82827"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.36363519995938987,
+          "J": "1527932",
+          "complete_key": [
+            "1527932",
+            "334115",
+            "181213",
+            "82827"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.25717890000669286,
+          "J": "1527932",
+          "complete_key": [
+            "1527932",
+            "334115",
+            "181213",
+            "82827"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.2527686000103131,
+          "J": "1527932",
+          "complete_key": [
+            "1527932",
+            "334115",
+            "181213",
+            "82827"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.2798197999945842,
+          "J": "1527932",
+          "complete_key": [
+            "1527932",
+            "334115",
+            "181213",
+            "82827"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.27114059997256845,
+          "J": "1527932",
+          "complete_key": [
+            "1527932",
+            "334115",
+            "181213",
+            "82827"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.2919276000466198,
+          "J": "1527932",
+          "complete_key": [
+            "1527932",
+            "334115",
+            "181213",
+            "82827"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "independent",
+      "n": 512,
+      "seed": 26301072,
+      "input_sha256": "a43623aa60120b4c3256836c77e81bfacda7ceda7415d6a2d1c636e00c432522",
+      "fallback_J": "82165278",
+      "executions": [
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.38526040001306683,
+          "J": "13939511",
+          "complete_key": [
+            "13939511",
+            "2331779",
+            "1365790",
+            "775399"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.35265730001265183,
+          "J": "13939511",
+          "complete_key": [
+            "13939511",
+            "2331779",
+            "1365790",
+            "775399"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.701003700029105,
+          "J": "13939511",
+          "complete_key": [
+            "13939511",
+            "2331779",
+            "1365790",
+            "775399"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.30253670003730804,
+          "J": "13939511",
+          "complete_key": [
+            "13939511",
+            "2331779",
+            "1365790",
+            "775399"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.5694799000048079,
+          "J": "13939511",
+          "complete_key": [
+            "13939511",
+            "2331779",
+            "1365790",
+            "775399"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.3788102999678813,
+          "J": "13939511",
+          "complete_key": [
+            "13939511",
+            "2331779",
+            "1365790",
+            "775399"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.6962732000392862,
+          "J": "13939511",
+          "complete_key": [
+            "13939511",
+            "2331779",
+            "1365790",
+            "775399"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.5692735000047833,
+          "J": "13939511",
+          "complete_key": [
+            "13939511",
+            "2331779",
+            "1365790",
+            "775399"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.37097250000806525,
+          "J": "13939511",
+          "complete_key": [
+            "13939511",
+            "2331779",
+            "1365790",
+            "775399"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "independent",
+      "n": 4096,
+      "seed": 26301073,
+      "input_sha256": "9c78584cb35d817e2697dfb9bb42c097cdb46fc3ee2a2c9158bc4bddf4a4ea32",
+      "fallback_J": "632365441",
+      "executions": [
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.6303011999698356,
+          "J": "107121965",
+          "complete_key": [
+            "107121965",
+            "18953285",
+            "11049421",
+            "5600801"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.0542659000493586,
+          "J": "107121965",
+          "complete_key": [
+            "107121965",
+            "18953285",
+            "11049421",
+            "5600801"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.7591488000471145,
+          "J": "107121965",
+          "complete_key": [
+            "107121965",
+            "18953285",
+            "11049421",
+            "5600801"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.9247288000187837,
+          "J": "107121965",
+          "complete_key": [
+            "107121965",
+            "18953285",
+            "11049421",
+            "5600801"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.8972786999656819,
+          "J": "107121965",
+          "complete_key": [
+            "107121965",
+            "18953285",
+            "11049421",
+            "5600801"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.6765486000222154,
+          "J": "107121965",
+          "complete_key": [
+            "107121965",
+            "18953285",
+            "11049421",
+            "5600801"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.7054716999991797,
+          "J": "107121965",
+          "complete_key": [
+            "107121965",
+            "18953285",
+            "11049421",
+            "5600801"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.6184848999837413,
+          "J": "107121965",
+          "complete_key": [
+            "107121965",
+            "18953285",
+            "11049421",
+            "5600801"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.9324828999815509,
+          "J": "107121965",
+          "complete_key": [
+            "107121965",
+            "18953285",
+            "11049421",
+            "5600801"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "tradeoff",
+      "n": 64,
+      "seed": 26301171,
+      "input_sha256": "b9d585836aeb6ab6e00b08a44a756392592c17ff264695a621378726e58b20d6",
+      "fallback_J": "112832061",
+      "executions": [
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.156814000045415,
+          "J": "71004186",
+          "complete_key": [
+            "71004186",
+            "127166",
+            "143564",
+            "3687424"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.7947337999939919,
+          "J": "71004186",
+          "complete_key": [
+            "71004186",
+            "127166",
+            "143564",
+            "3687424"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.7335132000152953,
+          "J": "71004186",
+          "complete_key": [
+            "71004186",
+            "127166",
+            "143564",
+            "3687424"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.7650485999765806,
+          "J": "71004186",
+          "complete_key": [
+            "71004186",
+            "127166",
+            "143564",
+            "3687424"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.7661844000103883,
+          "J": "71004186",
+          "complete_key": [
+            "71004186",
+            "127166",
+            "143564",
+            "3687424"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.1572962999925949,
+          "J": "71004186",
+          "complete_key": [
+            "71004186",
+            "127166",
+            "143564",
+            "3687424"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.9817227000021376,
+          "J": "71004186",
+          "complete_key": [
+            "71004186",
+            "127166",
+            "143564",
+            "3687424"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.3415995999821462,
+          "J": "71004186",
+          "complete_key": [
+            "71004186",
+            "127166",
+            "143564",
+            "3687424"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.1155769000179134,
+          "J": "71004186",
+          "complete_key": [
+            "71004186",
+            "127166",
+            "143564",
+            "3687424"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "tradeoff",
+      "n": 512,
+      "seed": 26301172,
+      "input_sha256": "3024d1f53b544d783ca09a005c4920cc54cd159c6df6df912105961f7986530d",
+      "fallback_J": "921455225",
+      "executions": [
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.8804139000130817,
+          "J": "593616352",
+          "complete_key": [
+            "593616352",
+            "1054854",
+            "1073506",
+            "29909885"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.6428089999826625,
+          "J": "593724051",
+          "complete_key": [
+            "593724051",
+            "1054781",
+            "1073495",
+            "29906477"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5532468000310473,
+          "J": "593707415",
+          "complete_key": [
+            "593707415",
+            "1054841",
+            "1073512",
+            "29905776"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4728440000326373,
+          "J": "593606305",
+          "complete_key": [
+            "593606305",
+            "1054841",
+            "1073496",
+            "29902875"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4721068000071682,
+          "J": "593608818",
+          "complete_key": [
+            "593608818",
+            "1054857",
+            "1073427",
+            "29906888"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.5557034999947064,
+          "J": "593596568",
+          "complete_key": [
+            "593596568",
+            "1054845",
+            "1073489",
+            "29906082"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4687971000093967,
+          "J": "593703635",
+          "complete_key": [
+            "593703635",
+            "1054853",
+            "1073464",
+            "29905189"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.559122100006789,
+          "J": "593596568",
+          "complete_key": [
+            "593596568",
+            "1054845",
+            "1073489",
+            "29906082"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4629992000409402,
+          "J": "593598921",
+          "complete_key": [
+            "593598921",
+            "1054850",
+            "1073468",
+            "29905544"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "tradeoff",
+      "n": 4096,
+      "seed": 26301173,
+      "input_sha256": "930ae781aa375d8033c5319ffb68c1459be13cd1164bb8feafe88897377e31c9",
+      "fallback_J": "7600154650",
+      "executions": [
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4935249999980442,
+          "J": "5064015941",
+          "complete_key": [
+            "5064015941",
+            "8450782",
+            "8409009",
+            "240910076"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4734265999868512,
+          "J": "5064006942",
+          "complete_key": [
+            "5064006942",
+            "8450782",
+            "8409040",
+            "240898304"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5631734000053257,
+          "J": "5064119806",
+          "complete_key": [
+            "5064119806",
+            "8450775",
+            "8409049",
+            "240906787"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4668256999575533,
+          "J": "5064039751",
+          "complete_key": [
+            "5064039751",
+            "8450778",
+            "8409055",
+            "240897859"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.5634778999956325,
+          "J": "5064012380",
+          "complete_key": [
+            "5064012380",
+            "8450772",
+            "8409023",
+            "240902385"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.464666199986823,
+          "J": "5064015941",
+          "complete_key": [
+            "5064015941",
+            "8450782",
+            "8409009",
+            "240910076"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.5685143999871798,
+          "J": "5064119806",
+          "complete_key": [
+            "5064119806",
+            "8450775",
+            "8409049",
+            "240906787"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4615382999763824,
+          "J": "5063941788",
+          "complete_key": [
+            "5063941788",
+            "8450782",
+            "8409049",
+            "240907843"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4836489000008442,
+          "J": "5064039751",
+          "complete_key": [
+            "5064039751",
+            "8450778",
+            "8409055",
+            "240897859"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "cross",
+      "n": 64,
+      "seed": 26301271,
+      "input_sha256": "d4c5bed7ec84c0186d1bb70a18a76d0597fdb8bfb99ec913afcc14625a3f341e",
+      "fallback_J": "4942192",
+      "executions": [
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4557443000376225,
+          "J": "1254608",
+          "complete_key": [
+            "1254608",
+            "310419",
+            "334790",
+            "21640"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5546072999713942,
+          "J": "1254608",
+          "complete_key": [
+            "1254608",
+            "310419",
+            "334790",
+            "21640"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4576000000233762,
+          "J": "1254608",
+          "complete_key": [
+            "1254608",
+            "310419",
+            "334790",
+            "21640"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.552652299986221,
+          "J": "1254608",
+          "complete_key": [
+            "1254608",
+            "310419",
+            "334790",
+            "21640"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4850572000141256,
+          "J": "1254608",
+          "complete_key": [
+            "1254608",
+            "310419",
+            "334790",
+            "21640"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4569529999862425,
+          "J": "1254608",
+          "complete_key": [
+            "1254608",
+            "310419",
+            "334790",
+            "21640"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.5318630000110716,
+          "J": "1254608",
+          "complete_key": [
+            "1254608",
+            "310419",
+            "334790",
+            "21640"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4981947999913245,
+          "J": "1254608",
+          "complete_key": [
+            "1254608",
+            "310419",
+            "334790",
+            "21640"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.5769650000147521,
+          "J": "1254608",
+          "complete_key": [
+            "1254608",
+            "310419",
+            "334790",
+            "21640"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "cross",
+      "n": 512,
+      "seed": 26301272,
+      "input_sha256": "d0a62da79de1f4ce8f8d993194836a9b23dcb0723164954e7bff11715770cd60",
+      "fallback_J": "38544768",
+      "executions": [
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5527016000123695,
+          "J": "10671571",
+          "complete_key": [
+            "10671571",
+            "2342239",
+            "2814350",
+            "309566"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4538024999783374,
+          "J": "10671571",
+          "complete_key": [
+            "10671571",
+            "2342239",
+            "2814350",
+            "309566"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4643966000294313,
+          "J": "10672856",
+          "complete_key": [
+            "10672856",
+            "2342244",
+            "2814074",
+            "309358"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4717512000352144,
+          "J": "10671571",
+          "complete_key": [
+            "10671571",
+            "2342239",
+            "2814350",
+            "309566"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4844877999858,
+          "J": "10672856",
+          "complete_key": [
+            "10672856",
+            "2342244",
+            "2814074",
+            "309358"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.5713373000035062,
+          "J": "10671571",
+          "complete_key": [
+            "10671571",
+            "2342239",
+            "2814350",
+            "309566"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4790750000393018,
+          "J": "10672856",
+          "complete_key": [
+            "10672856",
+            "2342244",
+            "2814074",
+            "309358"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.5725270999828354,
+          "J": "10671571",
+          "complete_key": [
+            "10671571",
+            "2342239",
+            "2814350",
+            "309566"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4738321999902837,
+          "J": "10671571",
+          "complete_key": [
+            "10671571",
+            "2342239",
+            "2814350",
+            "309566"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "cross",
+      "n": 4096,
+      "seed": 26301273,
+      "input_sha256": "b6ffefc1c08621b82241f1d4088964a37ef7d3bbb2bc2d6cce2580b19040edfb",
+      "fallback_J": "311293364",
+      "executions": [
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.8351910999626853,
+          "J": "85450939",
+          "complete_key": [
+            "85450939",
+            "18853835",
+            "22403496",
+            "2545168"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.8083029999979772,
+          "J": "85450939",
+          "complete_key": [
+            "85450939",
+            "18853835",
+            "22403496",
+            "2545168"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.4360825000330806,
+          "J": "85450939",
+          "complete_key": [
+            "85450939",
+            "18853835",
+            "22403496",
+            "2545168"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.6777716999640688,
+          "J": "85450939",
+          "complete_key": [
+            "85450939",
+            "18853835",
+            "22403496",
+            "2545168"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.395522799983155,
+          "J": "85450939",
+          "complete_key": [
+            "85450939",
+            "18853835",
+            "22403496",
+            "2545168"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.8746990999788977,
+          "J": "85450939",
+          "complete_key": [
+            "85450939",
+            "18853835",
+            "22403496",
+            "2545168"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.42355000000679865,
+          "J": "85450939",
+          "complete_key": [
+            "85450939",
+            "18853835",
+            "22403496",
+            "2545168"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.978728800022509,
+          "J": "85450939",
+          "complete_key": [
+            "85450939",
+            "18853835",
+            "22403496",
+            "2545168"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.6808419000008143,
+          "J": "85450939",
+          "complete_key": [
+            "85450939",
+            "18853835",
+            "22403496",
+            "2545168"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "cooperative",
+      "n": 64,
+      "seed": 26301371,
+      "input_sha256": "ea9b29e12cce7fa856e20db1ddf308f470150dae2327a07c34da4298529ed804",
+      "fallback_J": "64000",
+      "executions": [
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.0420548999682069,
+          "J": "63142",
+          "complete_key": [
+            "63142",
+            "6391",
+            "6397",
+            "63142"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.6939277999917977,
+          "J": "63142",
+          "complete_key": [
+            "63142",
+            "6391",
+            "6397",
+            "63142"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.5967866000137292,
+          "J": "63142",
+          "complete_key": [
+            "63142",
+            "6391",
+            "6397",
+            "63142"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.6933108000084758,
+          "J": "63142",
+          "complete_key": [
+            "63142",
+            "6391",
+            "6397",
+            "63142"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.7109586999868043,
+          "J": "63142",
+          "complete_key": [
+            "63142",
+            "6391",
+            "6397",
+            "63142"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.7983488999889232,
+          "J": "63142",
+          "complete_key": [
+            "63142",
+            "6391",
+            "6397",
+            "63142"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.7860233000246808,
+          "J": "63142",
+          "complete_key": [
+            "63142",
+            "6391",
+            "6397",
+            "63142"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.0445128999999724,
+          "J": "63142",
+          "complete_key": [
+            "63142",
+            "6391",
+            "6397",
+            "63142"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.9977917000069283,
+          "J": "63142",
+          "complete_key": [
+            "63142",
+            "6391",
+            "6397",
+            "63142"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "cooperative",
+      "n": 512,
+      "seed": 26301372,
+      "input_sha256": "a905bb378780cbc37c79a28b316ee7108b536f02a531a47b821a7b234955a316",
+      "fallback_J": "512000",
+      "executions": [
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5999413000536151,
+          "J": "504621",
+          "complete_key": [
+            "504621",
+            "51200",
+            "51200",
+            "504621"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4797392999753356,
+          "J": "504621",
+          "complete_key": [
+            "504621",
+            "51200",
+            "51200",
+            "504621"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4575591000029817,
+          "J": "504650",
+          "complete_key": [
+            "504650",
+            "51200",
+            "51198",
+            "504650"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4362639000173658,
+          "J": "504621",
+          "complete_key": [
+            "504621",
+            "51200",
+            "51200",
+            "504621"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4444885000120848,
+          "J": "504650",
+          "complete_key": [
+            "504650",
+            "51200",
+            "51198",
+            "504650"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.5230067999800667,
+          "J": "504621",
+          "complete_key": [
+            "504621",
+            "51200",
+            "51200",
+            "504621"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4504792999941856,
+          "J": "504650",
+          "complete_key": [
+            "504650",
+            "51200",
+            "51198",
+            "504650"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.506632799981162,
+          "J": "504621",
+          "complete_key": [
+            "504621",
+            "51200",
+            "51200",
+            "504621"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.3328538999776356,
+          "J": "504621",
+          "complete_key": [
+            "504621",
+            "51200",
+            "51200",
+            "504621"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "cooperative",
+      "n": 4096,
+      "seed": 26301373,
+      "input_sha256": "047992ceb1c82afe51bde4fb5eba94fcb54116cb566511b4af6bcf2f0d1bce83",
+      "fallback_J": "4096000",
+      "executions": [
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.456178899970837,
+          "J": "4039051",
+          "complete_key": [
+            "4039051",
+            "409599",
+            "409600",
+            "4039051"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4581438999739476,
+          "J": "4039433",
+          "complete_key": [
+            "4039433",
+            "409599",
+            "409599",
+            "4039433"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5617542999680154,
+          "J": "4039051",
+          "complete_key": [
+            "4039051",
+            "409599",
+            "409600",
+            "4039051"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4545027000131086,
+          "J": "4039538",
+          "complete_key": [
+            "4039538",
+            "409600",
+            "409599",
+            "4039538"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.5566991000087,
+          "J": "4039051",
+          "complete_key": [
+            "4039051",
+            "409599",
+            "409600",
+            "4039051"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4472271999693476,
+          "J": "4039051",
+          "complete_key": [
+            "4039051",
+            "409599",
+            "409600",
+            "4039051"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.5490868000197224,
+          "J": "4039051",
+          "complete_key": [
+            "4039051",
+            "409599",
+            "409600",
+            "4039051"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4532002999912947,
+          "J": "4039051",
+          "complete_key": [
+            "4039051",
+            "409599",
+            "409600",
+            "4039051"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4622881999821402,
+          "J": "4039519",
+          "complete_key": [
+            "4039519",
+            "409600",
+            "409599",
+            "4039519"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "integral",
+      "n": 64,
+      "seed": 26301471,
+      "input_sha256": "c01150b3c5c2d4590f47da46ceb136a67ef4f1f5bf994c457f53a6da3559c4ef",
+      "fallback_J": "189224489",
+      "executions": [
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4505614999798127,
+          "J": "129570440",
+          "complete_key": [
+            "129570440",
+            "34708188",
+            "29291876",
+            "1411101"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5580352999968454,
+          "J": "128394038",
+          "complete_key": [
+            "128394038",
+            "34708188",
+            "29291876",
+            "1434616"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.454284000035841,
+          "J": "128449799",
+          "complete_key": [
+            "128449799",
+            "34708188",
+            "29291876",
+            "1321151"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.5524999999906868,
+          "J": "128286071",
+          "complete_key": [
+            "128286071",
+            "34708188",
+            "29291876",
+            "1418826"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4464943000348285,
+          "J": "128449799",
+          "complete_key": [
+            "128449799",
+            "34708188",
+            "29291876",
+            "1321151"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4496904999832623,
+          "J": "129570440",
+          "complete_key": [
+            "129570440",
+            "34708188",
+            "29291876",
+            "1411101"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.423453800030984,
+          "J": "128449799",
+          "complete_key": [
+            "128449799",
+            "34708188",
+            "29291876",
+            "1321151"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.3360026000300422,
+          "J": "129570440",
+          "complete_key": [
+            "129570440",
+            "34708188",
+            "29291876",
+            "1411101"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.5429848000057973,
+          "J": "128286071",
+          "complete_key": [
+            "128286071",
+            "34708188",
+            "29291876",
+            "1418826"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "integral",
+      "n": 512,
+      "seed": 26301472,
+      "input_sha256": "1275f8ec6bbf382bd2204c4b62e91e3a504246b7246f553b35bf643985b0d8ae",
+      "fallback_J": "1600928828",
+      "executions": [
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5759791000164114,
+          "J": "1099184336",
+          "complete_key": [
+            "1099184336",
+            "256305841",
+            "255694671",
+            "12223511"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4966896999976598,
+          "J": "1034102636",
+          "complete_key": [
+            "1034102636",
+            "256305841",
+            "255694671",
+            "10428145"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.490359499992337,
+          "J": "1032632795",
+          "complete_key": [
+            "1032632795",
+            "256305841",
+            "255694671",
+            "10453173"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.528358899988234,
+          "J": "1034102636",
+          "complete_key": [
+            "1034102636",
+            "256305841",
+            "255694671",
+            "10428145"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.541824700019788,
+          "J": "1032632795",
+          "complete_key": [
+            "1032632795",
+            "256305841",
+            "255694671",
+            "10453173"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.6212702000048012,
+          "J": "1084441742",
+          "complete_key": [
+            "1084441742",
+            "256305841",
+            "255694671",
+            "11839943"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.497730600007344,
+          "J": "1034722670",
+          "complete_key": [
+            "1034722670",
+            "256305841",
+            "255694671",
+            "10656397"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.5797691000043415,
+          "J": "1104733334",
+          "complete_key": [
+            "1104733334",
+            "256305841",
+            "255694671",
+            "12355306"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4917367000016384,
+          "J": "1034102636",
+          "complete_key": [
+            "1034102636",
+            "256305841",
+            "255694671",
+            "10428145"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "integral",
+      "n": 4096,
+      "seed": 26301473,
+      "input_sha256": "15bf5369233b88d063aa232fec2c27c89e3909c0fe6ffd80a7f680c903e5efd4",
+      "fallback_J": "12561000517",
+      "executions": [
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4722707999753766,
+          "J": "10515393655",
+          "complete_key": [
+            "10515393655",
+            "2073768893",
+            "2022235203",
+            "164070154"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4716372999828309,
+          "J": "11168371729",
+          "complete_key": [
+            "11168371729",
+            "2073768893",
+            "2022235203",
+            "176318056"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.574976300005801,
+          "J": "10805663590",
+          "complete_key": [
+            "10805663590",
+            "2073768893",
+            "2022235203",
+            "169330008"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4756386000080965,
+          "J": "11150666641",
+          "complete_key": [
+            "11150666641",
+            "2073768893",
+            "2022235203",
+            "175998620"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.5684468999970704,
+          "J": "10501009984",
+          "complete_key": [
+            "10501009984",
+            "2073768893",
+            "2022235203",
+            "163331405"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.470458299969323,
+          "J": "10378550716",
+          "complete_key": [
+            "10378550716",
+            "2073768893",
+            "2022235203",
+            "161469182"
+          ]
+        },
+        {
+          "variant": "v10",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.5733896999736317,
+          "J": "10615011727",
+          "complete_key": [
+            "10615011727",
+            "2073768893",
+            "2022235203",
+            "166173643"
+          ]
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4757125999894924,
+          "J": "10515393655",
+          "complete_key": [
+            "10515393655",
+            "2073768893",
+            "2022235203",
+            "164070154"
+          ]
+        },
+        {
+          "variant": "v9",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.461494599992875,
+          "J": "11003066296",
+          "complete_key": [
+            "11003066296",
+            "2073768893",
+            "2022235203",
+            "172896877"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "v9": {
+      "improved": 20,
+      "equal": 21,
+      "worse": 4,
+      "invalid_candidate": 0,
+      "invalid_reference": 0,
+      "max_relative_improvement": 0.06924392503682238,
+      "max_relative_regression": 0.0014233917488549257
+    },
+    "v10": {
+      "improved": 8,
+      "equal": 30,
+      "worse": 7,
+      "invalid_candidate": 0,
+      "invalid_reference": 0,
+      "max_relative_improvement": 0.06393461283933703,
+      "max_relative_regression": 0.0012762726204312547
+    }
+  },
+  "summary_by_median_J": {
+    "v9": {
+      "improved": 7,
+      "equal": 7,
+      "worse": 1,
+      "incomplete_cases": 0,
+      "max_relative_improvement": 0.05697174944358557,
+      "max_relative_regression": 0.0014233917488549257,
+      "by_family": {
+        "independent": {
+          "improved": 0,
+          "equal": 3,
+          "worse": 0
+        },
+        "tradeoff": {
+          "improved": 2,
+          "equal": 1,
+          "worse": 0
+        },
+        "cross": {
+          "improved": 1,
+          "equal": 2,
+          "worse": 0
+        },
+        "cooperative": {
+          "improved": 2,
+          "equal": 1,
+          "worse": 0
+        },
+        "integral": {
+          "improved": 2,
+          "equal": 0,
+          "worse": 1
+        }
+      }
+    },
+    "v10": {
+      "improved": 3,
+      "equal": 10,
+      "worse": 2,
+      "incomplete_cases": 0,
+      "max_relative_improvement": 0.0592090861091019,
+      "max_relative_regression": 0.0012762726204312547,
+      "by_family": {
+        "independent": {
+          "improved": 0,
+          "equal": 3,
+          "worse": 0
+        },
+        "tradeoff": {
+          "improved": 1,
+          "equal": 1,
+          "worse": 1
+        },
+        "cross": {
+          "improved": 0,
+          "equal": 3,
+          "worse": 0
+        },
+        "cooperative": {
+          "improved": 0,
+          "equal": 3,
+          "worse": 0
+        },
+        "integral": {
+          "improved": 2,
+          "equal": 0,
+          "worse": 1
+        }
+      }
+    }
+  },
+  "timing": {
+    "v9": {
+      "executions": 45,
+      "invalid": 0,
+      "max_seconds": 1.5532468000310473
+    },
+    "v10": {
+      "executions": 45,
+      "invalid": 0,
+      "max_seconds": 1.8804139000130817
+    },
+    "v11": {
+      "executions": 45,
+      "invalid": 0,
+      "max_seconds": 1.6428089999826625
+    }
+  }
+}

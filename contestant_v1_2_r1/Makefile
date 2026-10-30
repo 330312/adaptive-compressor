@@ -4,7 +4,7 @@ CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra
 all: bin/solution bin/baseline
 bin:
 	mkdir -p bin
-bin/solution: src/main.cpp src/strategy.cpp include/strategy.hpp include/metrics.hpp ../algorithms/10_profit/10.cpp | bin
+bin/solution: src/main.cpp src/strategy.cpp include/strategy.hpp include/metrics.hpp ../algorithms/11_objective/11.cpp | bin
 	$(CXX) $(CXXFLAGS) -Iinclude src/main.cpp src/strategy.cpp -o $@
 bin/baseline: tools/baseline_v1_1.cpp | bin
 	$(CXX) $(CXXFLAGS) $< -o $@

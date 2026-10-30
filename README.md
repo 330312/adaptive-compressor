@@ -10,7 +10,7 @@ algorithms/                  算法、说明与测试结果
     1_test.md
     results/
   …
-  10_profit/                 当前本地合并实验版
+  10_profit/                 合并实验版
     10.cpp
     10_report.md
     10_test.md
@@ -67,23 +67,26 @@ README.md
 | [9_schedule](algorithms/9_schedule/) | 利用剩余时间轮换搜索核心 |
 | [9_heap](algorithms/9_heap/) | 远端新增的按代价效率堆修复分支，尚未评测 |
 | [10_profit](algorithms/10_profit/) | 成本修复、净收益选组与目标搜索合并实验 |
+| [11_objective](algorithms/11_objective/) | 以第 9 版为基线迁入成本导向，保留第 9 版精修调度；独立对照见该版记录 |
 
-当前入口为 [10_profit/10.cpp](algorithms/10_profit/10.cpp)，接口和提交单文件生成工具直接引用它，不保留兼容副本。[合并说明](algorithms/10_profit/10_merge.md)记录远端第 9 版与本地 C3 实验的取舍；[测试记录](algorithms/10_profit/10_test.md)记录本次 11 组独立验证。
+当前入口为 [11_objective/11.cpp](algorithms/11_objective/11.cpp)，接口和提交单文件生成工具直接引用它，不保留兼容副本。该版以第 9 版为基线，通过两种修复结果竞争、净收益选组和多对象改进优化最终总代价。[算法说明](algorithms/11_objective/11_report.md)记录开发取舍，[测试记录](algorithms/11_objective/11_test.md)记录独立验证与三版本同期对照。
 
-第 10 版尚未经过与第 9 版的独立性能对照，不声称普遍提分。第 1～9 版保留原始算法源码、主要说明与测试结果，过期单文件及辅助资料可从对应测试记录列出的 Git 提交恢复。历史分数只属于当时版本。
+第 10 版原测试记录仅覆盖独立正确性检查，不声称普遍提分；与第 9、11 版的同期性能对照另见第 11 版记录。第 1～9 版保留原始算法源码、主要说明与测试结果，过期单文件及辅助资料可从对应测试记录列出的 Git 提交恢复。历史分数只属于当时版本。
+
+第 11 版是从第 9 版出发的独立实验，关注最终总代价：原修复与成本修复按完成后的目标竞争、净收益选组和允许中间增价的多对象改进。开发对照后保留原 DP 前缀压缩和起点池。独立新种子验收按每例三轮中位数对比第 9 版为 10 改善、7 相同、0 退步；逐轮仍有波动。按用户要求已将它设为待官方评测的当前提交入口。同期性能对照及适用限制见 [第 11 版测试记录](algorithms/11_objective/11_test.md)。
 
 ## 编译与验证
 
 需要支持 128 位整数的 GNU C++17。在仓库根目录运行：
 
 ```powershell
-New-Item -ItemType Directory -Force algorithms/10_profit/local
+New-Item -ItemType Directory -Force algorithms/11_objective/local
 
-g++ -std=c++17 -O2 algorithms/10_profit/10.cpp -o algorithms/10_profit/local/solver.exe
+g++ -std=c++17 -O2 algorithms/11_objective/11.cpp -o algorithms/11_objective/local/solver.exe
 python contestant_v1_2_r1/tools/make_submission.py
-g++ -std=c++17 -O2 contestant_v1_2_r1/submission.cpp -o algorithms/10_profit/local/submission.exe
+g++ -std=c++17 -O2 contestant_v1_2_r1/submission.cpp -o algorithms/11_objective/local/submission.exe
 
-python algorithms/10_profit/tests/run_checks.py
+python algorithms/11_objective/tests/harness.py --checks
 node generators/check.mjs data/sample/sample_1.in data/sample/sample_1.out
 ```
 

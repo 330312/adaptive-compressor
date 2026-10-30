@@ -1,0 +1,25 @@
+{
+  "algorithm_sha256": "0d68785b504a113ccdbe7b1b55930cceea1f3ebc4fb2578dffa30cb0e172b93f",
+  "submission_sha256": "0747512e83fa87d230fe71a63c5a83ae64ad083eab80bd8c6d5edf1ee69636b9",
+  "binary_sha256": "82bfa699f8c72baf290a4a9126b4d7de38856ecef018da82909524183cebb214",
+  "checks": [
+    {
+      "family": "independent",
+      "J": "1527932",
+      "seconds": 0.3998829000047408,
+      "passed": true
+    },
+    {
+      "family": "tradeoff",
+      "J": "71004186",
+      "seconds": 0.7438907999894582,
+      "passed": true
+    },
+    {
+      "family": "cross",
+      "J": "1254608",
+      "seconds": 1.489473599998746,
+      "passed": true
+    }
+  ]
+}
