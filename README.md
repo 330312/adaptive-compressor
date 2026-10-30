@@ -63,3 +63,5 @@ node generators/stress.mjs ./solver.exe --family final-validation
 此前版本的官方接口与提交程序测试见 [测试报告](reports/LATEST_TEST_REPORT.md)：52 个公开用例均通过，优化集三轮得分为 12.823640、12.823569、12.805526 / 15；附逐次原始记录与复现脚本。
 
 基于已知可行解的改进：保留多组价格进行安全缩核，改进上界后重复缩核，并加入最多 64 个对象的限节点联合分支搜索。独立随机枚举验证及复现方式见 [改进说明](reports/INCUMBENT_IMPROVEMENT.md)。
+
+可行解驱动版本的最新[测试报告](reports/INCUMBENT_TEST_REPORT.md)：52 个公开用例全部通过，三轮优化得分为 12.829850、12.829833、12.815671 / 15；共 84 次运行无超时，附独立随机对照及原始记录。测试期间未查看样例内容或调参。

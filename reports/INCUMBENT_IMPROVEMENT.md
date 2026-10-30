@@ -61,3 +61,5 @@ g++ -std=c++17 -O2 -Wall -Wextra contestant_v1_2_r1/submission.cpp -o submission
 ```
 
 运行时间为本机观察值。时钟检查按节点批次执行，排序、候选转换及内存清理不能严格按毫秒中断；未测量正式评测峰值内存。
+
+后续固定版本的公开测试及重复运行结果见 [测试报告](INCUMBENT_TEST_REPORT.md)。本说明中的“未重跑”仅描述实现阶段的验证范围。
