@@ -10,3 +10,5 @@
 *.log
 .DS_Store
 .vscode/
+__pycache__/
+/contestant_v1_2_r1/bin/

@@ -2,6 +2,24 @@
 
 本包可向参赛者提供。数据为抽象算法A/B/C的合成参数，不需要真实压缩或原始业务数据。输入协议兼容带FallbackOptionId的v1.1。本次只整理和补齐发布材料，不改变已有输入、目标或优化权重。
 
+## 仓库中的 hybrid 接口适配
+
+`src/strategy.cpp` 已实现官方 `OptimizeCompressionStrategy` 接口，调用仓库中的 `../algorithms/baseline_hybrid.cpp`。每次调用独立创建求解器，将逐阶段候选汇总后进行搜索，返回与输入顺序一致的真实对象编号、方案编号和两项资源总量。权重、总代价和搜索中的资源统计使用 128 位整数。
+
+先保存所有对象的 fallback 组合。支配删除和资源下界预处理后，将保底候选映射到当前候选；若它被支配删除，则选资源不更多、完整目标不更差的替代者，以此初始化可行解。随后执行价格选择、大范围重选和局部改进。搜索未得到更好的结果时保留保底答案，输入的保底保证仍然有效。
+
+在本目录编译和生成单文件：
+
+```bash
+g++ -std=c++17 -O2 -Wall -Wextra -Iinclude src/main.cpp src/strategy.cpp -o solution
+python3 tools/make_submission.py
+g++ -std=c++17 -O2 submission.cpp -o submission
+```
+
+`submission.cpp` 已展开共用算法，可独立提交；修改算法或接口后需重新生成。模块化编译需要保留本目录与仓库 `algorithms/` 的相对位置。每次函数调用的搜索软预算为 1600 毫秒，包含候选转换；主程序使用按块快读，剩余时间留给读写、分配和清理开销。多用例会分别计时，软预算不能保证任意机器上整程序严格不超过 2 秒。
+
+独立运行 `algorithms/baseline_hybrid.cpp` 时，加 `--fallback-input` 读取发布包格式；不加此参数仍读取仓库已有的七字段对象行。两种格式不能直接混读。
+
 先读docs/01_PROBLEM_zh.md（完整题面），国际参赛者可读docs/01_PROBLEM_en.md与docs/05_QUICKSTART_en.md；格式重点见docs/02_FORMAT_AND_FALLBACK.md，代码使用见docs/03_STARTER_AND_SUBMISSION.md。
 
 ```bash

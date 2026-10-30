@@ -6,6 +6,7 @@ using i128 = __int128_t;
 using ld = long double;
 
 // 百万候选会产生数百万个整数。批量读入，避免逐个调用格式化输入。
+#ifndef HYBRID_LIBRARY
 struct FastInput {
     static constexpr int size = 1 << 16;
     char buf[size];
@@ -36,6 +37,7 @@ struct FastInput {
     // good 只表示是否曾在开始读整数时遇到 EOF，不等价于候选是否合法。
     explicit operator bool() const { return good; }
 } input;
+#endif
 
 // 资源下界剪枝 + 折半 / 模筛选搜索 + 价格差值指导的大范围重选。
 // 编译：g++ -std=c++17 -O2 baseline_hybrid.cpp -o baseline_hybrid.exe
@@ -83,6 +85,7 @@ struct Solver {
     i128 capacity, budget;
     ld spaceScale, timeScale;
     vector<Object> obj;
+    vector<Option> initial; // 可选的逐对象保底候选；为空时兼容不带 fallback 的输入。
     // 价格扫描只读三个浮点数，连续存放，避免每轮跨过整块宽整数候选。
     struct Price { double value,space,time; };
     vector<Price> prices;
@@ -691,17 +694,23 @@ struct Solver {
     // 为价格搜索建立归一化指标：代价减去本组最小值，再除以全体代价变化范围。
     // 返回 false 表示读入失败或有对象没有可用候选，不表示一般组合搜索已经证明无解。
     // 阶段字段 input 是局部的输入大小，::input 才是全局 FastInput 对象。
-    bool read() {
+#ifndef HYBRID_LIBRARY
+    bool read(bool hasFallback = false) {
         ll c, b, wr, wc, ws;
         input >> n >> c >> b >> wr >> wc >> ws;
         capacity = c; budget = b;
         spaceScale = max(1LL, c); timeScale = max(1LL, b);
         obj.resize(n);
+        if (hasFallback) initial.resize(n);
         bool valid = true;
-        for (auto& item : obj) {
+        for (int i = 0; i < n; ++i) {
+            auto& item = obj[i];
             ll type, original, freq, priority, latency;
+            ll fallback = -1;
+            bool gotFallback = false;
             int m;
             input >> item.id >> type >> original >> freq >> priority >> latency >> m;
+            if (hasFallback) input >> fallback;
             item.opt.reserve(m);
             for (int j = 0; j < m; ++j) {
                 Option o;
@@ -724,11 +733,25 @@ struct Solver {
                 o.cost = (i128)wr * priority * freq * o.d
                        + (i128)wc * o.t + (i128)ws * o.s;
                 item.opt.push_back(o);
+                if (hasFallback && o.id == fallback) {
+                    initial[i] = o;
+                    gotFallback = true;
+                }
             }
             if (item.opt.empty()) valid = false;
+            if (hasFallback && !gotFallback) valid = false;
         }
         if (!input || !valid) return false;
+        return prepare();
+    }
+#endif
 
+    // 快读入口与官方函数接口共用的初始化，避免两种入口使用不同归一化规则。
+    // 调用前填好 n、obj、capacity、budget；不改变候选顺序。
+    bool prepare() {
+        spaceScale = max((ld)1, (ld)capacity);
+        timeScale = max((ld)1, (ld)budget);
+        for (const auto& item : obj) if (item.opt.empty()) return false;
         // 减去每组最小代价不影响选择；按总代价变化范围统一缩放。
         // 相比按最大绝对代价缩放，这能消除各候选共有的大额常数。
         costScale = 0;costBase=0;
@@ -751,6 +774,24 @@ struct Solver {
             }
         }
         return true;
+    }
+
+    // 安全删项会移动下标，故在预处理结束后才把保底方案映射到当前候选。
+    // 若保底候选已被支配删除，选资源不更多、完整目标不更差的替代者。
+    // 所有对象分别替代后仍满足双预算；不使用删项前的下标。
+    void seedInitial() {
+        if (initial.size() != obj.size()) return;
+        vector<int> x(n, -1);
+        for (int i = 0; i < n; ++i) {
+            const auto& old = initial[i];
+            for (int j = 0; j < (int)obj[i].opt.size(); ++j) {
+                const auto& o = obj[i].opt[j];
+                if (o.s <= old.s && o.t <= old.t && !lessOption(old, o)
+                    && (x[i] < 0 || lessOption(o, obj[i].opt[x[i]]))) x[i] = j;
+            }
+            if (x[i] < 0) return; // 非官方输入不作保底保证，仍可继续独立搜索。
+        }
+        save(evaluate(x));
     }
 
     // 安全支配删除：资源都不更多，且完整决胜顺序更优时，才可替代。
@@ -2069,6 +2110,7 @@ struct Solver {
         Solution a=choose(1);
         if(feasible(a)){save(a);return true;}
         if(!resourceBounds())return false;
+        seedInitial();
         a=choose(1); save(a);
         if(feasible(a))return true;
         vector<int> ids;
@@ -2217,10 +2259,12 @@ struct Solver {
 // read/solve 失败时向 stderr 说明原因并返回非零，不输出该例超预算的伪答案。
 // 成功时从实际候选再汇总，用原对象编号和方案编号缓冲输出；统计只写 stderr。
 // 默认每例搜索软截止 1800ms，多例共享 18500ms；--search-ms 0 取消这两层截止。
+#ifndef HYBRID_LIBRARY
 int main(int argc, char** argv) {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     bool stats = false;
+    bool hasFallback = false;
     int beamLimit = 400;
     int searchLimit = 1800;
     bool useMod=true,useRegret=true,usePriceCut=true,useShortlist=true;
@@ -2228,6 +2272,7 @@ int main(int argc, char** argv) {
     for (int i = 1; i < argc; ++i) {
         string arg = argv[i];
         if (arg == "--stats") stats = true;
+        else if (arg == "--fallback-input") hasFallback = true;
         else if(arg=="--no-mod")useMod=false;
         else if(arg=="--no-regret")useRegret=false;
         else if(arg=="--no-price-cut")usePriceCut=false;
@@ -2246,7 +2291,7 @@ int main(int argc, char** argv) {
             beamLimit = max(0, min(60000, atoi(argv[++i])));
         else if (arg == "--search-ms" && i + 1 < argc)
             searchLimit = max(0, min(60000, atoi(argv[++i])));
-        else { cerr << "Usage: baseline_hybrid [--stats] [--beam-ms 400] [--search-ms 1800] [--no-mod] [--no-regret] [--no-price-cut] [--no-shortlist] [--pair] [--simple-cuts] [--schedule] [--low-hash] [--small-shortlist]\n"; return 1; }
+        else { cerr << "Usage: baseline_hybrid [--fallback-input] [--stats] [--beam-ms 400] [--search-ms 1800] [--no-mod] [--no-regret] [--no-price-cut] [--no-shortlist] [--pair] [--simple-cuts] [--schedule] [--low-hash] [--small-shortlist]\n"; return 1; }
     }
     int q;
     if (!(input >> q)) return 0;
@@ -2262,7 +2307,7 @@ int main(int argc, char** argv) {
         solver.usePriceCut=usePriceCut;solver.useShortlist=useShortlist;
         solver.usePair=usePair;solver.useSimpleCuts=useSimpleCuts;solver.useSchedule=useSchedule;
         solver.useLowHash=useLowHash;solver.useSmallShortlist=useSmallShortlist;
-        if (!solver.read()) {
+        if (!solver.read(hasFallback)) {
             cerr << "Case #" << tc << ": invalid input or no legal candidate\n";
             return 1;
         }
@@ -2314,3 +2359,4 @@ int main(int argc, char** argv) {
     }
     return 0;
 }
+#endif

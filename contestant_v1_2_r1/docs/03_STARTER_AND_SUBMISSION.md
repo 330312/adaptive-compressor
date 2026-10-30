@@ -12,7 +12,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -Iinclude src/main.cpp src/strategy.cpp -o solu
 
 函数接收objects、容量、压缩时间预算及ObjectiveWeights。decisions必须与对象输入顺序一致；totalStoredBytes和totalCompressTimeNs也应与decisions一致。文件评测只输出决策，判题器独立重算统计。
 
-框架默认只选fallback，保证官方输入上可行，不承诺优化收益。tools/baseline_v1_1.cpp是独立可运行的三轮逐对象改进基线，可用作初步对照；其--search为额外启发式，不是最优解算法。
+本仓库的src/strategy.cpp已接入hybrid：用fallback组合及其安全替代者建立可行起点，再运行资源价格、大范围重选和局部改进。其共用源码位于../algorithms/baseline_hybrid.cpp，单文件生成器会展开该源码。函数接口、保底处理和时间预算见本包README。tools/baseline_v1_1.cpp仍是独立可运行的三轮逐对象改进基线，可用作初步对照；其--search为额外启发式，不是最优解算法。
 
 ```bash
 ./bin/solution < samples/sample.in > candidate.out

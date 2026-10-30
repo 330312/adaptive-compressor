@@ -4,6 +4,8 @@
 
 参赛选手发布包见 [contestant_v1_2_r1](contestant_v1_2_r1/README.md)，包含题面、提交模板、校验工具和公开测试数据。
 
+当前 hybrid 已适配发布包的 `OptimizeCompressionStrategy` 接口，可按发布包 README 编译，或直接提交生成的 [submission.cpp](contestant_v1_2_r1/submission.cpp)。独立 hybrid 程序读取发布包数据时需加 `--fallback-input`，读取仓库历史数据时不加。
+
 完整的算法、实现与仓库报告见 [REPORT.md](REPORT.md)；主版本的详细推导和实验记录见 [算法说明](algorithms/baseline_hybrid.md)。
 
 ```text
