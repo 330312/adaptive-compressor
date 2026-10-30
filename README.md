@@ -68,8 +68,9 @@ README.md
 | [11_objective](algorithms/11_objective/) | 以第 9 版为基线迁入成本导向，保留第 9 版精修调度；独立对照见该版记录 |
 | [12_hybrid](algorithms/12_hybrid/) | 资源下界与混合搜索、重复结构批量交换；data 全量测试及复现见该版记录 |
 | [13_prices](algorithms/13_prices/) | 指数括界与坐标二分资源价格，批量生成全局候选，补足大规模协同收益 |
+| [14_mixture](algorithms/14_mixture/) | 冻结的重叠成员混合批量交换；按请求直接上传，超时与未验事项见记录 |
 
-当前入口为 [13_prices/13.cpp](algorithms/13_prices/13.cpp)，接口和提交单文件生成工具直接引用它，不保留兼容副本。该版在第 11 版上增加资源价格阈值搜索，解决大量协同收益仅靠局部核心覆盖不足的问题。[算法说明](algorithms/13_prices/13_report.md)记录改动，[测试记录](algorithms/13_prices/13_test.md)记录 cohort 和独立验收结果。
+当前入口为 [14_mixture/14.cpp](algorithms/14_mixture/14.cpp)，接口和提交单文件生成工具直接引用它。该版以第 13 版为基线，增加允许对象集合重叠的混合方案批量交换。核心已冻结，按用户要求直接上传；[算法说明](algorithms/14_mixture/14_report.md)及[测试记录](algorithms/14_mixture/14_test.md)保留收益、退步、超时和未完成项目。
 
 第 10 版原测试记录仅覆盖独立正确性检查，不声称普遍提分；与第 9、11 版的同期性能对照另见第 11 版记录。第 1～9 版保留原始算法源码、主要说明与测试结果，过期单文件及辅助资料可从对应测试记录列出的 Git 提交恢复。历史分数只属于当时版本。
 
@@ -80,13 +81,13 @@ README.md
 需要支持 128 位整数的 GNU C++17。在仓库根目录运行：
 
 ```powershell
-New-Item -ItemType Directory -Force algorithms/13_prices/local
+New-Item -ItemType Directory -Force algorithms/14_mixture/local
 
-g++ -std=c++17 -O2 algorithms/13_prices/13.cpp -o algorithms/13_prices/local/solver.exe
+g++ -std=c++17 -O2 algorithms/14_mixture/14.cpp -o algorithms/14_mixture/local/solver.exe
 python contestant_v1_2_r1/tools/make_submission.py
-g++ -std=c++17 -O2 contestant_v1_2_r1/submission.cpp -o algorithms/13_prices/local/submission.exe
+g++ -std=c++17 -O2 contestant_v1_2_r1/submission.cpp -o algorithms/14_mixture/local/submission.exe
 
-python algorithms/13_prices/tests/harness.py --checks
+python algorithms/14_mixture/tests/harness.py --checks
 node generators/check.mjs data/sample/sample_1.in data/sample/sample_1.out
 ```
 

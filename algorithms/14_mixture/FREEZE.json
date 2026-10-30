@@ -1,0 +1,15 @@
+{
+  "version": 14,
+  "status": "frozen candidate; upload requested without further tests",
+  "frozen_on": "2026-10-30",
+  "baseline_version": 13,
+  "solver_sha256": "65c2a83da0b60e27e4a9c233e270cd032c1b24212d9a5d9c622926f82f6bc788",
+  "baseline_solver_sha256": "692109d039d63921bc8a5dc94a526f1658d1d8408e63c8f0742aa5e59ffb170a",
+  "tested_binary_sha256": "ba506492d29ae536d6c6bab02c531c3fd82afce03e31bc5001d64eef5553fa62",
+  "solver": "14.cpp",
+  "checks": "results/14_checks.json",
+  "independent_suites_passed": 13,
+  "official_data_access": "No official input, answer, manifest, weight or official benchmark was read or run in this work",
+  "submission_entry": "Version 14; synchronized for the requested judge-machine evaluation",
+  "additional_local_tests": "Stopped at user request; v14 cohort regression not run"
+}

@@ -1,6 +1,6 @@
 # 自适应压缩策略优化：参赛选手材料 v1.2-r1
 
-当前算法为数字版本 **12（待官方评测）**，源码放在 [algorithms/13_prices/13.cpp](../algorithms/13_prices/13.cpp)，接口直接引用该文件，提交单文件由生成工具同步。第 1～12 版原样保留；本版验证见 [第 13 版测试](../algorithms/13_prices/13_test.md)。
+当前算法为数字版本 **14（冻结，按请求直接上传待评测）**，源码放在 [algorithms/14_mixture/14.cpp](../algorithms/14_mixture/14.cpp)，接口直接引用，提交单文件同步生成。第 1～13 版保留；本版验证与未完成事项见 [第 14 版测试](../algorithms/14_mixture/14_test.md)。
 
 本包可向参赛者提供。数据为抽象算法A/B/C的合成参数，不需要真实压缩或原始业务数据。输入协议兼容带FallbackOptionId的v1.1。本次只整理和补齐发布材料，不改变已有输入、目标或优化权重。
 
@@ -8,7 +8,7 @@
 
 ## 仓库中的 hybrid 接口适配
 
-`src/strategy.cpp` 已实现官方 `OptimizeCompressionStrategy` 接口，调用仓库中的 `../algorithms/13_prices/13.cpp`。每次调用独立创建求解器，将逐阶段候选汇总后进行搜索，返回与输入顺序一致的真实对象编号、方案编号和两项资源总量。权重、总代价和搜索中的资源统计使用 128 位整数。
+`src/strategy.cpp` 已实现官方 `OptimizeCompressionStrategy` 接口，调用仓库中的 `../algorithms/14_mixture/14.cpp`。每次调用独立创建求解器，将逐阶段候选汇总后进行搜索，返回与输入顺序一致的真实对象编号、方案编号和两项资源总量。权重、总代价和搜索中的资源统计使用 128 位整数。
 
 当前单文件已同步共用算法，并加入多方向上界剪枝、重复缩核及多对象分支搜索；验证见 [改进说明](https://github.com/330312/adaptive-compressor/blob/b80a0d5f3f2146a4f8529f737dc00bcb2601020e/versions/1/reports/INCUMBENT_IMPROVEMENT.md)。此前 `f62daaf` 引入的双点交换采用离线扫描与树状数组，复杂度为 `O(K log K)`，其中 `K` 为可替换方案数。保底处理与官方函数签名保持一致。生成文件开头记录算法源码的 SHA256（UTF-8、LF），用于核对其是否与共用源码同步。
 

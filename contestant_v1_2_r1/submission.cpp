@@ -1,5 +1,5 @@
 // 自动生成：请修改算法或接口源码后运行 tools/make_submission.py。
-// hybrid SHA256 (UTF-8, LF): 692109d039d63921bc8a5dc94a526f1658d1d8408e63c8f0742aa5e59ffb170a
+// hybrid SHA256 (UTF-8, LF): 65c2a83da0b60e27e4a9c233e270cd032c1b24212d9a5d9c622926f82f6bc788
 
 // ---- include/strategy.hpp ----
 #include <cstdint>
@@ -106,7 +106,7 @@ struct FastInput {
 // --stats 输出搜索统计；--beam-ms 400 设置近似 DP 软预算，0 表示关闭。
 // 默认每例从读入前计时，1800ms 停止搜索，给输出等留余量；--search-ms 0 取消时限。
 // --no-pair / --no-simple-cuts / --no-schedule 可做消融；--low-hash 为可选实验。
-// 第 13 版：在第 11 版上增加指数括界与坐标二分价格搜索，生成批量全局候选。
+// 第 14 版：在第 13 版上增加允许成员重叠的混合方案批量交换。
 // fallback 是可行上界，只有完整可行且按真实目标更优的组合才能更新答案。
 struct Option {
     ll id;
@@ -146,6 +146,10 @@ struct Solver {
     long long boundedNodes=0;
     int boundedCacheHits=0,priceCacheHits=0;
     bool useExtraSearch=true;
+    bool useBulkExchange=true;
+    int bulkCalls=0,bulkHits=0,bulkTypes=0;
+    long long bulkObjects=0;
+    double bulkMs=0;
     int extraRounds=0,extraHits=0;
     double extraMs=0;
     set<vector<i128>> completedBoundedCores; // 精确键；只保存完整搜索后的状态。
@@ -2623,6 +2627,112 @@ struct Solver {
         }
     }
 
+    // 相同增量聚合为类型，在两类替换中精确搜索数量，允许共享对象但每个对象只改一次。
+    bool bulkExchange(Clock::time_point end) {
+        end=min(end,deadline);
+        if(!useBulkExchange || !found || end-Clock::now()<chrono::milliseconds(15))return false;
+        auto start=Clock::now(),searchEnd=end-chrono::milliseconds(10);++bulkCalls;
+        auto finish=[&](bool hit){bulkMs+=chrono::duration<double,milli>(Clock::now()-start).count();return hit;};
+        using Key=array<i128,4>;
+        // 类型键固定为 (Δ空间,Δ压缩时间,Δ代价,Δ恢复时间)，均相对于本次进入时的 best。
+        // 最后才一次性更新 best，保证统计频次、类型成员和数量公式使用同一基准。
+        auto delta=[&](int i,int j){const auto& a=obj[i].opt[best.x[i]];const auto& b=obj[i].opt[j];
+            return Key{b.s-a.s,b.t-a.t,b.cost-a.cost,b.d-a.d};};
+        map<Key,int> frequency;
+        int samples=min(n,2048);
+        // 均匀抽取对象位置，避免先为所有替换建立大 map；只有样本至少出现两次的类型入围。
+        for(int p=0;p<samples;++p){
+            int i=(long long)p*n/samples;
+            for(int j=0;j<(int)obj[i].opt.size();++j)if(j!=best.x[i]){
+                auto k=delta(i,j);if(k[2]<0 || k[0]<0 || k[1]<0)++frequency[k];
+            }
+            if(Clock::now()>=searchEnd)return finish(false);
+        }
+        vector<pair<int,Key>> ranked;for(auto [k,count]:frequency)if(count>=2)ranked.push_back({count,k});
+        sort(ranked.begin(),ranked.end(),greater<pair<int,Key>>());if(ranked.size()>16)ranked.resize(16);
+        if(ranked.empty())return finish(false);
+        struct Type {Key d;vector<pair<int,int>> members;};
+        vector<Type> types;map<Key,int> index;
+        for(auto [count,k]:ranked){index[k]=types.size();types.push_back({k,{}});}
+        for(int i=0;i<n;++i){
+            for(int j=0;j<(int)obj[i].opt.size();++j)if(j!=best.x[i]){
+                auto it=index.find(delta(i,j));if(it==index.end())continue;
+                auto& members=types[it->second].members;
+                // 同对象多个候选若四项增量完全相同，保留 OptionId 最小者；数量不能重复计对象。
+                if(!members.empty() && members.back().first==i){
+                    int& old=members.back().second;if(obj[i].opt[j].id<obj[i].opt[old].id)old=j;
+                }else members.emplace_back(i,j);
+            }
+            if((i&255)==0 && Clock::now()>=searchEnd)return finish(false);
+        }
+        bulkTypes=max(bulkTypes,(int)types.size());
+        for(auto& t:types){
+            // 成员原本按输入位置递增。同固定数量下，先取会减小 ID 的早位置，再取增大 ID 的晚位置。
+            // 这优化了所选类型内部的编号序列；不同类型对四项总量相同时，下文保留先遇到的一对。
+            auto cut=stable_partition(t.members.begin(),t.members.end(),[&](auto x){
+                return obj[x.first].opt[x.second].id<obj[x.first].opt[best.x[x.first]].id;});
+            reverse(cut,t.members.end()); // 固定数量时，编号改善优先靠前，编号增大优先靠后。
+        }
+        types.push_back({Key{0,0,0,0},{}}); // 无需提供者时也可批量应用单类替换。
+        // C++ 负数整数除法向零截断；约束边界需要数学 floor/ceil，且这里除数始终为正。
+        auto floorDiv=[](i128 x,i128 d){i128 q=x/d;if(x%d<0)--q;return q;};
+        auto ceilDiv=[](i128 x,i128 d){i128 q=x/d;if(x%d>0)++q;return q;};
+        struct Pick {int a=-1,b=-1,x=0,y=0;i128 c=0,s=0,t=0,d=0;} chosen;
+        vector<int> mark(n);bool stopped=false;
+        i128 freeS=capacity-best.s,freeT=budget-best.t;
+        for(int a=0;a+1<(int)types.size() && !stopped;++a){
+            const auto& A=types[a];if(A.d[2]>=0 || A.members.empty())continue;
+            for(auto [i,j]:A.members)mark[i]=a+1;
+            for(int b=0;b<(int)types.size() && !stopped;++b){
+                const auto& B=types[b];
+                if(b==a || (b+1<(int)types.size() && B.d[0]>=0 && B.d[1]>=0))continue;
+                int overlap=0;for(auto [i,j]:B.members)if(mark[i]==a+1)++overlap;
+                // 两个集合可重叠。可分配互斥成员的充要条件是 x<=|A|、y<=|B|、x+y<=|A并B|。
+                int unionSize=(int)A.members.size()+(int)B.members.size()-overlap;
+                for(int x=0;x<=(int)A.members.size();++x){
+                    if((x&255)==0 && Clock::now()>=searchEnd){stopped=true;break;}
+                    i128 lo=0,hi=min((int)B.members.size(),unionSize-x);
+                    // 固定 A 的数量 x 后，每项资源约束变为 coefficient*y <= rhs。
+                    // 正系数给 y 上界，负系数给 y 下界，零系数则检查 x 本身是否已超限。
+                    auto restrict=[&](i128 coefficient,i128 rhs){
+                        if(coefficient>0)hi=min(hi,floorDiv(rhs,coefficient));
+                        else if(coefficient<0)lo=max(lo,ceilDiv(-rhs,-coefficient));
+                        else if(rhs<0){lo=1;hi=0;}
+                    };
+                    restrict(B.d[0],freeS-A.d[0]*x);restrict(B.d[1],freeT-A.d[1]*x);
+                    if(lo>hi)continue;
+                    // 四项总量均为 y 的线性函数，按 (cost,s,t,d) 首个非零斜率选择区间端点。
+                    // B 全零时只有虚拟空类型，数量区间就是 [0,0]。
+                    i128 slope=B.d[2];if(!slope)slope=B.d[0];if(!slope)slope=B.d[1];if(!slope)slope=B.d[3];
+                    int y=(int)(slope<0?hi:lo);
+                    i128 c=A.d[2]*x+B.d[2]*y;if(c>=0)continue;
+                    i128 s=A.d[0]*x+B.d[0]*y,t=A.d[1]*x+B.d[1]*y,d=A.d[3]*x+B.d[3]*y;
+                    if(chosen.a<0 || make_tuple(c,s,t,d)<tie(chosen.c,chosen.s,chosen.t,chosen.d))
+                        chosen={a,b,x,y,c,s,t,d};
+                }
+            }
+        }
+        if(chosen.a<0 || Clock::now()>=end)return finish(false);
+        auto choices=best.x;
+        // 优先从 A 的独占成员取，再用共享成员；给 B 留下足够的共享名额。
+        vector<char> inB(n),used(n);
+        for(auto [i,j]:types[chosen.b].members)inB[i]=true;
+        int left=chosen.x;
+        for(int shared=0;shared<2;++shared)for(auto [i,j]:types[chosen.a].members){
+            if(left && (bool)inB[i]==(bool)shared){choices[i]=j;used[i]=true;--left;}
+        }
+        if(left)return finish(false);
+        left=chosen.y;
+        for(auto [i,j]:types[chosen.b].members)if(left && !used[i]){choices[i]=j;used[i]=true;--left;}
+        if(left)return finish(false);
+        auto candidate=evaluate(choices);
+        // 聚合只是加速找替换数量；落地仍从具体对象候选重算，只保存严格降价的可行组合。
+        if(feasible(candidate) && candidate.cost<best.cost){
+            save(candidate);++bulkHits;bulkObjects+=chosen.x+chosen.y;return finish(true);
+        }
+        return finish(false);
+    }
+
     // 基础阶段结束后继续利用剩余预算：轮换核心并逐步扩大单次节点预算。
     // 不把中断核心视作无收益；已完成的相同核心仍由精确键缓存跳过。
     void extendPolish(vector<int> ids,Clock::time_point end) {
@@ -2702,6 +2812,7 @@ struct Solver {
             cutStable=completed && !changed;cutCost=best.cost;cutRemoved=priceRemoved;
         };
         improve(best);
+        if(useBulkExchange)bulkExchange(min(end,Clock::now()+chrono::milliseconds(60)));
         // 已知可行解先收紧上界，再用多个价格方向缩核。
         if(usePair)improvePair(ids,min(end,Clock::now()+chrono::milliseconds(25)));
         refreshCuts();
@@ -2935,6 +3046,8 @@ struct Solver {
             bool fixed=true;for(const auto& item:obj)if(item.opt.size()>1){fixed=false;break;}
             if(fixed){smallComplete=true;best=evaluate(best.x);return true;}
         }
+
+        if(found && useBulkExchange)bulkExchange(min(deadline,Clock::now()+chrono::milliseconds(80)));
 
         // 修复时不再修改 near，避免遍历容器时发生失效。
         for (auto& start : near) {

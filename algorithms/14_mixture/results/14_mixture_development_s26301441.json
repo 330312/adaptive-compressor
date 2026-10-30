@@ -1,0 +1,340 @@
+{
+  "split": "development",
+  "seed": 26301441,
+  "runs": 1,
+  "timeout_seconds": 2,
+  "source": "independent generated mixtures only; no official dataset access",
+  "build": {
+    "v11": {
+      "source_sha256": "0d68785b504a113ccdbe7b1b55930cceea1f3ebc4fb2578dffa30cb0e172b93f",
+      "binary_sha256": "92dc61327da693d5f8e0b9ca9564f32a895529460ba95378db166c6233094493"
+    },
+    "v13": {
+      "source_sha256": "692109d039d63921bc8a5dc94a526f1658d1d8408e63c8f0742aa5e59ffb170a",
+      "binary_sha256": "6a2c8f333168a6c220ff962ec2426d8db9c1a524cb848a78dbb90b3590b381e8"
+    },
+    "v14": {
+      "source_sha256": "65c2a83da0b60e27e4a9c233e270cd032c1b24212d9a5d9c622926f82f6bc788",
+      "binary_sha256": "ba506492d29ae536d6c6bab02c531c3fd82afce03e31bc5001d64eef5553fa62"
+    }
+  },
+  "cases": [
+    {
+      "seed": 26301441,
+      "n": 97,
+      "family": "balanced_shared",
+      "weights": [
+        237974,
+        7,
+        7
+      ],
+      "delta_A": [
+        15664,
+        -1424,
+        -175
+      ],
+      "delta_B": [
+        -30723,
+        2793,
+        12
+      ],
+      "eligible_A": 97,
+      "eligible_B": 97,
+      "eligible_union": 97,
+      "fallback_J": "2329842895074",
+      "target_J": "2329842895074",
+      "target_status": "exact complete two-count model with assignment witness",
+      "input_sha256": "0cf20b67e9ebfd6bb31bd3cef44a6f137e62f1e36db46ab4b9202f5119649d3a",
+      "executions": [
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.461868400045205,
+          "J": "2329842895074",
+          "target_reached": true
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.406835499976296,
+          "J": "2329842895074",
+          "target_reached": true
+        }
+      ]
+    },
+    {
+      "seed": 26301541,
+      "n": 4096,
+      "family": "balanced_shared",
+      "weights": [
+        646035,
+        0,
+        5
+      ],
+      "delta_A": [
+        -1938,
+        10659,
+        -241
+      ],
+      "delta_B": [
+        3712,
+        -20416,
+        85
+      ],
+      "eligible_A": 4096,
+      "eligible_B": 4096,
+      "eligible_union": 4096,
+      "fallback_J": "106902062461535",
+      "target_J": "105015996872855",
+      "target_status": "exact complete two-count model with assignment witness",
+      "input_sha256": "f428bdc94240e44accd75487cb88a243f17ff6572ec70e9616e4bc823009e4ce",
+      "executions": [
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5001551999594085,
+          "J": "105015996872855",
+          "target_reached": true
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5468071000068448,
+          "J": "106902062461535",
+          "target_reached": false
+        }
+      ]
+    },
+    {
+      "seed": 26301641,
+      "n": 40000,
+      "family": "balanced_shared",
+      "weights": [
+        534419,
+        2,
+        7
+      ],
+      "delta_A": [
+        26059,
+        -4738,
+        -107
+      ],
+      "delta_B": [
+        -27258,
+        4956,
+        34
+      ],
+      "eligible_A": 40000,
+      "eligible_B": 40000,
+      "eligible_union": 40000,
+      "fallback_J": "4857658897330441",
+      "target_J": "4822143548266441",
+      "target_status": "exact complete two-count model with assignment witness",
+      "input_sha256": "f46f013e6e794ab128c1f200d3515d948dcbcf2cc5cb0b9dc561898628cac1dc",
+      "executions": [
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5367943999590352,
+          "J": "4857658897330441",
+          "target_reached": false
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.584820399992168,
+          "J": "4822143548266441",
+          "target_reached": true
+        }
+      ]
+    },
+    {
+      "seed": 26301741,
+      "n": 97,
+      "family": "balanced_partial",
+      "weights": [
+        583741,
+        1,
+        4
+      ],
+      "delta_A": [
+        8694,
+        -2898,
+        -298
+      ],
+      "delta_B": [
+        -2703,
+        901,
+        46
+      ],
+      "eligible_A": 65,
+      "eligible_B": 64,
+      "eligible_union": 97,
+      "fallback_J": "4291465104950",
+      "target_J": "4291465104950",
+      "target_status": "exact complete two-count model with assignment witness",
+      "input_sha256": "a782608b24644e6c98b5837c3ac9e70b7cbef288591f29634c9a5df6177f1479",
+      "executions": [
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5831892000278458,
+          "J": "4291465104950",
+          "target_reached": true
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5672963000251912,
+          "J": "4291465104950",
+          "target_reached": true
+        }
+      ]
+    },
+    {
+      "seed": 26301841,
+      "n": 4096,
+      "family": "balanced_partial",
+      "weights": [
+        963029,
+        3,
+        6
+      ],
+      "delta_A": [
+        -5552,
+        8328,
+        -247
+      ],
+      "delta_B": [
+        4626,
+        -6939,
+        11
+      ],
+      "eligible_A": 2731,
+      "eligible_B": 2730,
+      "eligible_union": 4096,
+      "fallback_J": "59758464326940",
+      "target_J": "59758464326940",
+      "target_status": "exact complete two-count model with assignment witness",
+      "input_sha256": "4c0eafb6e4b617f112ff64a7a349ae699762f21cfae3b94b13e324a642a8367e",
+      "executions": [
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.6166396000189707,
+          "J": "59758464326940",
+          "target_reached": true
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5498963000136428,
+          "J": "59758464326940",
+          "target_reached": true
+        }
+      ]
+    },
+    {
+      "seed": 26301941,
+      "n": 40000,
+      "family": "balanced_partial",
+      "weights": [
+        818370,
+        7,
+        3
+      ],
+      "delta_A": [
+        -3072,
+        16896,
+        -230
+      ],
+      "delta_B": [
+        3370,
+        -18535,
+        21
+      ],
+      "eligible_A": 26667,
+      "eligible_B": 26666,
+      "eligible_union": 40000,
+      "fallback_J": "2644980658610710",
+      "target_J": "2589154364060950",
+      "target_status": "exact complete two-count model with assignment witness",
+      "input_sha256": "9a17d93356ed3657cc6b6868a356e1cdd0116fe72733dcaf0ae64448a32ec006",
+      "executions": [
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5320713999681175,
+          "J": "2589154364060950",
+          "target_reached": true
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5149812000454403,
+          "J": "2644980658610710",
+          "target_reached": false
+        }
+      ]
+    },
+    {
+      "seed": 26302041,
+      "n": 20000,
+      "family": "balanced_jitter",
+      "weights": [
+        400587,
+        2,
+        4
+      ],
+      "delta_A": [
+        -9800,
+        4200,
+        -220
+      ],
+      "delta_B": [
+        9219,
+        -3951,
+        101
+      ],
+      "eligible_A": 20000,
+      "eligible_B": 20000,
+      "eligible_union": 20000,
+      "fallback_J": "1618398593235842",
+      "target_J": null,
+      "target_status": "unknown after per-object perturbation",
+      "input_sha256": "d96c9d12486660c0771896ba7f316ac359c9c807280ed1d92621cceca6efad87",
+      "executions": [
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4816890999791212,
+          "J": "1615701969728446"
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4823896999587305,
+          "J": "1600929939540770"
+        }
+      ]
+    }
+  ],
+  "end_to_end_wall_over_budget": {
+    "v13": 0,
+    "v14": 0
+  }
+}

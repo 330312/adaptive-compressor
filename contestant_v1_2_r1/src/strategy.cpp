@@ -4,7 +4,7 @@
 // 共用当前 hybrid 实现，避免维护两份搜索代码。
 // 此宏关闭独立程序的读入器和 main，只引入算法及其数据结构。
 #define HYBRID_LIBRARY
-#include "../../algorithms/13_prices/13.cpp"
+#include "../../algorithms/14_mixture/14.cpp"
 #undef HYBRID_LIBRARY
 
 OptimizationResult OptimizeCompressionStrategy(
