@@ -1019,20 +1019,38 @@ struct Solver {
         recordBounds();return true;
     }
 
-    // 若资源下界已证明总量必须精确等于预算，可对候选差值取模。
+    // 闭区间内是否含 g 的整数倍；正模偏移避免负数除法的向零取整。
+    static bool containsResourceMultiple(i128 low,i128 high,ll g) {
+        if(g<=0 || low>high)return false;
+        i128 rem=low%g;if(rem<0)rem+=g;
+        i128 offset=rem?g-rem:0;
+        return offset<=high-low;
+    }
+
+    // 总资源落在已证明的窄区间时，对候选差值取模。
     // 模数仅从高频资源差值挑选；正确性来自余数总和区间，不依赖频率假设。
     bool residueBounds() {
         auto end=min(deadline,Clock::now()+chrono::milliseconds(120));
         for(int axis=0;axis<2;++axis){
-            i128 target=axis?budget:capacity;
-            if((axis?lowerTime:lowerSpace)!=target)continue;
+            i128 lower=axis?lowerTime:lowerSpace,upper=axis?budget:capacity;
+            if(lower>upper)return false;
+            i128 width=upper-lower;
             auto value=[&](const Option&o){return axis?o.t:o.s;};
+            // 模数来自组内差值。区间已覆盖所有可能模数的完整余数域时省去建表。
+            i128 maxSpan=0;
+            for(int i=0;i<n;++i){
+                if((i&255)==0 && Clock::now()>=end)return true;
+                i128 lo=value(obj[i].opt[0]),hi=lo;
+                for(const auto&o:obj[i].opt){lo=min(lo,value(o));hi=max(hi,value(o));}
+                maxSpan=max(maxSpan,hi-lo);
+            }
+            if(maxSpan<=width+1)continue;
             unordered_map<ll,int> frequency;
             for(int i=0;i<n;++i){
                 if((i&255)==0 && Clock::now()>=end)return true;
                 vector<i128> x;for(const auto&o:obj[i].opt)x.push_back(value(o));
                 sort(x.begin(),x.end());x.erase(unique(x.begin(),x.end()),x.end());
-                auto record=[&](i128 d){if(d>1 && d<=LLONG_MAX)++frequency[(ll)d];};
+                auto record=[&](i128 d){if(d>width+1 && d<=LLONG_MAX)++frequency[(ll)d];};
                 for(size_t j=1;j<x.size();++j)record(x[j]-x[j-1]);
                 if(x.size()>2)record(x.back()-x.front());
             }
@@ -1049,16 +1067,15 @@ struct Solver {
                     for(const auto&o:obj[i].opt)hi[i]=max(hi[i],(value(o)-base[i])%g);
                     sumBase+=base[i];sumHi+=hi[i];
                 }
-                auto mod=[&](i128 x){x%=g;return x<0?x+g:x;};
-                i128 first=mod(target-sumBase);
-                if(first>sumHi)return false;
-                i128 last=sumHi-mod(sumHi-first);
-                // 所有组的最小余数均为 0；其和必须在 [first,last] 且同余。
+                i128 low=lower-sumBase,high=upper-sumBase;
+                if(!containsResourceMultiple(low-sumHi,high,g))return false;
+                // 固定 r 后，R∈[r,r+sumHi-hi[i]]，X-B-R 必须包含 g 的整数倍。
+                // 该判定同时处理环形跨界和精确总量包络内部的余数空洞。
                 for(int i=0;i<n;++i){
                     auto& opts=obj[i].opt;size_t old=opts.size();
                     opts.erase(remove_if(opts.begin(),opts.end(),[&](const Option&o){
                         i128 r=(value(o)-base[i])%g;
-                        return r>last || r+sumHi-hi[i]<first;
+                        return !containsResourceMultiple(low-r-(sumHi-hi[i]),high-r,g);
                     }),opts.end());
                     residueRemoved+=(int)(old-opts.size());
                     if(opts.empty())return false;

@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "source_commit": "e83924c2d6419333179228fe6de0353f4a350928",
+  "original_directory": "ve83924c",
+  "hash_format": "UTF-8 normalized to LF",
+  "code_sha256": {
+    "code/algorithm.cpp": "4fe22a2764095a10b9fc0b3228735c7b781762b181d52fbb4b24e8b345d00862",
+    "code/submission.cpp": "dbf37e1fa45ceb2601421171d8de90bf2d23add459412caa78c25538587b5be6"
+  },
+  "note": "Slim archive: standalone algorithm, official standalone submission, and historical reports. Auxiliary tools and tests remain in Git history.",
+  "files_sha256": {
+    "code/algorithm.cpp": "4fe22a2764095a10b9fc0b3228735c7b781762b181d52fbb4b24e8b345d00862",
+    "code/submission.cpp": "dbf37e1fa45ceb2601421171d8de90bf2d23add459412caa78c25538587b5be6",
+    "reports/ALGORITHM.md": "c568d9cb42b9552744bd96a893e26cf00781cebebcea91e389b7a0f2be9735da",
+    "reports/README_SOURCE.md": "a8e48dda4b7db4b9a767396f64974a604d5a4bc9fc16c8ba882b8f20bd1d63d6"
+  }
+}

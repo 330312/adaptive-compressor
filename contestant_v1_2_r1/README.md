@@ -1,6 +1,6 @@
 # 自适应压缩策略优化：参赛选手材料 v1.2-r1
 
-当前算法为数字版本 **7**，源码放在 [algorithms/7.cpp](../algorithms/7.cpp)，兼容入口与提交单文件保持同步。历史版本使用 [versions/1～6](../versions/)；本轮验证见 [第7版报告](../reports/VERSION_7_REPORT.md)。
+当前算法为数字版本 **8**，源码放在 [algorithms/8.cpp](../algorithms/8.cpp)，兼容入口与提交单文件保持同步。历史版本使用 [versions/1～7](../versions/)；本轮验证见 [第8版报告](../reports/VERSION_8_REPORT.md)。
 
 本包可向参赛者提供。数据为抽象算法A/B/C的合成参数，不需要真实压缩或原始业务数据。输入协议兼容带FallbackOptionId的v1.1。本次只整理和补齐发布材料，不改变已有输入、目标或优化权重。
 
