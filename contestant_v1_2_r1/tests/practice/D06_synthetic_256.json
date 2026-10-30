@@ -1,0 +1,9 @@
+{
+  "id": "D06_synthetic_256",
+  "suite": "practice",
+  "N": 256,
+  "options": 2560,
+  "Jbase": "184206586560",
+  "Jtarget": "165118118930",
+  "target_status": "best_known_feasible_no_optimality_claim"
+}

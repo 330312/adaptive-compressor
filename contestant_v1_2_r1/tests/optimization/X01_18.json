@@ -1,0 +1,9 @@
+{
+  "id": "X01_18",
+  "suite": "optimization",
+  "N": 18,
+  "options": 180,
+  "Jbase": "27722",
+  "Jtarget": "25983",
+  "target_status": "proven_optimal_J_by_modular_counting"
+}

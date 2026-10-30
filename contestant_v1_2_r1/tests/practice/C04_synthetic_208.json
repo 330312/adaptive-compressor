@@ -1,0 +1,9 @@
+{
+  "id": "C04_synthetic_208",
+  "suite": "practice",
+  "N": 208,
+  "options": 832,
+  "Jbase": "156445668573",
+  "Jtarget": "204973031",
+  "target_status": "best_known_feasible_no_optimality_claim"
+}

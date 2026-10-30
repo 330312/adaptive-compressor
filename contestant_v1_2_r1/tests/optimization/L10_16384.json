@@ -1,0 +1,9 @@
+{
+  "id": "L10_16384",
+  "suite": "optimization",
+  "N": 16384,
+  "options": 163840,
+  "Jbase": "501204680",
+  "Jtarget": "491702784",
+  "target_status": "proven_optimal_J_by_integer_dual_equality"
+}

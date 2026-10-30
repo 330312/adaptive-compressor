@@ -2,6 +2,8 @@
 
 每个算法一个 C++ 文件，说明与源码放在一起。
 
+参赛选手发布包见 [contestant_v1_2_r1](contestant_v1_2_r1/README.md)，包含题面、提交模板、校验工具和公开测试数据。
+
 完整的算法、实现与仓库报告见 [REPORT.md](REPORT.md)；主版本的详细推导和实验记录见 [算法说明](algorithms/baseline_hybrid.md)。
 
 ```text

@@ -1,0 +1,9 @@
+{
+  "id": "C02_synthetic_112",
+  "suite": "practice",
+  "N": 112,
+  "options": 448,
+  "Jbase": "16158876898",
+  "Jtarget": "4848106849",
+  "target_status": "best_known_feasible_no_optimality_claim"
+}

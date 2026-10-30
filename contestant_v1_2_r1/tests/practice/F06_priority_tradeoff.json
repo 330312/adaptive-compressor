@@ -1,0 +1,9 @@
+{
+  "id": "F06_priority_tradeoff",
+  "suite": "practice",
+  "N": 2,
+  "options": 4,
+  "Jbase": "111",
+  "Jtarget": "16",
+  "target_status": "proven_optimal_enumeration"
+}

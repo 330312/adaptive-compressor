@@ -1,0 +1,9 @@
+{
+  "id": "F03_unsorted_ids",
+  "suite": "practice",
+  "N": 1,
+  "options": 3,
+  "Jbase": "40",
+  "Jtarget": "40",
+  "target_status": "proven_optimal_enumeration"
+}

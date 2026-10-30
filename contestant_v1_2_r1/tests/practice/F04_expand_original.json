@@ -1,0 +1,9 @@
+{
+  "id": "F04_expand_original",
+  "suite": "practice",
+  "N": 1,
+  "options": 2,
+  "Jbase": "10",
+  "Jtarget": "10",
+  "target_status": "proven_optimal_enumeration"
+}

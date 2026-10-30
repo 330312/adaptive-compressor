@@ -1,0 +1,470 @@
+[
+  {
+    "id": "P01_24",
+    "suite": "optimization",
+    "N": 24,
+    "options": 240,
+    "Jbase": "16452630",
+    "Jtarget": "2070040",
+    "target_status": "proven_optimal_J_by_resource_DP"
+  },
+  {
+    "id": "P04_48",
+    "suite": "optimization",
+    "N": 48,
+    "options": 480,
+    "Jbase": "1002951",
+    "Jtarget": "386308",
+    "target_status": "proven_optimal_J_by_resource_DP"
+  },
+  {
+    "id": "P07_72",
+    "suite": "optimization",
+    "N": 72,
+    "options": 720,
+    "Jbase": "773471",
+    "Jtarget": "115567",
+    "target_status": "proven_optimal_J_by_resource_DP"
+  },
+  {
+    "id": "P10_48",
+    "suite": "optimization",
+    "N": 48,
+    "options": 480,
+    "Jbase": "31142362",
+    "Jtarget": "5308728",
+    "target_status": "proven_optimal_J_by_resource_DP"
+  },
+  {
+    "id": "X01_18",
+    "suite": "optimization",
+    "N": 18,
+    "options": 180,
+    "Jbase": "27722",
+    "Jtarget": "25983",
+    "target_status": "proven_optimal_J_by_modular_counting"
+  },
+  {
+    "id": "X04_48",
+    "suite": "optimization",
+    "N": 48,
+    "options": 480,
+    "Jbase": "70801",
+    "Jtarget": "66220",
+    "target_status": "proven_optimal_J_by_modular_counting"
+  },
+  {
+    "id": "X07_384",
+    "suite": "optimization",
+    "N": 384,
+    "options": 3840,
+    "Jbase": "574624",
+    "Jtarget": "537553",
+    "target_status": "proven_optimal_J_by_modular_counting"
+  },
+  {
+    "id": "X10_3072",
+    "suite": "optimization",
+    "N": 3072,
+    "options": 30720,
+    "Jbase": "4625701",
+    "Jtarget": "4332375",
+    "target_status": "proven_optimal_J_by_modular_counting"
+  },
+  {
+    "id": "L01_32",
+    "suite": "optimization",
+    "N": 32,
+    "options": 320,
+    "Jbase": "124952",
+    "Jtarget": "122682",
+    "target_status": "proven_optimal_J_by_integer_dual_equality"
+  },
+  {
+    "id": "L04_256",
+    "suite": "optimization",
+    "N": 256,
+    "options": 2560,
+    "Jbase": "7828144",
+    "Jtarget": "7680168",
+    "target_status": "proven_optimal_J_by_integer_dual_equality"
+  },
+  {
+    "id": "L07_2048",
+    "suite": "optimization",
+    "N": 2048,
+    "options": 20480,
+    "Jbase": "62538656",
+    "Jtarget": "61354824",
+    "target_status": "proven_optimal_J_by_integer_dual_equality"
+  },
+  {
+    "id": "L10_16384",
+    "suite": "optimization",
+    "N": 16384,
+    "options": 163840,
+    "Jbase": "501204680",
+    "Jtarget": "491702784",
+    "target_status": "proven_optimal_J_by_integer_dual_equality"
+  },
+  {
+    "id": "M01_128",
+    "suite": "optimization",
+    "N": 128,
+    "options": 1280,
+    "Jbase": "4118819097",
+    "Jtarget": "2976186721",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "M04_1000",
+    "suite": "optimization",
+    "N": 1000,
+    "options": 10000,
+    "Jbase": "31553351527",
+    "Jtarget": "22505756816",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "M07_8000",
+    "suite": "optimization",
+    "N": 8000,
+    "options": 80000,
+    "Jbase": "638843130670",
+    "Jtarget": "522342757071",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "M10_50000",
+    "suite": "optimization",
+    "N": 50000,
+    "options": 500000,
+    "Jbase": "7429806964459",
+    "Jtarget": "5585973527754",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "A01_original_example",
+    "suite": "practice",
+    "N": 2,
+    "options": 5,
+    "Jbase": "180051400",
+    "Jtarget": "180051400",
+    "target_status": "proven_optimal_enumeration"
+  },
+  {
+    "id": "A02_none_is_optimal",
+    "suite": "practice",
+    "N": 1,
+    "options": 2,
+    "Jbase": "100",
+    "Jtarget": "100",
+    "target_status": "proven_optimal_enumeration"
+  },
+  {
+    "id": "A03_restore_filter",
+    "suite": "practice",
+    "N": 1,
+    "options": 3,
+    "Jbase": "69",
+    "Jtarget": "69",
+    "target_status": "proven_optimal_enumeration"
+  },
+  {
+    "id": "A04_global_capacity",
+    "suite": "practice",
+    "N": 2,
+    "options": 4,
+    "Jbase": "113",
+    "Jtarget": "17",
+    "target_status": "proven_optimal_enumeration"
+  },
+  {
+    "id": "A05_dual_resource",
+    "suite": "practice",
+    "N": 2,
+    "options": 6,
+    "Jbase": "27",
+    "Jtarget": "27",
+    "target_status": "proven_optimal_enumeration"
+  },
+  {
+    "id": "A06_order_ab_ba",
+    "suite": "practice",
+    "N": 1,
+    "options": 3,
+    "Jbase": "37",
+    "Jtarget": "37",
+    "target_status": "proven_optimal_enumeration"
+  },
+  {
+    "id": "B01_synthetic_20",
+    "suite": "practice",
+    "N": 20,
+    "options": 80,
+    "Jbase": "1527349950",
+    "Jtarget": "1524935020",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "B02_synthetic_29",
+    "suite": "practice",
+    "N": 29,
+    "options": 116,
+    "Jbase": "84765482172",
+    "Jtarget": "77565945574",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "B03_synthetic_38",
+    "suite": "practice",
+    "N": 38,
+    "options": 152,
+    "Jbase": "13543420362",
+    "Jtarget": "2566465352",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "B04_synthetic_47",
+    "suite": "practice",
+    "N": 47,
+    "options": 188,
+    "Jbase": "2838173357291",
+    "Jtarget": "5463946312",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "B05_synthetic_56",
+    "suite": "practice",
+    "N": 56,
+    "options": 224,
+    "Jbase": "57685426490",
+    "Jtarget": "49737454050",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "B06_synthetic_65",
+    "suite": "practice",
+    "N": 65,
+    "options": 260,
+    "Jbase": "227764619868",
+    "Jtarget": "207619001729",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "C01_synthetic_64",
+    "suite": "practice",
+    "N": 64,
+    "options": 256,
+    "Jbase": "7897704676",
+    "Jtarget": "2840239448",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "C02_synthetic_112",
+    "suite": "practice",
+    "N": 112,
+    "options": 448,
+    "Jbase": "16158876898",
+    "Jtarget": "4848106849",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "C03_synthetic_160",
+    "suite": "practice",
+    "N": 160,
+    "options": 640,
+    "Jbase": "233653205580",
+    "Jtarget": "342844487",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "C04_synthetic_208",
+    "suite": "practice",
+    "N": 208,
+    "options": 832,
+    "Jbase": "156445668573",
+    "Jtarget": "204973031",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "C05_synthetic_256",
+    "suite": "practice",
+    "N": 256,
+    "options": 1024,
+    "Jbase": "43627188605",
+    "Jtarget": "11275696352",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "C06_synthetic_304",
+    "suite": "practice",
+    "N": 304,
+    "options": 1216,
+    "Jbase": "261055996200",
+    "Jtarget": "261027470970",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "D01_synthetic_128",
+    "suite": "practice",
+    "N": 128,
+    "options": 1280,
+    "Jbase": "475459500687",
+    "Jtarget": "347909762039",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "D02_synthetic_128",
+    "suite": "practice",
+    "N": 128,
+    "options": 1280,
+    "Jbase": "99998055170",
+    "Jtarget": "83801717160",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "D03_synthetic_128",
+    "suite": "practice",
+    "N": 128,
+    "options": 1280,
+    "Jbase": "86105286010",
+    "Jtarget": "65873112420",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "D04_synthetic_256",
+    "suite": "practice",
+    "N": 256,
+    "options": 2560,
+    "Jbase": "325895417331",
+    "Jtarget": "191575694717",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "D05_synthetic_256",
+    "suite": "practice",
+    "N": 256,
+    "options": 2560,
+    "Jbase": "179199564600",
+    "Jtarget": "160207933780",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "D06_synthetic_256",
+    "suite": "practice",
+    "N": 256,
+    "options": 2560,
+    "Jbase": "184206586560",
+    "Jtarget": "165118118930",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "E01_synthetic_1000",
+    "suite": "practice",
+    "N": 1000,
+    "options": 10000,
+    "Jbase": "180086482442",
+    "Jtarget": "37523593406",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "E02_synthetic_1300",
+    "suite": "practice",
+    "N": 1300,
+    "options": 13000,
+    "Jbase": "14013901139845",
+    "Jtarget": "116371747813",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "E03_synthetic_1600",
+    "suite": "practice",
+    "N": 1600,
+    "options": 16000,
+    "Jbase": "1196641787000",
+    "Jtarget": "1080836560780",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "E04_synthetic_1900",
+    "suite": "practice",
+    "N": 1900,
+    "options": 19000,
+    "Jbase": "1353107113860",
+    "Jtarget": "1174376455820",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "E05_synthetic_2200",
+    "suite": "practice",
+    "N": 2200,
+    "options": 22000,
+    "Jbase": "1663063333290",
+    "Jtarget": "1442865763340",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "E06_synthetic_100000",
+    "suite": "practice",
+    "N": 100000,
+    "options": 1000000,
+    "Jbase": "389519632419595",
+    "Jtarget": "338962198249859",
+    "target_status": "best_known_feasible_no_optimality_claim"
+  },
+  {
+    "id": "F01_minimum_size_max_budget",
+    "suite": "practice",
+    "N": 1,
+    "options": 1,
+    "Jbase": "1",
+    "Jtarget": "1",
+    "target_status": "proven_optimal_enumeration"
+  },
+  {
+    "id": "F02_free_restore_positive_compute",
+    "suite": "practice",
+    "N": 1,
+    "options": 3,
+    "Jbase": "10",
+    "Jtarget": "2",
+    "target_status": "proven_optimal_enumeration"
+  },
+  {
+    "id": "F03_unsorted_ids",
+    "suite": "practice",
+    "N": 1,
+    "options": 3,
+    "Jbase": "40",
+    "Jtarget": "40",
+    "target_status": "proven_optimal_enumeration"
+  },
+  {
+    "id": "F04_expand_original",
+    "suite": "practice",
+    "N": 1,
+    "options": 2,
+    "Jbase": "10",
+    "Jtarget": "10",
+    "target_status": "proven_optimal_enumeration"
+  },
+  {
+    "id": "F05_freq_zero_restore_tie",
+    "suite": "practice",
+    "N": 1,
+    "options": 3,
+    "Jbase": "4",
+    "Jtarget": "4",
+    "target_status": "proven_optimal_enumeration"
+  },
+  {
+    "id": "F06_priority_tradeoff",
+    "suite": "practice",
+    "N": 2,
+    "options": 4,
+    "Jbase": "111",
+    "Jtarget": "16",
+    "target_status": "proven_optimal_enumeration"
+  }
+]
