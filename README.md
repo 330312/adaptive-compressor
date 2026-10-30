@@ -2,6 +2,8 @@
 
 每个算法一个 C++ 文件，说明与源码放在一起。
 
+完整的算法、实现与仓库报告见 [REPORT.md](REPORT.md)；主版本的详细推导和实验记录见 [算法说明](algorithms/baseline_hybrid.md)。
+
 ```text
 algorithms/   四个算法版本及各自的 Markdown 说明
 generators/   简易生成器、强生成器、对抗数据与复现参数
