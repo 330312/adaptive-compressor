@@ -69,6 +69,7 @@ README.md
 | [12_hybrid](algorithms/12_hybrid/) | 资源下界与混合搜索、重复结构批量交换；data 全量测试及复现见该版记录 |
 | [13_prices](algorithms/13_prices/) | 指数括界与坐标二分资源价格，批量生成全局候选，补足大规模协同收益 |
 | [14_mixture](algorithms/14_mixture/) | 冻结的重叠成员混合批量交换；按请求直接上传，超时与未验事项见记录 |
+| [15_threshold](algorithms/15_threshold/) | 本地阈值合并版改名发布；结合第 12 版批量交换与第 13 版价格阈值，含完整测试记录 |
 
 当前入口为 [14_mixture/14.cpp](algorithms/14_mixture/14.cpp)，接口和提交单文件生成工具直接引用它。该版以第 13 版为基线，增加允许对象集合重叠的混合方案批量交换。核心已冻结，按用户要求直接上传；[算法说明](algorithms/14_mixture/14_report.md)及[测试记录](algorithms/14_mixture/14_test.md)保留收益、退步、超时和未完成项目。
 

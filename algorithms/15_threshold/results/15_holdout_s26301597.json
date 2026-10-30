@@ -1,0 +1,2641 @@
+{
+  "suite": "holdout",
+  "seed": 26301597,
+  "runs": 3,
+  "compiler": "16.1.0",
+  "python": "3.14.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "build": {
+    "v12": {
+      "source_sha256": "e33cda80403f694d5a4d1800868c75a918d1c2a31a97ca9b5a602f40741aca41",
+      "binary_sha256": "ff3029cea6e20319df575a9b0947c5a41e0964f2f822f9fd2e3ec07b3ae65c7c",
+      "compiler_output": ""
+    },
+    "v13": {
+      "source_sha256": "692109d039d63921bc8a5dc94a526f1658d1d8408e63c8f0742aa5e59ffb170a",
+      "binary_sha256": "e99aede54b05937f41bf5b8347cbd31a78f814836f2196ca70b8c72b3ef2d933",
+      "compiler_output": ""
+    },
+    "v14": {
+      "source_sha256": "5d8fd9ffba1f732c682d4d8a68d5b45cabba4df549e0c83120bc323cb904a6f5",
+      "binary_sha256": "be3f994b82a05965d7f33145f8baa136d61bc3bd56cf594fb05ca998b622428e",
+      "compiler_output": ""
+    }
+  },
+  "flags": [
+    "--search-ms",
+    "1800",
+    "--beam-ms",
+    "400",
+    "--stats"
+  ],
+  "timeout_seconds": 2,
+  "note": "Serial rotating standalone programs; checking excluded from wall time. No memory limit enforced. Public score is out of 15; no hidden estimate.",
+  "cases": [
+    {
+      "input": "data/local/v14_holdout_26301597/independent_96.in",
+      "group": "holdout",
+      "input_sha256": "4931ff4b8bc98263ef1480c12d9bb8e1b924a871923ab4e84dd9c7753c9f2260",
+      "executions": [
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.16023190000032628,
+          "values": [
+            {
+              "J": "2554515",
+              "stored_bytes": "407998",
+              "compress_ns": "281665",
+              "restore_ns": "165766",
+              "fallback_J": "13762472"
+            }
+          ],
+          "J": "2554515"
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.1629096999995454,
+          "values": [
+            {
+              "J": "2554515",
+              "stored_bytes": "407998",
+              "compress_ns": "281665",
+              "restore_ns": "165766",
+              "fallback_J": "13762472"
+            }
+          ],
+          "J": "2554515"
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.03785950000019511,
+          "values": [
+            {
+              "J": "2554515",
+              "stored_bytes": "407998",
+              "compress_ns": "281665",
+              "restore_ns": "165766",
+              "fallback_J": "13762472"
+            }
+          ],
+          "J": "2554515"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.1626445000001695,
+          "values": [
+            {
+              "J": "2554515",
+              "stored_bytes": "407998",
+              "compress_ns": "281665",
+              "restore_ns": "165766",
+              "fallback_J": "13762472"
+            }
+          ],
+          "J": "2554515"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.035792399999991176,
+          "values": [
+            {
+              "J": "2554515",
+              "stored_bytes": "407998",
+              "compress_ns": "281665",
+              "restore_ns": "165766",
+              "fallback_J": "13762472"
+            }
+          ],
+          "J": "2554515"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.1559202999997069,
+          "values": [
+            {
+              "J": "2554515",
+              "stored_bytes": "407998",
+              "compress_ns": "281665",
+              "restore_ns": "165766",
+              "fallback_J": "13762472"
+            }
+          ],
+          "J": "2554515"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.03644010000061826,
+          "values": [
+            {
+              "J": "2554515",
+              "stored_bytes": "407998",
+              "compress_ns": "281665",
+              "restore_ns": "165766",
+              "fallback_J": "13762472"
+            }
+          ],
+          "J": "2554515"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.15675169999940408,
+          "values": [
+            {
+              "J": "2554515",
+              "stored_bytes": "407998",
+              "compress_ns": "281665",
+              "restore_ns": "165766",
+              "fallback_J": "13762472"
+            }
+          ],
+          "J": "2554515"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.15952949999973498,
+          "values": [
+            {
+              "J": "2554515",
+              "stored_bytes": "407998",
+              "compress_ns": "281665",
+              "restore_ns": "165766",
+              "fallback_J": "13762472"
+            }
+          ],
+          "J": "2554515"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/independent_768.in",
+      "group": "holdout",
+      "input_sha256": "89ab6a011a96cd2c7205a2d258072444989c305670155858cddecea8b29355a4",
+      "executions": [
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.16904389999945124,
+          "values": [
+            {
+              "J": "19914223",
+              "stored_bytes": "3364893",
+              "compress_ns": "2140714",
+              "restore_ns": "1085652",
+              "fallback_J": "113656870"
+            }
+          ],
+          "J": "19914223"
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.3831307000000379,
+          "values": [
+            {
+              "J": "19914223",
+              "stored_bytes": "3364893",
+              "compress_ns": "2140714",
+              "restore_ns": "1085652",
+              "fallback_J": "113656870"
+            }
+          ],
+          "J": "19914223"
+        },
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.6220554000001357,
+          "values": [
+            {
+              "J": "19914223",
+              "stored_bytes": "3364893",
+              "compress_ns": "2140714",
+              "restore_ns": "1085652",
+              "fallback_J": "113656870"
+            }
+          ],
+          "J": "19914223"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.38682040000003326,
+          "values": [
+            {
+              "J": "19914223",
+              "stored_bytes": "3364893",
+              "compress_ns": "2140714",
+              "restore_ns": "1085652",
+              "fallback_J": "113656870"
+            }
+          ],
+          "J": "19914223"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.6203485000005458,
+          "values": [
+            {
+              "J": "19914223",
+              "stored_bytes": "3364893",
+              "compress_ns": "2140714",
+              "restore_ns": "1085652",
+              "fallback_J": "113656870"
+            }
+          ],
+          "J": "19914223"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.1814113999998881,
+          "values": [
+            {
+              "J": "19914223",
+              "stored_bytes": "3364893",
+              "compress_ns": "2140714",
+              "restore_ns": "1085652",
+              "fallback_J": "113656870"
+            }
+          ],
+          "J": "19914223"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.6243658999992476,
+          "values": [
+            {
+              "J": "19914223",
+              "stored_bytes": "3364893",
+              "compress_ns": "2140714",
+              "restore_ns": "1085652",
+              "fallback_J": "113656870"
+            }
+          ],
+          "J": "19914223"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.17701639999995677,
+          "values": [
+            {
+              "J": "19914223",
+              "stored_bytes": "3364893",
+              "compress_ns": "2140714",
+              "restore_ns": "1085652",
+              "fallback_J": "113656870"
+            }
+          ],
+          "J": "19914223"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.3909766999995554,
+          "values": [
+            {
+              "J": "19914223",
+              "stored_bytes": "3364893",
+              "compress_ns": "2140714",
+              "restore_ns": "1085652",
+              "fallback_J": "113656870"
+            }
+          ],
+          "J": "19914223"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/independent_6000.in",
+      "group": "holdout",
+      "input_sha256": "90813f073e883417e94d4f218db7bef2f05bd95f5c47f1e04f995c58d6e54848",
+      "executions": [
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.510830299999725,
+          "values": [
+            {
+              "J": "157532562",
+              "stored_bytes": "27366379",
+              "compress_ns": "16396270",
+              "restore_ns": "8601968",
+              "fallback_J": "926568958"
+            }
+          ],
+          "J": "157532562"
+        },
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.5740320000004431,
+          "values": [
+            {
+              "J": "157532562",
+              "stored_bytes": "27366379",
+              "compress_ns": "16396270",
+              "restore_ns": "8601968",
+              "fallback_J": "926568958"
+            }
+          ],
+          "J": "157532562"
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.3710455999998885,
+          "values": [
+            {
+              "J": "157532562",
+              "stored_bytes": "27366379",
+              "compress_ns": "16396270",
+              "restore_ns": "8601968",
+              "fallback_J": "926568958"
+            }
+          ],
+          "J": "157532562"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.5662330999994083,
+          "values": [
+            {
+              "J": "157532562",
+              "stored_bytes": "27366379",
+              "compress_ns": "16396270",
+              "restore_ns": "8601968",
+              "fallback_J": "926568958"
+            }
+          ],
+          "J": "157532562"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.3721378000000186,
+          "values": [
+            {
+              "J": "157532562",
+              "stored_bytes": "27366379",
+              "compress_ns": "16396270",
+              "restore_ns": "8601968",
+              "fallback_J": "926568958"
+            }
+          ],
+          "J": "157532562"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.5007721000001766,
+          "values": [
+            {
+              "J": "157532562",
+              "stored_bytes": "27366379",
+              "compress_ns": "16396270",
+              "restore_ns": "8601968",
+              "fallback_J": "926568958"
+            }
+          ],
+          "J": "157532562"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.3721984000003431,
+          "values": [
+            {
+              "J": "157532562",
+              "stored_bytes": "27366379",
+              "compress_ns": "16396270",
+              "restore_ns": "8601968",
+              "fallback_J": "926568958"
+            }
+          ],
+          "J": "157532562"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.5004061999998157,
+          "values": [
+            {
+              "J": "157532562",
+              "stored_bytes": "27366379",
+              "compress_ns": "16396270",
+              "restore_ns": "8601968",
+              "fallback_J": "926568958"
+            }
+          ],
+          "J": "157532562"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.5653838000007454,
+          "values": [
+            {
+              "J": "157532562",
+              "stored_bytes": "27366379",
+              "compress_ns": "16396270",
+              "restore_ns": "8601968",
+              "fallback_J": "926568958"
+            }
+          ],
+          "J": "157532562"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/tradeoff_96.in",
+      "group": "holdout",
+      "input_sha256": "f86f612dc67e2192dba2423518877735d6fd9fa44fd2f3b069a36c5a219ee18d",
+      "executions": [
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.6200903999997536,
+          "values": [
+            {
+              "J": "115550322",
+              "stored_bytes": "202328",
+              "compress_ns": "191225",
+              "restore_ns": "5663752",
+              "fallback_J": "175867436"
+            }
+          ],
+          "J": "115550322"
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.6187623999994685,
+          "values": [
+            {
+              "J": "115550322",
+              "stored_bytes": "202328",
+              "compress_ns": "191225",
+              "restore_ns": "5663752",
+              "fallback_J": "175867436"
+            }
+          ],
+          "J": "115550322"
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.6188501999995424,
+          "values": [
+            {
+              "J": "115550322",
+              "stored_bytes": "202328",
+              "compress_ns": "191225",
+              "restore_ns": "5663752",
+              "fallback_J": "175867436"
+            }
+          ],
+          "J": "115550322"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.6251788999998098,
+          "values": [
+            {
+              "J": "115550322",
+              "stored_bytes": "202328",
+              "compress_ns": "191225",
+              "restore_ns": "5663752",
+              "fallback_J": "175867436"
+            }
+          ],
+          "J": "115550322"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.6120636999994531,
+          "values": [
+            {
+              "J": "115550322",
+              "stored_bytes": "202328",
+              "compress_ns": "191225",
+              "restore_ns": "5663752",
+              "fallback_J": "175867436"
+            }
+          ],
+          "J": "115550322"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.6098379999993995,
+          "values": [
+            {
+              "J": "115550322",
+              "stored_bytes": "202328",
+              "compress_ns": "191225",
+              "restore_ns": "5663752",
+              "fallback_J": "175867436"
+            }
+          ],
+          "J": "115550322"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.6155833000002531,
+          "values": [
+            {
+              "J": "115550322",
+              "stored_bytes": "202328",
+              "compress_ns": "191225",
+              "restore_ns": "5663752",
+              "fallback_J": "175867436"
+            }
+          ],
+          "J": "115550322"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.6043882000003578,
+          "values": [
+            {
+              "J": "115550322",
+              "stored_bytes": "202328",
+              "compress_ns": "191225",
+              "restore_ns": "5663752",
+              "fallback_J": "175867436"
+            }
+          ],
+          "J": "115550322"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.6283737000003384,
+          "values": [
+            {
+              "J": "115550322",
+              "stored_bytes": "202328",
+              "compress_ns": "191225",
+              "restore_ns": "5663752",
+              "fallback_J": "175867436"
+            }
+          ],
+          "J": "115550322"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/tradeoff_768.in",
+      "group": "holdout",
+      "input_sha256": "3e80baa2a92381ef1c83d2b6ce3a52fd983cdaa688ef139d8f0a5ee32c8a1a8f",
+      "executions": [
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4746446999997715,
+          "values": [
+            {
+              "J": "952490880",
+              "stored_bytes": "1586223",
+              "compress_ns": "1582461",
+              "restore_ns": "45096157",
+              "fallback_J": "1445355219"
+            }
+          ],
+          "J": "952490880"
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.3704784999999902,
+          "values": [
+            {
+              "J": "952618336",
+              "stored_bytes": "1586220",
+              "compress_ns": "1582501",
+              "restore_ns": "45093172",
+              "fallback_J": "1445355219"
+            }
+          ],
+          "J": "952618336"
+        },
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4137624999993932,
+          "values": [
+            {
+              "J": "952618336",
+              "stored_bytes": "1586220",
+              "compress_ns": "1582501",
+              "restore_ns": "45093172",
+              "fallback_J": "1445355219"
+            }
+          ],
+          "J": "952618336"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.3645896999996694,
+          "values": [
+            {
+              "J": "952618336",
+              "stored_bytes": "1586220",
+              "compress_ns": "1582501",
+              "restore_ns": "45093172",
+              "fallback_J": "1445355219"
+            }
+          ],
+          "J": "952618336"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.426477499999237,
+          "values": [
+            {
+              "J": "952618336",
+              "stored_bytes": "1586220",
+              "compress_ns": "1582501",
+              "restore_ns": "45093172",
+              "fallback_J": "1445355219"
+            }
+          ],
+          "J": "952618336"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4814411999996082,
+          "values": [
+            {
+              "J": "952490880",
+              "stored_bytes": "1586223",
+              "compress_ns": "1582461",
+              "restore_ns": "45096157",
+              "fallback_J": "1445355219"
+            }
+          ],
+          "J": "952490880"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4014084999998886,
+          "values": [
+            {
+              "J": "952618336",
+              "stored_bytes": "1586220",
+              "compress_ns": "1582501",
+              "restore_ns": "45093172",
+              "fallback_J": "1445355219"
+            }
+          ],
+          "J": "952618336"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4810807000003479,
+          "values": [
+            {
+              "J": "952490880",
+              "stored_bytes": "1586223",
+              "compress_ns": "1582461",
+              "restore_ns": "45096157",
+              "fallback_J": "1445355219"
+            }
+          ],
+          "J": "952490880"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.3745920999999726,
+          "values": [
+            {
+              "J": "952618336",
+              "stored_bytes": "1586220",
+              "compress_ns": "1582501",
+              "restore_ns": "45093172",
+              "fallback_J": "1445355219"
+            }
+          ],
+          "J": "952618336"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/tradeoff_6000.in",
+      "group": "holdout",
+      "input_sha256": "32efbcab7085637dfb36d195f0e50d8fbd584e25b9c7465931f4990c8b676a97",
+      "executions": [
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.6646384999994552,
+          "values": [
+            {
+              "J": "7489658240",
+              "stored_bytes": "12417057",
+              "compress_ns": "12363422",
+              "restore_ns": "352013741",
+              "fallback_J": "11288906542"
+            }
+          ],
+          "J": "7489658240"
+        },
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.6706878000004508,
+          "values": [
+            {
+              "J": "7489658240",
+              "stored_bytes": "12417057",
+              "compress_ns": "12363422",
+              "restore_ns": "352013741",
+              "fallback_J": "11288906542"
+            }
+          ],
+          "J": "7489658240"
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5683824999996432,
+          "values": [
+            {
+              "J": "7489644113",
+              "stored_bytes": "12417102",
+              "compress_ns": "12363392",
+              "restore_ns": "352018021",
+              "fallback_J": "11288906542"
+            }
+          ],
+          "J": "7489644113"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.6445567999999184,
+          "values": [
+            {
+              "J": "7489658240",
+              "stored_bytes": "12417057",
+              "compress_ns": "12363422",
+              "restore_ns": "352013741",
+              "fallback_J": "11288906542"
+            }
+          ],
+          "J": "7489658240"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.6014594999996916,
+          "values": [
+            {
+              "J": "7489644113",
+              "stored_bytes": "12417102",
+              "compress_ns": "12363392",
+              "restore_ns": "352018021",
+              "fallback_J": "11288906542"
+            }
+          ],
+          "J": "7489644113"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.6496385000000373,
+          "values": [
+            {
+              "J": "7489658240",
+              "stored_bytes": "12417057",
+              "compress_ns": "12363422",
+              "restore_ns": "352013741",
+              "fallback_J": "11288906542"
+            }
+          ],
+          "J": "7489658240"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4969606000004205,
+          "values": [
+            {
+              "J": "7489617811",
+              "stored_bytes": "12417094",
+              "compress_ns": "12363419",
+              "restore_ns": "352015375",
+              "fallback_J": "11288906542"
+            }
+          ],
+          "J": "7489617811"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.6481483999996271,
+          "values": [
+            {
+              "J": "7489658240",
+              "stored_bytes": "12417057",
+              "compress_ns": "12363422",
+              "restore_ns": "352013741",
+              "fallback_J": "11288906542"
+            }
+          ],
+          "J": "7489658240"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.643849400000363,
+          "values": [
+            {
+              "J": "7489658240",
+              "stored_bytes": "12417057",
+              "compress_ns": "12363422",
+              "restore_ns": "352013741",
+              "fallback_J": "11288906542"
+            }
+          ],
+          "J": "7489658240"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/cross_96.in",
+      "group": "holdout",
+      "input_sha256": "d8714e898705247257fb3765a560d7373b569e915f4dc5459fe6b740e0b7fc42",
+      "executions": [
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.6352452999999514,
+          "values": [
+            {
+              "J": "1790977",
+              "stored_bytes": "446763",
+              "compress_ns": "519991",
+              "restore_ns": "51373",
+              "fallback_J": "7017009"
+            }
+          ],
+          "J": "1790977"
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.7537114000006113,
+          "values": [
+            {
+              "J": "1790977",
+              "stored_bytes": "446763",
+              "compress_ns": "519991",
+              "restore_ns": "51373",
+              "fallback_J": "7017009"
+            }
+          ],
+          "J": "1790977"
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.6183010000004288,
+          "values": [
+            {
+              "J": "1790977",
+              "stored_bytes": "446763",
+              "compress_ns": "519991",
+              "restore_ns": "51373",
+              "fallback_J": "7017009"
+            }
+          ],
+          "J": "1790977"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.7473244000002524,
+          "values": [
+            {
+              "J": "1790977",
+              "stored_bytes": "446763",
+              "compress_ns": "519991",
+              "restore_ns": "51373",
+              "fallback_J": "7017009"
+            }
+          ],
+          "J": "1790977"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.6209795000004306,
+          "values": [
+            {
+              "J": "1790977",
+              "stored_bytes": "446763",
+              "compress_ns": "519991",
+              "restore_ns": "51373",
+              "fallback_J": "7017009"
+            }
+          ],
+          "J": "1790977"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.6353208999998969,
+          "values": [
+            {
+              "J": "1790977",
+              "stored_bytes": "446763",
+              "compress_ns": "519991",
+              "restore_ns": "51373",
+              "fallback_J": "7017009"
+            }
+          ],
+          "J": "1790977"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.6228675000002113,
+          "values": [
+            {
+              "J": "1790977",
+              "stored_bytes": "446763",
+              "compress_ns": "519991",
+              "restore_ns": "51373",
+              "fallback_J": "7017009"
+            }
+          ],
+          "J": "1790977"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.6311533999996755,
+          "values": [
+            {
+              "J": "1790977",
+              "stored_bytes": "446763",
+              "compress_ns": "519991",
+              "restore_ns": "51373",
+              "fallback_J": "7017009"
+            }
+          ],
+          "J": "1790977"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.7432049999997616,
+          "values": [
+            {
+              "J": "1790977",
+              "stored_bytes": "446763",
+              "compress_ns": "519991",
+              "restore_ns": "51373",
+              "fallback_J": "7017009"
+            }
+          ],
+          "J": "1790977"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/cross_768.in",
+      "group": "holdout",
+      "input_sha256": "d86c2fbfdb3cc59bdb3b4eac984a6dc3d6a7374ab4afa5c58c3c40c6297cae51",
+      "executions": [
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.21261429999958636,
+          "values": [
+            {
+              "J": "16425500",
+              "stored_bytes": "3512846",
+              "compress_ns": "4222738",
+              "restore_ns": "480404",
+              "fallback_J": "63675029"
+            }
+          ],
+          "J": "16425500"
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.193998200000351,
+          "values": [
+            {
+              "J": "16425741",
+              "stored_bytes": "3512848",
+              "compress_ns": "4222438",
+              "restore_ns": "483269",
+              "fallback_J": "63675029"
+            }
+          ],
+          "J": "16425741"
+        },
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4343153999998322,
+          "values": [
+            {
+              "J": "16426035",
+              "stored_bytes": "3512842",
+              "compress_ns": "4222519",
+              "restore_ns": "482820",
+              "fallback_J": "63675029"
+            }
+          ],
+          "J": "16426035"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.193918100000701,
+          "values": [
+            {
+              "J": "16425741",
+              "stored_bytes": "3512848",
+              "compress_ns": "4222438",
+              "restore_ns": "483269",
+              "fallback_J": "63675029"
+            }
+          ],
+          "J": "16425741"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4453823000003467,
+          "values": [
+            {
+              "J": "16426035",
+              "stored_bytes": "3512842",
+              "compress_ns": "4222519",
+              "restore_ns": "482820",
+              "fallback_J": "63675029"
+            }
+          ],
+          "J": "16426035"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.21912020000036136,
+          "values": [
+            {
+              "J": "16425500",
+              "stored_bytes": "3512846",
+              "compress_ns": "4222738",
+              "restore_ns": "480404",
+              "fallback_J": "63675029"
+            }
+          ],
+          "J": "16425500"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4418583000006038,
+          "values": [
+            {
+              "J": "16426035",
+              "stored_bytes": "3512842",
+              "compress_ns": "4222519",
+              "restore_ns": "482820",
+              "fallback_J": "63675029"
+            }
+          ],
+          "J": "16426035"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.20592109999961394,
+          "values": [
+            {
+              "J": "16425500",
+              "stored_bytes": "3512846",
+              "compress_ns": "4222738",
+              "restore_ns": "480404",
+              "fallback_J": "63675029"
+            }
+          ],
+          "J": "16425500"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.189439400000083,
+          "values": [
+            {
+              "J": "16425741",
+              "stored_bytes": "3512848",
+              "compress_ns": "4222438",
+              "restore_ns": "483269",
+              "fallback_J": "63675029"
+            }
+          ],
+          "J": "16425741"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/cross_6000.in",
+      "group": "holdout",
+      "input_sha256": "bef8e5cbae9a5abb64b3024ef3160ef7445e4d6c2c0164d17f60b8d48e4bbba3",
+      "executions": [
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.650763900000129,
+          "values": [
+            {
+              "J": "127607512",
+              "stored_bytes": "27669907",
+              "compress_ns": "32760848",
+              "restore_ns": "3802181",
+              "fallback_J": "473085648"
+            }
+          ],
+          "J": "127607512"
+        },
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.6444142999998803,
+          "values": [
+            {
+              "J": "127623621",
+              "stored_bytes": "27669911",
+              "compress_ns": "32761436",
+              "restore_ns": "3794158",
+              "fallback_J": "473085648"
+            }
+          ],
+          "J": "127623621"
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.1674943999996685,
+          "values": [
+            {
+              "J": "127606530",
+              "stored_bytes": "27669935",
+              "compress_ns": "32761685",
+              "restore_ns": "3804855",
+              "fallback_J": "473085648"
+            }
+          ],
+          "J": "127606530"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.65006110000013,
+          "values": [
+            {
+              "J": "127623621",
+              "stored_bytes": "27669911",
+              "compress_ns": "32761436",
+              "restore_ns": "3794158",
+              "fallback_J": "473085648"
+            }
+          ],
+          "J": "127623621"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.1440166000002137,
+          "values": [
+            {
+              "J": "127606530",
+              "stored_bytes": "27669935",
+              "compress_ns": "32761685",
+              "restore_ns": "3804855",
+              "fallback_J": "473085648"
+            }
+          ],
+          "J": "127606530"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.627827100000104,
+          "values": [
+            {
+              "J": "127607512",
+              "stored_bytes": "27669907",
+              "compress_ns": "32760848",
+              "restore_ns": "3802181",
+              "fallback_J": "473085648"
+            }
+          ],
+          "J": "127607512"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.152991999999358,
+          "values": [
+            {
+              "J": "127606530",
+              "stored_bytes": "27669935",
+              "compress_ns": "32761685",
+              "restore_ns": "3804855",
+              "fallback_J": "473085648"
+            }
+          ],
+          "J": "127606530"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.639766399999644,
+          "values": [
+            {
+              "J": "127607512",
+              "stored_bytes": "27669907",
+              "compress_ns": "32760848",
+              "restore_ns": "3802181",
+              "fallback_J": "473085648"
+            }
+          ],
+          "J": "127607512"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.6310423000004448,
+          "values": [
+            {
+              "J": "127623621",
+              "stored_bytes": "27669911",
+              "compress_ns": "32761436",
+              "restore_ns": "3794158",
+              "fallback_J": "473085648"
+            }
+          ],
+          "J": "127623621"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/cooperative_96.in",
+      "group": "holdout",
+      "input_sha256": "132f63651a2a665ffe62c5fc68e3067311a5b0f6ea753b56fb8cc9e632d66c50",
+      "executions": [
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.8945886000001337,
+          "values": [
+            {
+              "J": "94767",
+              "stored_bytes": "9598",
+              "compress_ns": "9599",
+              "restore_ns": "94767",
+              "fallback_J": "96000"
+            }
+          ],
+          "J": "94767"
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.36339330000009795,
+          "values": [
+            {
+              "J": "94767",
+              "stored_bytes": "9598",
+              "compress_ns": "9599",
+              "restore_ns": "94767",
+              "fallback_J": "96000"
+            }
+          ],
+          "J": "94767"
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.9006315999995422,
+          "values": [
+            {
+              "J": "94767",
+              "stored_bytes": "9598",
+              "compress_ns": "9599",
+              "restore_ns": "94767",
+              "fallback_J": "96000"
+            }
+          ],
+          "J": "94767"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.3592097000000649,
+          "values": [
+            {
+              "J": "94767",
+              "stored_bytes": "9598",
+              "compress_ns": "9599",
+              "restore_ns": "94767",
+              "fallback_J": "96000"
+            }
+          ],
+          "J": "94767"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.9008383000000322,
+          "values": [
+            {
+              "J": "94767",
+              "stored_bytes": "9598",
+              "compress_ns": "9599",
+              "restore_ns": "94767",
+              "fallback_J": "96000"
+            }
+          ],
+          "J": "94767"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.8959410000006756,
+          "values": [
+            {
+              "J": "94767",
+              "stored_bytes": "9598",
+              "compress_ns": "9599",
+              "restore_ns": "94767",
+              "fallback_J": "96000"
+            }
+          ],
+          "J": "94767"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.9018851000000723,
+          "values": [
+            {
+              "J": "94767",
+              "stored_bytes": "9598",
+              "compress_ns": "9599",
+              "restore_ns": "94767",
+              "fallback_J": "96000"
+            }
+          ],
+          "J": "94767"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.8973925999998755,
+          "values": [
+            {
+              "J": "94767",
+              "stored_bytes": "9598",
+              "compress_ns": "9599",
+              "restore_ns": "94767",
+              "fallback_J": "96000"
+            }
+          ],
+          "J": "94767"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.3663088000002972,
+          "values": [
+            {
+              "J": "94767",
+              "stored_bytes": "9598",
+              "compress_ns": "9599",
+              "restore_ns": "94767",
+              "fallback_J": "96000"
+            }
+          ],
+          "J": "94767"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/cooperative_768.in",
+      "group": "holdout",
+      "input_sha256": "bdbf1f7ca6cf0b33550e5cc34f2e9f2d150e7af3e39e7f6ec0a02dc2eb50b4f4",
+      "executions": [
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.772083200000452,
+          "values": [
+            {
+              "J": "757642",
+              "stored_bytes": "76797",
+              "compress_ns": "76800",
+              "restore_ns": "757642",
+              "fallback_J": "768000"
+            }
+          ],
+          "J": "757642"
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.29312630000004,
+          "values": [
+            {
+              "J": "757646",
+              "stored_bytes": "76800",
+              "compress_ns": "76797",
+              "restore_ns": "757646",
+              "fallback_J": "768000"
+            }
+          ],
+          "J": "757646"
+        },
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.264882999999827,
+          "values": [
+            {
+              "J": "757688",
+              "stored_bytes": "76800",
+              "compress_ns": "76800",
+              "restore_ns": "757688",
+              "fallback_J": "768000"
+            }
+          ],
+          "J": "757688"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.2955621000000974,
+          "values": [
+            {
+              "J": "757646",
+              "stored_bytes": "76800",
+              "compress_ns": "76797",
+              "restore_ns": "757646",
+              "fallback_J": "768000"
+            }
+          ],
+          "J": "757646"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.268821300000127,
+          "values": [
+            {
+              "J": "757688",
+              "stored_bytes": "76800",
+              "compress_ns": "76800",
+              "restore_ns": "757688",
+              "fallback_J": "768000"
+            }
+          ],
+          "J": "757688"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.76554170000054,
+          "values": [
+            {
+              "J": "757642",
+              "stored_bytes": "76797",
+              "compress_ns": "76800",
+              "restore_ns": "757642",
+              "fallback_J": "768000"
+            }
+          ],
+          "J": "757642"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.2860866999999416,
+          "values": [
+            {
+              "J": "757688",
+              "stored_bytes": "76800",
+              "compress_ns": "76800",
+              "restore_ns": "757688",
+              "fallback_J": "768000"
+            }
+          ],
+          "J": "757688"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.7624664999993911,
+          "values": [
+            {
+              "J": "757642",
+              "stored_bytes": "76797",
+              "compress_ns": "76800",
+              "restore_ns": "757642",
+              "fallback_J": "768000"
+            }
+          ],
+          "J": "757642"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.280844199999592,
+          "values": [
+            {
+              "J": "757646",
+              "stored_bytes": "76800",
+              "compress_ns": "76797",
+              "restore_ns": "757646",
+              "fallback_J": "768000"
+            }
+          ],
+          "J": "757646"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/cooperative_6000.in",
+      "group": "holdout",
+      "input_sha256": "965c473d13e0c0eb680948b491de627fbb1b0c70dec71e0378860f20883a1bac",
+      "executions": [
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5732724999998027,
+          "values": [
+            {
+              "J": "5916383",
+              "stored_bytes": "599999",
+              "compress_ns": "599999",
+              "restore_ns": "5916383",
+              "fallback_J": "6000000"
+            }
+          ],
+          "J": "5916383"
+        },
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.6406786999996257,
+          "values": [
+            {
+              "J": "5917318",
+              "stored_bytes": "599999",
+              "compress_ns": "599999",
+              "restore_ns": "5917318",
+              "fallback_J": "6000000"
+            }
+          ],
+          "J": "5917318"
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.8712508999997226,
+          "values": [
+            {
+              "J": "5916389",
+              "stored_bytes": "600000",
+              "compress_ns": "600000",
+              "restore_ns": "5916389",
+              "fallback_J": "6000000"
+            }
+          ],
+          "J": "5916389"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.6455181999999695,
+          "values": [
+            {
+              "J": "5917254",
+              "stored_bytes": "599995",
+              "compress_ns": "599998",
+              "restore_ns": "5917254",
+              "fallback_J": "6000000"
+            }
+          ],
+          "J": "5917254"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.8832531999996718,
+          "values": [
+            {
+              "J": "5916389",
+              "stored_bytes": "600000",
+              "compress_ns": "600000",
+              "restore_ns": "5916389",
+              "fallback_J": "6000000"
+            }
+          ],
+          "J": "5916389"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.551603900000373,
+          "values": [
+            {
+              "J": "5916383",
+              "stored_bytes": "599999",
+              "compress_ns": "599999",
+              "restore_ns": "5916383",
+              "fallback_J": "6000000"
+            }
+          ],
+          "J": "5916383"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.8775752000001376,
+          "values": [
+            {
+              "J": "5916389",
+              "stored_bytes": "600000",
+              "compress_ns": "600000",
+              "restore_ns": "5916389",
+              "fallback_J": "6000000"
+            }
+          ],
+          "J": "5916389"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.5670378000004348,
+          "values": [
+            {
+              "J": "5916383",
+              "stored_bytes": "599999",
+              "compress_ns": "599999",
+              "restore_ns": "5916383",
+              "fallback_J": "6000000"
+            }
+          ],
+          "J": "5916383"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.6474747000002026,
+          "values": [
+            {
+              "J": "5917222",
+              "stored_bytes": "599997",
+              "compress_ns": "599998",
+              "restore_ns": "5917222",
+              "fallback_J": "6000000"
+            }
+          ],
+          "J": "5917222"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/integral_96.in",
+      "group": "holdout",
+      "input_sha256": "63ca1f9928968abda583daa9872d5ce3551da67d498fdb38993cac0625b9ee31",
+      "executions": [
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.7781311999997342,
+          "values": [
+            {
+              "J": "174947514",
+              "stored_bytes": "44197896",
+              "compress_ns": "51802200",
+              "restore_ns": "1965693",
+              "fallback_J": "251558409"
+            }
+          ],
+          "J": "174947514"
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.7077564000001075,
+          "values": [
+            {
+              "J": "175143951",
+              "stored_bytes": "44197896",
+              "compress_ns": "51802200",
+              "restore_ns": "1911203",
+              "fallback_J": "251558409"
+            }
+          ],
+          "J": "175143951"
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.7722644999994372,
+          "values": [
+            {
+              "J": "174947514",
+              "stored_bytes": "44197896",
+              "compress_ns": "51802200",
+              "restore_ns": "1965693",
+              "fallback_J": "251558409"
+            }
+          ],
+          "J": "174947514"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.6981034999998883,
+          "values": [
+            {
+              "J": "175143951",
+              "stored_bytes": "44197896",
+              "compress_ns": "51802200",
+              "restore_ns": "1911203",
+              "fallback_J": "251558409"
+            }
+          ],
+          "J": "175143951"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.7726149000000078,
+          "values": [
+            {
+              "J": "174947514",
+              "stored_bytes": "44197896",
+              "compress_ns": "51802200",
+              "restore_ns": "1965693",
+              "fallback_J": "251558409"
+            }
+          ],
+          "J": "174947514"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.7734275000002526,
+          "values": [
+            {
+              "J": "174947514",
+              "stored_bytes": "44197896",
+              "compress_ns": "51802200",
+              "restore_ns": "1965693",
+              "fallback_J": "251558409"
+            }
+          ],
+          "J": "174947514"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.8243917999998303,
+          "values": [
+            {
+              "J": "174947514",
+              "stored_bytes": "44197896",
+              "compress_ns": "51802200",
+              "restore_ns": "1965693",
+              "fallback_J": "251558409"
+            }
+          ],
+          "J": "174947514"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.7844255999998495,
+          "values": [
+            {
+              "J": "174947514",
+              "stored_bytes": "44197896",
+              "compress_ns": "51802200",
+              "restore_ns": "1965693",
+              "fallback_J": "251558409"
+            }
+          ],
+          "J": "174947514"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.7042544999994789,
+          "values": [
+            {
+              "J": "175143951",
+              "stored_bytes": "44197896",
+              "compress_ns": "51802200",
+              "restore_ns": "1911203",
+              "fallback_J": "251558409"
+            }
+          ],
+          "J": "175143951"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/integral_768.in",
+      "group": "holdout",
+      "input_sha256": "75a3d2e42a238c45b32ca6e15c4c3c405f4c6b3fa56bce5e461348a72e649c6e",
+      "executions": [
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.9576706999996532,
+          "values": [
+            {
+              "J": "1532599766",
+              "stored_bytes": "372499451",
+              "compress_ns": "395501317",
+              "restore_ns": "15248058",
+              "fallback_J": "2386772627"
+            }
+          ],
+          "J": "1532599766"
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4254711000003226,
+          "values": [
+            {
+              "J": "1572282302",
+              "stored_bytes": "372499451",
+              "compress_ns": "395501317",
+              "restore_ns": "17040141",
+              "fallback_J": "2386772627"
+            }
+          ],
+          "J": "1572282302"
+        },
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4271275999999489,
+          "values": [
+            {
+              "J": "1572282302",
+              "stored_bytes": "372499451",
+              "compress_ns": "395501317",
+              "restore_ns": "17040141",
+              "fallback_J": "2386772627"
+            }
+          ],
+          "J": "1572282302"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4278371999998853,
+          "values": [
+            {
+              "J": "1572282302",
+              "stored_bytes": "372499451",
+              "compress_ns": "395501317",
+              "restore_ns": "17040141",
+              "fallback_J": "2386772627"
+            }
+          ],
+          "J": "1572282302"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.442105399999491,
+          "values": [
+            {
+              "J": "1572282302",
+              "stored_bytes": "372499451",
+              "compress_ns": "395501317",
+              "restore_ns": "17040141",
+              "fallback_J": "2386772627"
+            }
+          ],
+          "J": "1572282302"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.9718096999995396,
+          "values": [
+            {
+              "J": "1532599766",
+              "stored_bytes": "372499451",
+              "compress_ns": "395501317",
+              "restore_ns": "15248058",
+              "fallback_J": "2386772627"
+            }
+          ],
+          "J": "1532599766"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4265525000000707,
+          "values": [
+            {
+              "J": "1572282302",
+              "stored_bytes": "372499451",
+              "compress_ns": "395501317",
+              "restore_ns": "17040141",
+              "fallback_J": "2386772627"
+            }
+          ],
+          "J": "1572282302"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.0061817999994673,
+          "values": [
+            {
+              "J": "1541860466",
+              "stored_bytes": "372499451",
+              "compress_ns": "395501317",
+              "restore_ns": "15750318",
+              "fallback_J": "2386772627"
+            }
+          ],
+          "J": "1541860466"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.437911900000472,
+          "values": [
+            {
+              "J": "1572282302",
+              "stored_bytes": "372499451",
+              "compress_ns": "395501317",
+              "restore_ns": "17040141",
+              "fallback_J": "2386772627"
+            }
+          ],
+          "J": "1572282302"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/integral_6000.in",
+      "group": "holdout",
+      "input_sha256": "f8573f8e493ab296125ea47571b32bb09fb66128499d7e93e98412518060b118",
+      "executions": [
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.6413231000005908,
+          "values": [
+            {
+              "J": "15842724114",
+              "stored_bytes": "3032652096",
+              "compress_ns": "2967353904",
+              "restore_ns": "248447082",
+              "fallback_J": "18322171521"
+            }
+          ],
+          "J": "15842724114"
+        },
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.631142300000647,
+          "values": [
+            {
+              "J": "15836946642",
+              "stored_bytes": "3032652096",
+              "compress_ns": "2967353904",
+              "restore_ns": "248383217",
+              "fallback_J": "18322171521"
+            }
+          ],
+          "J": "15836946642"
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4264016999995874,
+          "values": [
+            {
+              "J": "14977079136",
+              "stored_bytes": "3032652096",
+              "compress_ns": "2967353904",
+              "restore_ns": "232502221",
+              "fallback_J": "18322171521"
+            }
+          ],
+          "J": "14977079136"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.6305247999998755,
+          "values": [
+            {
+              "J": "15842724114",
+              "stored_bytes": "3032652096",
+              "compress_ns": "2967353904",
+              "restore_ns": "248447082",
+              "fallback_J": "18322171521"
+            }
+          ],
+          "J": "15842724114"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4219818000001396,
+          "values": [
+            {
+              "J": "14977079136",
+              "stored_bytes": "3032652096",
+              "compress_ns": "2967353904",
+              "restore_ns": "232502221",
+              "fallback_J": "18322171521"
+            }
+          ],
+          "J": "14977079136"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.6375471000001198,
+          "values": [
+            {
+              "J": "15836946642",
+              "stored_bytes": "3032652096",
+              "compress_ns": "2967353904",
+              "restore_ns": "248383217",
+              "fallback_J": "18322171521"
+            }
+          ],
+          "J": "15836946642"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4070729999994,
+          "values": [
+            {
+              "J": "14780130066",
+              "stored_bytes": "3032652096",
+              "compress_ns": "2967353904",
+              "restore_ns": "228648099",
+              "fallback_J": "18322171521"
+            }
+          ],
+          "J": "14780130066"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.6313498999998046,
+          "values": [
+            {
+              "J": "15842724114",
+              "stored_bytes": "3032652096",
+              "compress_ns": "2967353904",
+              "restore_ns": "248447082",
+              "fallback_J": "18322171521"
+            }
+          ],
+          "J": "15842724114"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.634134200000517,
+          "values": [
+            {
+              "J": "15836946642",
+              "stored_bytes": "3032652096",
+              "compress_ns": "2967353904",
+              "restore_ns": "248383217",
+              "fallback_J": "18322171521"
+            }
+          ],
+          "J": "15836946642"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/independent_100000.in",
+      "group": "holdout",
+      "input_sha256": "5e25a94ebd5ef92717317a867c93206bb63866b53622ba0f249e9ac5aa98b431",
+      "executions": [
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.6699365000004036,
+          "values": [
+            {
+              "J": "2594540059",
+              "stored_bytes": "458873613",
+              "compress_ns": "271964863",
+              "restore_ns": "139604066",
+              "fallback_J": "15498767734"
+            }
+          ],
+          "J": "2594540059"
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4983133000005182,
+          "values": [
+            {
+              "J": "2594539979",
+              "stored_bytes": "458873613",
+              "compress_ns": "271941746",
+              "restore_ns": "139613350",
+              "fallback_J": "15498767734"
+            }
+          ],
+          "J": "2594539979"
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.6718700999999783,
+          "values": [
+            {
+              "J": "2594540061",
+              "stored_bytes": "458873613",
+              "compress_ns": "271951530",
+              "restore_ns": "139604379",
+              "fallback_J": "15498767734"
+            }
+          ],
+          "J": "2594540061"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4763502000005246,
+          "values": [
+            {
+              "J": "2594539979",
+              "stored_bytes": "458873613",
+              "compress_ns": "271941746",
+              "restore_ns": "139613350",
+              "fallback_J": "15498767734"
+            }
+          ],
+          "J": "2594539979"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.6657255999998597,
+          "values": [
+            {
+              "J": "2594540042",
+              "stored_bytes": "458873613",
+              "compress_ns": "271951682",
+              "restore_ns": "139600826",
+              "fallback_J": "15498767734"
+            }
+          ],
+          "J": "2594540042"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.6688105000002906,
+          "values": [
+            {
+              "J": "2594540059",
+              "stored_bytes": "458873613",
+              "compress_ns": "271964863",
+              "restore_ns": "139604066",
+              "fallback_J": "15498767734"
+            }
+          ],
+          "J": "2594540059"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.6662470999999641,
+          "values": [
+            {
+              "J": "2594540061",
+              "stored_bytes": "458873613",
+              "compress_ns": "271951530",
+              "restore_ns": "139604379",
+              "fallback_J": "15498767734"
+            }
+          ],
+          "J": "2594540061"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.6648898999992525,
+          "values": [
+            {
+              "J": "2594540036",
+              "stored_bytes": "458873613",
+              "compress_ns": "271939865",
+              "restore_ns": "139612653",
+              "fallback_J": "15498767734"
+            }
+          ],
+          "J": "2594540036"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.493358700000499,
+          "values": [
+            {
+              "J": "2594539979",
+              "stored_bytes": "458873613",
+              "compress_ns": "271941746",
+              "restore_ns": "139613350",
+              "fallback_J": "15498767734"
+            }
+          ],
+          "J": "2594539979"
+        }
+      ]
+    },
+    {
+      "input": "data/local/v14_holdout_26301597/cooperative_100000.in",
+      "group": "holdout",
+      "input_sha256": "31117e9adae87ee40cb65af6a80319ade03af6df4e5e253d1b8d5f9e5916d242",
+      "executions": [
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.6834387999997489,
+          "values": [
+            {
+              "J": "98622491",
+              "stored_bytes": "9999998",
+              "compress_ns": "10000000",
+              "restore_ns": "98622491",
+              "fallback_J": "100000000"
+            }
+          ],
+          "J": "98622491"
+        },
+        {
+          "variant": "v14",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.6587341999993441,
+          "values": [
+            {
+              "J": "98639826",
+              "stored_bytes": "10000000",
+              "compress_ns": "9999999",
+              "restore_ns": "98639826",
+              "fallback_J": "100000000"
+            }
+          ],
+          "J": "98639826"
+        },
+        {
+          "variant": "v12",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.6758480999997118,
+          "values": [
+            {
+              "J": "98890517",
+              "stored_bytes": "10000000",
+              "compress_ns": "9999997",
+              "restore_ns": "98890517",
+              "fallback_J": "100000000"
+            }
+          ],
+          "J": "98890517"
+        },
+        {
+          "variant": "v14",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.6696869999996125,
+          "values": [
+            {
+              "J": "98639826",
+              "stored_bytes": "10000000",
+              "compress_ns": "9999999",
+              "restore_ns": "98639826",
+              "fallback_J": "100000000"
+            }
+          ],
+          "J": "98639826"
+        },
+        {
+          "variant": "v12",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.666414799999984,
+          "values": [
+            {
+              "J": "98885436",
+              "stored_bytes": "9999999",
+              "compress_ns": "10000000",
+              "restore_ns": "98885436",
+              "fallback_J": "100000000"
+            }
+          ],
+          "J": "98885436"
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.6731971999997768,
+          "values": [
+            {
+              "J": "98621190",
+              "stored_bytes": "10000000",
+              "compress_ns": "10000000",
+              "restore_ns": "98621190",
+              "fallback_J": "100000000"
+            }
+          ],
+          "J": "98621190"
+        },
+        {
+          "variant": "v12",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.6791897000002791,
+          "values": [
+            {
+              "J": "98870642",
+              "stored_bytes": "9999997",
+              "compress_ns": "9999998",
+              "restore_ns": "98870642",
+              "fallback_J": "100000000"
+            }
+          ],
+          "J": "98870642"
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.6732057999997778,
+          "values": [
+            {
+              "J": "98621074",
+              "stored_bytes": "9999999",
+              "compress_ns": "9999999",
+              "restore_ns": "98621074",
+              "fallback_J": "100000000"
+            }
+          ],
+          "J": "98621074"
+        },
+        {
+          "variant": "v14",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.6787398999995276,
+          "values": [
+            {
+              "J": "98639826",
+              "stored_bytes": "10000000",
+              "compress_ns": "9999999",
+              "restore_ns": "98639826",
+              "fallback_J": "100000000"
+            }
+          ],
+          "J": "98639826"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "v12": {
+      "runs": 51,
+      "valid": 51,
+      "max_seconds": 1.6791897000002791
+    },
+    "v13": {
+      "runs": 51,
+      "valid": 51,
+      "max_seconds": 1.6834387999997489
+    },
+    "v14": {
+      "runs": 51,
+      "valid": 51,
+      "max_seconds": 1.6787398999995276
+    }
+  },
+  "comparisons_by_median_J": {
+    "v12": {
+      "improved": 5,
+      "equal": 10,
+      "worse": 2,
+      "incomplete": 0,
+      "max_relative_improvement": 0.0024837833551140938,
+      "max_relative_regression": 0.00036480971557219195
+    },
+    "v13": {
+      "improved": 2,
+      "equal": 6,
+      "worse": 9,
+      "incomplete": 0,
+      "max_relative_improvement": 0.0011215745612590412,
+      "max_relative_regression": 0.057797983848484356
+    }
+  },
+  "published_version": 15,
+  "published_algorithm_sha256": "9272080ab5c90dde83c743d5adb2a924759580da6344cd3921e52397fdcbd10c",
+  "rename_note": "Measured under local candidate label v14; published as version 15. Historical labels, source hashes, binary hashes, input paths and timings are preserved. The solver changes only version/path comments; preprocessing equality is recorded in 15_rename.json."
+}

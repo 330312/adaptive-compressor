@@ -1,0 +1,46 @@
+{
+  "published_version": 15,
+  "measured_label": "v14",
+  "measured_source_sha256": "5d8fd9ffba1f732c682d4d8a68d5b45cabba4df549e0c83120bc323cb904a6f5",
+  "published_source_sha256": "9272080ab5c90dde83c743d5adb2a924759580da6344cd3921e52397fdcbd10c",
+  "preprocessed_identical": true,
+  "preprocessed_sha256": "36e7f0df82c3ca2340b2e16a0a7ada0c93bf74bb4c8d6d58ba2752fdbf7dcb24",
+  "samples": [
+    {
+      "input": "contestant_v1_2_r1/samples/sample.in",
+      "valid": true,
+      "cases": [
+        {
+          "J": "180051400"
+        }
+      ]
+    },
+    {
+      "input": "data/cohort/cohort_C5000_k19.in",
+      "valid": true,
+      "cases": [
+        {
+          "J": "945000000"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "test": "price_refine",
+      "passed": true,
+      "output": "180 shuffled one/two-resource threshold families reach their constructive optimum; expired calls unchanged\n"
+    },
+    {
+      "test": "contracts",
+      "passed": true,
+      "output": "400 full-solver exhaustive complete-tie checks; 120 bulk/threshold/cut interactions and disabled/expired calls passed\n"
+    },
+    {
+      "test": "contestant_api",
+      "passed": true,
+      "output": "150 API calls match exhaustive optimum and resource totals\n"
+    }
+  ],
+  "published_binary_sha256": "535eec8d96bc2df0a405533f0d11166a631e591347c5f30dca7bba88ff24784a"
+}
