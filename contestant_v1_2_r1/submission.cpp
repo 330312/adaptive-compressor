@@ -1,5 +1,5 @@
 // 自动生成：请修改算法或接口源码后运行 tools/make_submission.py。
-// hybrid SHA256 (UTF-8, LF): 25f698ccaf5f3b7f7986ac242ca778cac0fa28ae524c58c154cda6080193bb7b
+// hybrid SHA256 (UTF-8, LF): 1ec52a39fc4208c3d417972ddd51768f2f6a0ee39778548f218c5780a3ea4cd8
 
 // ---- include/strategy.hpp ----
 #include <cstdint>
@@ -144,6 +144,9 @@ struct Solver {
     vector<tuple<ld,ld,ld>> priceGuides; // 下界较强的几组归一化价格。
     long long boundedNodes=0;
     int boundedCacheHits=0,priceCacheHits=0;
+    bool useExtraSearch=true;
+    int extraRounds=0,extraHits=0;
+    double extraMs=0;
     set<vector<i128>> completedBoundedCores; // 精确键；只保存完整搜索后的状态。
     i128 costBase=0;
     int searchLimit = 1800; // 包括本例读入；0 表示只限制工作量。
@@ -2080,7 +2083,7 @@ struct Solver {
     // 允许单项增价和临时超预算，只有剩余资源下界仍超限才剪枝。
     // 多组价格后缀下界分别限制累计 regret，严格大于 UB 才剪枝。
     // 正式字段范围下 q 及其总和小于 2^116；小整数系数不使用浮点剪枝。
-    bool improveBoundedCore(vector<int> group,Clock::time_point end) {
+    bool improveBoundedCore(vector<int> group,Clock::time_point end,int nodeLimit=100000) {
         if(!found || group.empty() || Clock::now()>=end)return false;
         vector<int> canonical=group;sort(canonical.begin(),canonical.end());
         auto makeKey=[&](){
@@ -2149,7 +2152,7 @@ struct Solver {
         function<void(int)> visit=[&](int p){
             if(stopped)return;
             ++boundedNodes;
-            if(++nodes>100000 || ((nodes&255)==0 && Clock::now()>=end)){stopped=true;return;}
+            if(++nodes>nodeLimit || ((nodes&255)==0 && Clock::now()>=end)){stopped=true;return;}
             if(cur.s+ss[p]>capacity || cur.t+tt[p]>budget || cur.cost+cc[p]>best.cost)return;
             for(const auto& d:directions){
                 i128 lower=D*cur.cost+d.a*cur.s+d.h*cur.t+d.suffix[p]-d.a*capacity-d.h*budget;
@@ -2454,6 +2457,52 @@ struct Solver {
         }
     }
 
+    // 基础阶段结束后继续利用剩余预算：轮换核心并逐步扩大单次节点预算。
+    // 不把中断核心视作无收益；已完成的相同核心仍由精确键缓存跳过。
+    void extendPolish(vector<int> ids,Clock::time_point end) {
+        end=min(end,deadline);
+        if(!useExtraSearch || !found || smallComplete || end-Clock::now()<chrono::milliseconds(60))return;
+        auto originalDeadline=deadline;deadline=end; // 让仅检查全局截止的辅助函数也遵守收尾预留。
+        auto start=Clock::now();int idle=0;
+        for(int round=0;round<64 && end-Clock::now()>chrono::milliseconds(60);++round){
+            if(round%4==0 && usePriceCut)pruneByPrice(end);
+            ids.clear();for(int i=0;i<n;++i)if(obj[i].opt.size()>1)ids.push_back(i);
+            if(ids.empty()){smallComplete=true;break;}
+            if(splitCore(ids,200000)>=0){
+                Solution cur=best;
+                if(exactCore(cur,ids,min(end,Clock::now()+chrono::milliseconds(160)))){smallComplete=true;break;}
+            }
+            if(end-Clock::now()<chrono::milliseconds(60))break;
+            auto pool=buildPools(best,64,&ids);
+            if(end-Clock::now()<chrono::milliseconds(40))break;
+            auto wide=selectGroup(best,pool,ids,min(64,(int)ids.size()),31+round);
+            if(wide.empty())break;
+            Solution old=best;auto before=boundedNodes;
+            int nodes=100000*(1<<min(2,round/4));
+            auto remaining=chrono::duration_cast<chrono::milliseconds>(end-Clock::now()).count();
+            auto slice=chrono::milliseconds(max(1LL,min(120LL,remaining/2)));
+            ++extraRounds;
+            bool complete=improveBoundedCore(wide,min(end,Clock::now()+slice),nodes);
+            if(complete && wide.size()==ids.size()){smallComplete=true;break;}
+            if(better(best,old)){++extraHits;idle=0;improve(best);}
+            else if(boundedNodes==before){if(++idle>=8)break;}
+            else idle=0;
+            // 小核换一种轮转，保留高效的折半优化；不重复扩大大表。
+            if(round%2==1 && end-Clock::now()>chrono::milliseconds(70)){
+                ld logs=0;for(int i:ids)logs+=logl((ld)obj[i].opt.size());
+                int count=min((int)ids.size(),max(1,(int)(2*logl(50000.L)*ids.size()/logs)));
+                auto group=coreGroup(best,pool,ids,count,37+round,50000);
+                if(group.empty())continue;
+                Solution cur=best,prior=best;
+                bool done=exactCore(cur,group,min(end,Clock::now()+chrono::milliseconds(70)));
+                if(done && group.size()==ids.size()){smallComplete=true;break;}
+                if(better(best,prior))++extraHits;
+            }
+        }
+        extraMs+=chrono::duration<double,milli>(Clock::now()-start).count();
+        deadline=originalDeadline;
+    }
+
     // 所有未证明最优的可行解都从这里收尾，而不是各分支找到解就直接退出。
     // 每次替换都保留当前最好答案；两次不同选组均无改善时停止，不必用满时限。
     // 统一优化已找到的可行解，共用最多 700ms，且受整例和多例分配的优化截止约束。
@@ -2462,7 +2511,8 @@ struct Solver {
     // 只有覆盖全部剩余选择且完整求完时才标记 smallComplete，不把局部最优当全局最优。
     void polish(vector<int> ids,Clock::time_point end) {
         auto start=Clock::now();
-        end=min({end-chrono::milliseconds(120),polishDeadline,start+chrono::milliseconds(700)});
+        auto extendedEnd=min(end-chrono::milliseconds(120),polishDeadline);
+        end=min(extendedEnd,start+chrono::milliseconds(700));
         if(!found || ids.empty() || end-start<chrono::milliseconds(40))return;
         auto finish=end;
         // 有至少两项替换且还有时间时，为全量双点查询预留一小段收尾预算。
@@ -2556,6 +2606,7 @@ struct Solver {
             && end-Clock::now()>chrono::milliseconds(5))
             improveIncumbent(chainPool,min(end,Clock::now()+chrono::milliseconds(60)));
         if(usePair && !smallComplete)improvePairs(ids,finish);
+        if(!smallComplete)extendPolish(ids,extendedEnd);
         polishMs=chrono::duration<double,milli>(Clock::now()-start).count();
     }
 
@@ -2739,7 +2790,7 @@ int main(int argc, char** argv) {
     int searchLimit = 1800;
     bool useMod=true,useRegret=true,usePriceCut=true,useShortlist=true;
     bool usePair=true,useSimpleCuts=true,useSchedule=true,useLowHash=false,useSmallShortlist=false;
-    bool useIncumbent=true;
+    bool useIncumbent=true,useExtraSearch=true;
     for (int i = 1; i < argc; ++i) {
         string arg = argv[i];
         if (arg == "--stats") stats = true;
@@ -2751,6 +2802,7 @@ int main(int argc, char** argv) {
         else if(arg=="--pair")usePair=true;
         else if(arg=="--no-pair")usePair=false;
         else if(arg=="--no-incumbent")useIncumbent=false;
+        else if(arg=="--no-extra-search")useExtraSearch=false;
         else if(arg=="--simple-cuts")useSimpleCuts=true;
         else if(arg=="--no-simple-cuts")useSimpleCuts=false;
         else if(arg=="--schedule")useSchedule=true;
@@ -2778,7 +2830,7 @@ int main(int argc, char** argv) {
         solver.useMod=useMod;solver.useRegret=useRegret;
         solver.usePriceCut=usePriceCut;solver.useShortlist=useShortlist;
         solver.usePair=usePair;solver.useSimpleCuts=useSimpleCuts;solver.useSchedule=useSchedule;
-        solver.useIncumbent=useIncumbent;
+        solver.useIncumbent=useIncumbent;solver.useExtraSearch=useExtraSearch;
         solver.useLowHash=useLowHash;solver.useSmallShortlist=useSmallShortlist;
         if (!solver.read(hasFallback)) {
             cerr << "Case #" << tc << ": invalid input or no legal candidate\n";
@@ -2807,6 +2859,7 @@ int main(int argc, char** argv) {
                  << " pair_checks=" << solver.pairChecks << " pair_hits=" << solver.pairHits << " pair_ms=" << solver.pairMs
                  << " bounded_nodes=" << solver.boundedNodes << " bounded_cache_hits=" << solver.boundedCacheHits
                  << " price_cache_hits=" << solver.priceCacheHits
+                 << " extra_rounds=" << solver.extraRounds << " extra_hits=" << solver.extraHits << " extra_ms=" << solver.extraMs
                  << " chain_tried=" << solver.chainTried << " chain_hits=" << solver.chainHits << " chain_ms=" << solver.chainMs
                  << " stream_pairs=" << solver.streamPairs << " stream_complete=" << solver.streamComplete
                  << " small_complete=" << solver.smallComplete << " small_nodes=" << solver.smallNodes

@@ -2,18 +2,18 @@
 
 为每个对象选择一个压缩方案，在空间、总压缩时间和单对象恢复时延约束下最小化加权代价。正式题目与接口以 [contestant_v1_2_r1](contestant_v1_2_r1/) 为准。
 
-## 当前版本：8
+## 当前版本：9
 
-- 算法源码：[algorithms/8.cpp](algorithms/8.cpp)。
-- 兼容入口：[baseline_hybrid.cpp](algorithms/baseline_hybrid.cpp)，与 8.cpp 内容一致。
+- 算法源码：[algorithms/9.cpp](algorithms/9.cpp)。
+- 兼容入口：[baseline_hybrid.cpp](algorithms/baseline_hybrid.cpp)，与 9.cpp 内容一致。
 - 官方单文件：[submission.cpp](contestant_v1_2_r1/submission.cpp)，由共用算法及接口生成。
-- 改进说明：[algorithms/8.md](algorithms/8.md)。版本及摘要：[VERSION.json](algorithms/VERSION.json)。
+- 改进说明：[algorithms/9.md](algorithms/9.md)。版本及摘要：[VERSION.json](algorithms/VERSION.json)。
 
-第 8 版将安全余数剪枝扩展到窄资源区间，精确检查区间内是否含模数的整数倍，处理跨模边界和精确区间中的余数空隙。
+第 9 版保留基础搜索，并让未证明最优的用例继续使用剩余预算：轮换核心、逐步提高节点预算，同时保留输入输出余量。
 
 ## 数字版本与历史
 
-旧版保存到 [versions/1](versions/1/)～[versions/7](versions/7/)，仅保留可独立编译的算法、提交单文件和对应报告。第 7 版是本轮改进前的版本。旧目录到数字目录的映射见 [版本索引](versions/README.md)。以后修改算法前先归档当前版本，再递增数字编号。
+旧版保存到 [versions/1](versions/1/)～[versions/8](versions/8/)，仅保留可独立编译的算法、提交单文件和对应报告。第 8 版是本轮改进前的版本。旧目录到数字目录的映射见 [版本索引](versions/README.md)。以后修改算法前先归档当前版本，再递增数字编号。
 
 冻结归档的内容与原报告保持不变，其中旧目录链接可通过索引中的映射查找。Git 来源提交及规范化 SHA256 保存在各版 reports/ARCHIVE.json。
 
@@ -22,7 +22,7 @@
 需要支持 128 位整数的 GNU C++17。
 
 ~~~powershell
-g++ -std=c++17 -O2 -Wall -Wextra algorithms/8.cpp -o solver.exe
+g++ -std=c++17 -O2 -Wall -Wextra algorithms/9.cpp -o solver.exe
 g++ -std=c++17 -O2 -Wall -Wextra contestant_v1_2_r1/submission.cpp -o submission.exe
 ~~~
 
@@ -30,7 +30,7 @@ g++ -std=c++17 -O2 -Wall -Wextra contestant_v1_2_r1/submission.cpp -o submission
 
 ## 验证与报告
 
-本轮独立随机对照和公开回归见 [第 8 版报告](reports/VERSION_8_REPORT.md)。前一版本复测见 [旧版报告](reports/RETEST_E51AA9B_REPORT.md)；历史报告与原始 JSON 继续保留在 reports 及各版快照中。
+本轮独立随机对照和公开回归见 [第 9 版报告](reports/VERSION_9_REPORT.md)。前一版本复测见 [旧版报告](reports/RETEST_E51AA9B_REPORT.md)；历史报告与原始 JSON 继续保留在 reports 及各版快照中。
 
 独立验证位于 tests，生成与回归工具位于 generators。tests/core_bounds_cache.cpp 检查多方向下界、缓存复用及失效、完整决胜和中断边界。算法设计与参数选择不依赖公开用例编号或答案。
 
