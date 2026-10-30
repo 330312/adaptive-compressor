@@ -34,5 +34,7 @@
     "tests/pair_exchange.cpp": "9a39c494339b71d7a62863830436622a1ce37406f43f95375a373e99eb49febc",
     "tests/run_public_benchmark.py": "e1ec3b852b18d50f9742adeeb25d73f788091d1274f789b186a0ee87ac6b2e73"
   },
-  "hash_format": "UTF-8 text normalized to LF"
+  "hash_format": "UTF-8 text normalized to LF",
+  "version": 1,
+  "original_directory": "v13d2edd"
 }

@@ -80,6 +80,9 @@ struct Solver {
     bool useMod=true,useRegret=true; // 可关闭两项实验，便于在相同输入上作消融比较。
     ld guideS=0,guideT=0,costScale=1;
     vector<tuple<ld,ld,ld>> priceGuides; // 下界较强的几组归一化价格。
+    long long boundedNodes=0;
+    int boundedCacheHits=0,priceCacheHits=0;
+    set<vector<i128>> completedBoundedCores; // 精确键；只保存完整搜索后的状态。
     i128 costBase=0;
     int searchLimit = 1800; // 包括本例读入；0 表示只限制工作量。
     int priceRounds=0;
@@ -1894,13 +1897,17 @@ struct Solver {
     // 成功删项后重映射 best.x、清空旧 near、重建 prices，防止候选压缩导致下标失效。
     // 返回 true 表示确实应用了删项；false 也可能是没必要、时间不足或整数范围不足。
     // 所有检查完成前不修改候选，当前最好答案和所有同代价潜在决胜解都必须保留。
-    bool pruneAtPrice(Clock::time_point end,ld ls,ld lt) {
+    bool pruneAtPrice(Clock::time_point end,ld ls,ld lt,bool* completed=nullptr) {
+        if(completed)*completed=false;
         if(!found)return false;
         size_t m=0;for(const auto& item:obj)m+=item.opt.size();
         if(end-Clock::now()<chrono::milliseconds(80+m/2000))return false;
         auto start=Clock::now();
         // 统一累计本次剪枝耗时并原样返回 changed，覆盖中途跳过和成功两种退出。
-        auto done=[&](bool changed){priceCutMs+=chrono::duration<double,milli>(Clock::now()-start).count();return changed;};
+        auto done=[&](bool changed,bool complete=false){
+            if(completed)*completed=complete;
+            priceCutMs+=chrono::duration<double,milli>(Clock::now()-start).count();return changed;
+        };
         const i128 limit=i128(1)<<120;
         // 安全累加非负量：只有 x+y 不超过预设 limit 时才写回，失败不进行危险加法。
         auto add=[&](i128& x,i128 y){if(y<0 || y>limit-x)return false;x+=y;return true;};
@@ -1955,7 +1962,8 @@ struct Solver {
             if(!(keep[i]&(1U<<best.x[i])))return done(false);
             if(obj[i].opt.size()>1 && __builtin_popcount(keep[i])==1)++fixed;
         }
-        if(!removed || end-Clock::now()<chrono::milliseconds(20+m/10000))return done(false);
+        if(!removed)return done(false,true);
+        if(end-Clock::now()<chrono::milliseconds(20+m/10000))return done(false);
         near.clear();prices.clear(); // 旧的不可行组合和连续缓存使用旧下标，不能继续引用。
         for(int i=0;i<n;++i){
             auto& opt=obj[i].opt;int count=0,old=best.x[i];
@@ -1968,26 +1976,49 @@ struct Solver {
             for(const auto&o:opt)prices.push_back({o.value,o.space,o.time});
         }
         priceRemoved+=removed;priceFixed+=fixed;
-        return done(true);
+        return done(true,true);
     }
 
     // 每个方向独立提供必要条件，依次取交集；不混用不同方向的 gap。
-    bool pruneByPrice(Clock::time_point end) {
-        bool changed=pruneAtPrice(end,guideS,guideT);
-        changed=pruneAtPrice(end,0,0)||changed;
+    bool pruneByPrice(Clock::time_point end,bool* completed=nullptr) {
+        if(completed)*completed=true;
+        auto run=[&](ld s,ld t){
+            bool finished=false;
+            bool changed=pruneAtPrice(end,s,t,&finished);
+            if(completed && !finished)*completed=false;
+            return changed;
+        };
+        bool changed=run(guideS,guideT);
+        changed=run(0,0)||changed;
         for(auto [bound,s,t]:priceGuides){
             if(s==guideS && t==guideT)continue;
-            changed=pruneAtPrice(end,s,t)||changed;
+            changed=run(s,t)||changed;
         }
         return changed;
     }
 
     // 围绕当前最好解做多对象分支限界；组外始终固定为 best。
     // 允许单项增价和临时超预算，只有剩余资源下界仍超限才剪枝。
-    // 双价格后缀下界等价于累计 regret 预算，严格大于 UB 才剪枝。
+    // 多组价格后缀下界分别限制累计 regret，严格大于 UB 才剪枝。
     // 正式字段范围下 q 及其总和小于 2^116；小整数系数不使用浮点剪枝。
-    void improveBoundedCore(vector<int> group,Clock::time_point end) {
-        if(!found || group.empty() || Clock::now()>=end)return;
+    bool improveBoundedCore(vector<int> group,Clock::time_point end) {
+        if(!found || group.empty() || Clock::now()>=end)return false;
+        vector<int> canonical=group;sort(canonical.begin(),canonical.end());
+        auto makeKey=[&](){
+            vector<i128> key;
+            i128 space=capacity-best.s,time=budget-best.t;
+            for(int i:canonical){const auto&o=obj[i].opt[best.x[i]];space+=o.s;time+=o.t;}
+            key.push_back(space);key.push_back(time);
+            for(int i:canonical){
+                key.push_back(i);key.push_back(best.x[i]);key.push_back(obj[i].opt.size());
+                for(const auto&o:obj[i].opt){
+                    key.push_back(o.id);key.push_back(o.s);key.push_back(o.t);
+                    key.push_back(o.cost);key.push_back(o.d);
+                }
+            }
+            return key;
+        };
+        if(completedBoundedCores.count(makeKey())){++boundedCacheHits;return true;}
         const i128 D=1024;
         auto coefficient=[](ld v)->i128 {
             if(!isfinite(v) || v<=0)return 0;
@@ -1995,6 +2026,16 @@ struct Solver {
         };
         i128 A=coefficient(guideS*costScale/spaceScale*(ld)D);
         i128 H=coefficient(guideT*costScale/timeScale*(ld)D);
+        struct Direction {i128 a,h;vector<i128> suffix;};
+        vector<Direction> directions;
+        auto addDirection=[&](i128 a,i128 h){
+            for(const auto& d:directions)if(d.a==a && d.h==h)return;
+            if(directions.size()<4)directions.push_back({a,h,{}});
+        };
+        addDirection(A,H);
+        for(auto [bound,s,t]:priceGuides)
+            addDirection(coefficient(s*costScale/spaceScale*(ld)D),
+                         coefficient(t*costScale/timeScale*(ld)D));
         auto q=[&](const Option&o){return D*o.cost+A*o.s+H*o.t;};
         // 分支优先尝试收益对象；同值稳定排序。每组仍保留全部候选。
         stable_sort(group.begin(),group.end(),[&](int a,int b){
@@ -2004,14 +2045,20 @@ struct Solver {
             return gain(a)>gain(b);
         });
         int k=group.size();
-        vector<i128> ss(k+1),tt(k+1),cc(k+1),qq(k+1);
+        vector<i128> ss(k+1),tt(k+1),cc(k+1);
+        for(auto& d:directions)d.suffix.resize(k+1);
         vector<vector<int>> order(k);
         Solution cur=best;
         for(int p=k-1;p>=0;--p){
             int i=group[p];const auto& opts=obj[i].opt;
-            i128 s=opts[0].s,t=opts[0].t,c=opts[0].cost,v=q(opts[0]);
-            for(const auto&o:opts){s=min(s,o.s);t=min(t,o.t);c=min(c,o.cost);v=min(v,q(o));}
-            ss[p]=ss[p+1]+s;tt[p]=tt[p+1]+t;cc[p]=cc[p+1]+c;qq[p]=qq[p+1]+v;
+            i128 s=opts[0].s,t=opts[0].t,c=opts[0].cost;
+            for(const auto&o:opts){s=min(s,o.s);t=min(t,o.t);c=min(c,o.cost);}
+            ss[p]=ss[p+1]+s;tt[p]=tt[p+1]+t;cc[p]=cc[p+1]+c;
+            for(auto& d:directions){
+                auto weighted=[&](const Option&o){return D*o.cost+d.a*o.s+d.h*o.t;};
+                i128 low=weighted(opts[0]);for(const auto&o:opts)low=min(low,weighted(o));
+                d.suffix[p]=d.suffix[p+1]+low;
+            }
             order[p].resize(opts.size());iota(order[p].begin(),order[p].end(),0);
             stable_sort(order[p].begin(),order[p].end(),[&](int a,int b){
                 i128 x=q(opts[a]),y=q(opts[b]);return x!=y?x<y:lessOption(opts[a],opts[b]);
@@ -2022,10 +2069,13 @@ struct Solver {
         int nodes=0;bool stopped=false;
         function<void(int)> visit=[&](int p){
             if(stopped)return;
+            ++boundedNodes;
             if(++nodes>100000 || ((nodes&255)==0 && Clock::now()>=end)){stopped=true;return;}
             if(cur.s+ss[p]>capacity || cur.t+tt[p]>budget || cur.cost+cc[p]>best.cost)return;
-            i128 lower=D*cur.cost+A*cur.s+H*cur.t+qq[p]-A*capacity-H*budget;
-            if(lower>D*best.cost)return;
+            for(const auto& d:directions){
+                i128 lower=D*cur.cost+d.a*cur.s+d.h*cur.t+d.suffix[p]-d.a*capacity-d.h*budget;
+                if(lower>D*best.cost)return;
+            }
             if(p==k){save(cur);return;}
             int i=group[p];
             for(int j:order[p]){
@@ -2037,6 +2087,12 @@ struct Solver {
             }
         };
         visit(0); // 局部/限节点搜索，不设置 smallComplete。
+        if(!stopped){
+            if(completedBoundedCores.size()>=32)completedBoundedCores.erase(completedBoundedCores.begin());
+            // 以最终组内选择生成键，避免改进后错误缓存旧起点。
+            completedBoundedCores.insert(makeKey());
+        }
+        return !stopped;
     }
 
     // 调度前检查替代搜索是否真的能执行；只有局部修复可用时，不抢占模搜索预算。
@@ -2341,10 +2397,19 @@ struct Solver {
             end-=chrono::milliseconds(min(50LL,left/5));return true;
         };
         bool pairReserved=reservePair();
+        // polish 内价格固定，候选仅由价格剪枝压缩。只记忆完整且无删项的一遍。
+        bool cutStable=false;i128 cutCost=0;int cutRemoved=-1;
+        auto refreshCuts=[&](){
+            if(!usePriceCut)return;
+            if(cutStable && cutCost==best.cost && cutRemoved==priceRemoved){++priceCacheHits;return;}
+            bool completed=false;
+            bool changed=pruneByPrice(end,&completed);
+            cutStable=completed && !changed;cutCost=best.cost;cutRemoved=priceRemoved;
+        };
         improve(best);
         // 已知可行解先收紧上界，再用多个价格方向缩核。
         if(usePair)improvePair(ids,min(end,Clock::now()+chrono::milliseconds(25)));
-        if(usePriceCut)pruneByPrice(end);
+        refreshCuts();
         ids.clear();for(int i=0;i<n;++i)if(obj[i].opt.size()>1)ids.push_back(i);
         if(ids.empty()){smallComplete=true;return;}
         // 先前由价格或近似 DP 找到解时，窄区间模搜索也可能继续降低代价。
@@ -2364,7 +2429,7 @@ struct Solver {
         // 这样也保留已有搜索路径，避免候选减少后选组变化反而错过一次改进。
         for(int phase=0;phase<3;++phase){
             if(phase){
-                if(usePriceCut)pruneByPrice(end);
+                refreshCuts();
                 chainPool=Pools{};
                 ids.clear();for(int i=0;i<n;++i)if(obj[i].opt.size()>1)ids.push_back(i);
                 if(ids.empty()){smallComplete=true;break;}
@@ -2661,6 +2726,8 @@ int main(int argc, char** argv) {
                  << " mod_resumes=" << solver.modResumes << " mod_cursor=" << solver.modCursor
                  << " simple_cuts=" << solver.simpleCuts
                  << " pair_checks=" << solver.pairChecks << " pair_hits=" << solver.pairHits << " pair_ms=" << solver.pairMs
+                 << " bounded_nodes=" << solver.boundedNodes << " bounded_cache_hits=" << solver.boundedCacheHits
+                 << " price_cache_hits=" << solver.priceCacheHits
                  << " chain_tried=" << solver.chainTried << " chain_hits=" << solver.chainHits << " chain_ms=" << solver.chainMs
                  << " stream_pairs=" << solver.streamPairs << " stream_complete=" << solver.streamComplete
                  << " small_complete=" << solver.smallComplete << " small_nodes=" << solver.smallNodes

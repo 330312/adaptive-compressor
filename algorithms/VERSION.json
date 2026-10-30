@@ -1,0 +1,8 @@
+{
+  "version": 7,
+  "parent_version": 6,
+  "source": "7.cpp",
+  "compatibility_source": "baseline_hybrid.cpp",
+  "sha256_utf8_lf": "6a8498e4af8e46c23c6f1b42b6c675db342b0d366652f3ebcb6b371d12bd1061",
+  "description": "Multiple core dual bounds and completed-search caching"
+}

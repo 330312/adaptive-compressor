@@ -27,5 +27,7 @@
     "tests/contestant_api.cpp": "fe91cfae9c5f0c0c820603d394d1d15179aee441a8c473307bc3e74b947c07bd",
     "tests/incumbent_exchange.cpp": "2e3cf50534a69c53716dd56a3aa637c173eb0b0c5724d207c3d700e8047410ff",
     "tests/pair_exchange.cpp": "2ee98ac6e3fc808c4ef244e34c06949655c6b924d1c014750eccfb548561ffe5"
-  }
+  },
+  "version": 5,
+  "original_directory": "v649182f"
 }

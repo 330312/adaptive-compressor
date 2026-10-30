@@ -1,0 +1,13 @@
+{
+  "commit": "e4ec3f67d17686021de3c07c716bac0c83f831e1",
+  "compiler": "g++ (Rev5, Built by MSYS2 project) 16.1.0",
+  "source": {
+    "core_sha256": "42f77c138f0ab8bdc80337f404df1e4a425805028d57c8abd34db9a9e5da2ee1",
+    "submission_matches": true
+  },
+  "tests": {
+    "incumbent": "2000 exhaustive safety/core comparisons passed",
+    "fallback": "N=10000 interface: 545.933ms, fallback=44662972, result=40836784\r\n400 exhaustive fallback interface comparisons passed",
+    "pair": "10000 randomized exhaustive comparisons passed\r\n10000 objects / 90000 moves: 14.4791ms, queries=90000"
+  }
+}
