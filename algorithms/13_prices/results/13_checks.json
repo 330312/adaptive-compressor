@@ -1,0 +1,80 @@
+{
+  "source_sha256": "b75a5e2cec7ae1dbd9297c3848ee4b9f6394ee216ec3fa0aa4b879fe189d0b66",
+  "checks": [
+    {
+      "test": "price_refine",
+      "passed": true,
+      "seconds": 0.37925040000118315,
+      "output": "180 shuffled one/two-resource threshold families reach their constructive optimum; expired calls unchanged\n"
+    },
+    {
+      "test": "profit_neighborhood",
+      "passed": true,
+      "seconds": 0.27893309999490157,
+      "output": "200 varying cost repairs and profit groups match exact net gain\n"
+    },
+    {
+      "test": "core_bounds_cache",
+      "passed": true,
+      "seconds": 0.5413881000131369,
+      "output": "800 random local cores match exhaustive complete-tie optima\nCache reuse, invalidation, interrupted-search and completion checks passed\nSingle-direction nodes=28386, multiple-direction nodes=28094; fewer/equal/more=33/767/0\n"
+    },
+    {
+      "test": "residue_bounds",
+      "passed": true,
+      "seconds": 0.579837299999781,
+      "output": "1200 residue safety/full-solver comparisons passed (200 varied congruence families)\n"
+    },
+    {
+      "test": "narrow_residue",
+      "passed": true,
+      "seconds": 0.5317071999888867,
+      "output": "75330 signed interval checks; large-i128 boundary checks passed\n1200 narrow grouped problems match exhaustive complete-tie optima; feasible combinations preserved=27454\n200 varied positive-width families; candidates excluded=1148\n"
+    },
+    {
+      "test": "incumbent_search",
+      "passed": true,
+      "seconds": 0.6153357999864966,
+      "output": "2000 exhaustive safety/core comparisons passed\n"
+    },
+    {
+      "test": "extra_schedule",
+      "passed": true,
+      "seconds": 0.8169676000252366,
+      "output": "12 generated scheduling problems: feasible/non-worsening and bounded time; expired/disabled/proven-optimal calls unchanged\nRaised node budgets preserve interrupted-search cache safety\n"
+    },
+    {
+      "test": "fallback_interface",
+      "passed": true,
+      "seconds": 1.8895588999730535,
+      "output": "N=10000 interface: 1431.94ms, fallback=44662972, result=40824356\n400 exhaustive fallback interface comparisons passed\n"
+    },
+    {
+      "test": "contestant_api",
+      "passed": true,
+      "seconds": 0.2665747000137344,
+      "output": "150 API calls match exhaustive optimum and resource totals\n"
+    },
+    {
+      "test": "pair_exchange",
+      "passed": true,
+      "seconds": 1.4938207999803126,
+      "output": "10000 randomized exhaustive comparisons passed\n300 repeated-pair exhaustive comparisons and expired-budget checks passed\n10000 objects / 90000 moves: 24.451ms, queries=90000\n"
+    },
+    {
+      "test": "incumbent_exchange",
+      "passed": true,
+      "seconds": 0.3491954999626614,
+      "output": "300 independent random neighborhoods: feasible and non-worsening; improved 145\n200 varying multi-object exchanges: improved 200/200\n"
+    },
+    {
+      "test": "objective_contract",
+      "passed": true,
+      "seconds": 0.343189200037159,
+      "output": "200 temporarily costly cross-resource exchanges, 300 repair preservation checks and 400 full-solver exact comparisons passed\n"
+    }
+  ],
+  "published_version": 13,
+  "published_algorithm_sha256": "692109d039d63921bc8a5dc94a526f1658d1d8408e63c8f0742aa5e59ffb170a",
+  "rename_note": "Measured under local candidate name 12; published as requested version 13. Solver differs only in the version comment; executable bytes are unchanged."
+}

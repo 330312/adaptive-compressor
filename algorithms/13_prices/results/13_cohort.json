@@ -1,0 +1,528 @@
+{
+  "runs": 3,
+  "timeout_seconds": 2,
+  "metric": "fraction of available improvement over fallback to the supplied target; not official score",
+  "build": {
+    "v9": {
+      "source_sha256": "1ec52a39fc4208c3d417972ddd51768f2f6a0ee39778548f218c5780a3ea4cd8",
+      "binary_sha256": "89fe3ac10a479bcbde51d5b0057c0587900dcc064de8430300956d7ef339eff1"
+    },
+    "v11": {
+      "source_sha256": "0d68785b504a113ccdbe7b1b55930cceea1f3ebc4fb2578dffa30cb0e172b93f",
+      "binary_sha256": "ee74f22e769f8c12d686df7ac811ac6c3fca0decfa55a8adf2341e9b3e5473de"
+    },
+    "v13": {
+      "source_sha256": "b75a5e2cec7ae1dbd9297c3848ee4b9f6394ee216ec3fa0aa4b879fe189d0b66",
+      "binary_sha256": "e2a6caafe96762c065f8abbeeb07e64e12c9a70aee73167cb53b2866235e2cfe"
+    }
+  },
+  "cases": [
+    {
+      "case": "cohort_C1000_k19",
+      "n": 19000,
+      "input_sha256": "152a7cc28ac34a34c22702118ee4f477e6b391fb27b6e1b5b7098cac03ad0396",
+      "fallback_J": "190000000",
+      "target_J": "189000000",
+      "executions": [
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.478833700006362,
+          "J": "189867000",
+          "target_reached": false,
+          "gain_fraction": 0.133
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.11383829999249429,
+          "J": "189000000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.11240609997184947,
+          "J": "189000000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4933918999740854,
+          "J": "189857000",
+          "target_reached": false,
+          "gain_fraction": 0.143
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4769743999931961,
+          "J": "189859000",
+          "target_reached": false,
+          "gain_fraction": 0.141
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.09924240002874285,
+          "J": "189000000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "case": "cohort_C100_k19",
+      "n": 1900,
+      "input_sha256": "68eb239dcb691d7f3b27689409c58cbde4a8a107725d9551fe290c96476bd63c",
+      "fallback_J": "19000000",
+      "target_J": "18900000",
+      "executions": [
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.034644900006242096,
+          "J": "18900000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.5201856000348926,
+          "J": "18912000",
+          "target_reached": false,
+          "gain_fraction": 0.88
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.6051007999922149,
+          "J": "18912000",
+          "target_reached": false,
+          "gain_fraction": 0.88
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.05225320003228262,
+          "J": "18900000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.03467079997062683,
+          "J": "18900000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.3113780000130646,
+          "J": "18912000",
+          "target_reached": false,
+          "gain_fraction": 0.88
+        }
+      ]
+    },
+    {
+      "case": "cohort_C100_k49",
+      "n": 4900,
+      "input_sha256": "d059e4a535d88d3d8d79b42143fb777446c8f006c8d7b42f16cc7a9fa0e7df29",
+      "fallback_J": "49000000",
+      "target_J": "48480000",
+      "executions": [
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.2342886999831535,
+          "J": "48480000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.04215599998133257,
+          "J": "48480000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.044137599994428456,
+          "J": "48480000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.211647999996785,
+          "J": "48480000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.3580063999979757,
+          "J": "48480000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.039919500006362796,
+          "J": "48480000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "case": "cohort_C2000_k19",
+      "n": 38000,
+      "input_sha256": "cd716f0a085e926ddbe7f27a82ea3259abd70b6c613395ebfa34b574280d4557",
+      "fallback_J": "380000000",
+      "target_J": "378000000",
+      "executions": [
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.2492018000339158,
+          "J": "378000000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4946160999825224,
+          "J": "379877000",
+          "target_reached": false,
+          "gain_fraction": 0.0615
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.5283891999861225,
+          "J": "379883000",
+          "target_reached": false,
+          "gain_fraction": 0.0585
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.22403109999140725,
+          "J": "378000000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.2635287999873981,
+          "J": "378000000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4844788000336848,
+          "J": "379880000",
+          "target_reached": false,
+          "gain_fraction": 0.06
+        }
+      ]
+    },
+    {
+      "case": "cohort_C300_k19",
+      "n": 5700,
+      "input_sha256": "ab2bb331a94a235350958fc7f6a474ae3fec3cf3802eae7571f37c9ee51f213b",
+      "fallback_J": "57000000",
+      "target_J": "56700000",
+      "executions": [
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.4626885000034235,
+          "J": "56872000",
+          "target_reached": false,
+          "gain_fraction": 0.4266666666666667
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.05245509999804199,
+          "J": "56700000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.043121499998960644,
+          "J": "56700000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4595439999829978,
+          "J": "56872000",
+          "target_reached": false,
+          "gain_fraction": 0.4266666666666667
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4533506000298075,
+          "J": "56872000",
+          "target_reached": false,
+          "gain_fraction": 0.4266666666666667
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.04852689994731918,
+          "J": "56700000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "case": "cohort_C5000_k19",
+      "n": 95000,
+      "input_sha256": "78e93283bb8b1e3bb056f56b28c9732637e74dfbb8cb152c0733322d8fdc70cd",
+      "fallback_J": "950000000",
+      "target_J": "945000000",
+      "executions": [
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.49748270004056394,
+          "J": "945000000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.530165100004524,
+          "J": "949928000",
+          "target_reached": false,
+          "gain_fraction": 0.0144
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.5694713999982923,
+          "J": "949934000",
+          "target_reached": false,
+          "gain_fraction": 0.0132
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.5052169999689795,
+          "J": "945000000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.5480745999957435,
+          "J": "945000000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.619235899997875,
+          "J": "949929000",
+          "target_reached": false,
+          "gain_fraction": 0.0142
+        }
+      ]
+    },
+    {
+      "case": "cohort_C500_k19",
+      "n": 9500,
+      "input_sha256": "f34aab07b4e06d25154a5f6103300185320d76375adcdd82e5780befe41bcd39",
+      "fallback_J": "95000000",
+      "target_J": "94500000",
+      "executions": [
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.459983500011731,
+          "J": "94867000",
+          "target_reached": false,
+          "gain_fraction": 0.266
+        },
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.06724070000927895,
+          "J": "94500000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.06564619997516274,
+          "J": "94500000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4642799000139348,
+          "J": "94862000",
+          "target_reached": false,
+          "gain_fraction": 0.276
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4629678999772295,
+          "J": "94860000",
+          "target_reached": false,
+          "gain_fraction": 0.28
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.05789260001620278,
+          "J": "94500000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "case": "cohort_C50_k29",
+      "n": 1450,
+      "input_sha256": "d44aca93cd9d6b802f35ac1c215e9761b05f79b4b9e471c81a2f4d172b4345d2",
+      "fallback_J": "14500000",
+      "target_J": "14280000",
+      "executions": [
+        {
+          "variant": "v13",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 0.03288770001381636,
+          "J": "14280000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v11",
+          "repetition": 0,
+          "valid": true,
+          "seconds": 1.423113500000909,
+          "J": "14315200",
+          "target_reached": false,
+          "gain_fraction": 0.84
+        },
+        {
+          "variant": "v11",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 1.4660429999930784,
+          "J": "14315200",
+          "target_reached": false,
+          "gain_fraction": 0.84
+        },
+        {
+          "variant": "v13",
+          "repetition": 1,
+          "valid": true,
+          "seconds": 0.0289220999693498,
+          "J": "14280000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v13",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 0.03089880000334233,
+          "J": "14280000",
+          "target_reached": true,
+          "gain_fraction": 1.0
+        },
+        {
+          "variant": "v11",
+          "repetition": 2,
+          "valid": true,
+          "seconds": 1.4591083999839611,
+          "J": "14315200",
+          "target_reached": false,
+          "gain_fraction": 0.84
+        }
+      ]
+    }
+  ],
+  "published_version": 13,
+  "published_algorithm_sha256": "692109d039d63921bc8a5dc94a526f1658d1d8408e63c8f0742aa5e59ffb170a",
+  "rename_note": "Measured under local candidate name 12; published as requested version 13. Solver differs only in the version comment; executable bytes are unchanged."
+}

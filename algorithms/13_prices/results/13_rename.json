@@ -1,0 +1,5 @@
+{
+  "tested_solver_sha256": "b75a5e2cec7ae1dbd9297c3848ee4b9f6394ee216ec3fa0aa4b879fe189d0b66",
+  "published_solver_sha256": "692109d039d63921bc8a5dc94a526f1658d1d8408e63c8f0742aa5e59ffb170a",
+  "only_solver_change": "version comment 12 -> 13; executable bytes unchanged"
+}

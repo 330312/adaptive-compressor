@@ -1,0 +1,24 @@
+{
+  "source_sha256": "692109d039d63921bc8a5dc94a526f1658d1d8408e63c8f0742aa5e59ffb170a",
+  "binary_sha256": "9f992c7b906178865d66a799c7eff838d662a7fdc3761fb63e0df04e8e3d525f",
+  "checks": [
+    {
+      "case": "cohort_C5000_k19",
+      "J": "945000000",
+      "seconds": 0.6961074999999255,
+      "passed": true
+    },
+    {
+      "case": "cohort_C100_k49",
+      "J": "48480000",
+      "seconds": 0.179394599981606,
+      "passed": true
+    },
+    {
+      "case": "independent_96",
+      "J": "2467843",
+      "seconds": 0.34627629996975884,
+      "passed": true
+    }
+  ]
+}

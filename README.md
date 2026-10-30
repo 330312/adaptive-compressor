@@ -10,12 +10,10 @@ algorithms/                  算法、说明与测试结果
     1_test.md
     results/
   …
-  10_profit/                 合并实验版
-    10.cpp
-    10_report.md
-    10_test.md
-    10_merge.md
-    10_experiments.md
+  13_prices/                 当前价格阈值搜索版
+    13.cpp
+    13_report.md
+    13_test.md
     tests/                   独立验证与评测工具
     results/
 contestant_v1_2_r1/           原发布包；仅同步源码路径与提交单文件
@@ -69,25 +67,26 @@ README.md
 | [10_profit](algorithms/10_profit/) | 成本修复、净收益选组与目标搜索合并实验 |
 | [11_objective](algorithms/11_objective/) | 以第 9 版为基线迁入成本导向，保留第 9 版精修调度；独立对照见该版记录 |
 | [12_hybrid](algorithms/12_hybrid/) | 资源下界与混合搜索、重复结构批量交换；data 全量测试及复现见该版记录 |
+| [13_prices](algorithms/13_prices/) | 指数括界与坐标二分资源价格，批量生成全局候选，补足大规模协同收益 |
 
-当前入口为 [11_objective/11.cpp](algorithms/11_objective/11.cpp)，接口和提交单文件生成工具直接引用它，不保留兼容副本。该版以第 9 版为基线，通过两种修复结果竞争、净收益选组和多对象改进优化最终总代价。[算法说明](algorithms/11_objective/11_report.md)记录开发取舍，[测试记录](algorithms/11_objective/11_test.md)记录独立验证与三版本同期对照。
+当前入口为 [13_prices/13.cpp](algorithms/13_prices/13.cpp)，接口和提交单文件生成工具直接引用它，不保留兼容副本。该版在第 11 版上增加资源价格阈值搜索，解决大量协同收益仅靠局部核心覆盖不足的问题。[算法说明](algorithms/13_prices/13_report.md)记录改动，[测试记录](algorithms/13_prices/13_test.md)记录 cohort 和独立验收结果。
 
 第 10 版原测试记录仅覆盖独立正确性检查，不声称普遍提分；与第 9、11 版的同期性能对照另见第 11 版记录。第 1～9 版保留原始算法源码、主要说明与测试结果，过期单文件及辅助资料可从对应测试记录列出的 Git 提交恢复。历史分数只属于当时版本。
 
-第 11 版是从第 9 版出发的独立实验，关注最终总代价：原修复与成本修复按完成后的目标竞争、净收益选组和允许中间增价的多对象改进。开发对照后保留原 DP 前缀压缩和起点池。独立新种子验收按每例三轮中位数对比第 9 版为 10 改善、7 相同、0 退步；逐轮仍有波动。按用户要求已将它设为待官方评测的当前提交入口。同期性能对照及适用限制见 [第 11 版测试记录](algorithms/11_objective/11_test.md)。
+第 11 版是从第 9 版出发的独立实验，关注最终总代价：原修复与成本修复按完成后的目标竞争、净收益选组和允许中间增价的多对象改进。开发对照后保留原 DP 前缀压缩和起点池。独立新种子验收按每例三轮中位数对比第 9 版为 10 改善、7 相同、0 退步；逐轮仍有波动。该版已归档，当前提交入口见第 13 版。同期性能对照及适用限制见 [第 11 版测试记录](algorithms/11_objective/11_test.md)。
 
 ## 编译与验证
 
 需要支持 128 位整数的 GNU C++17。在仓库根目录运行：
 
 ```powershell
-New-Item -ItemType Directory -Force algorithms/11_objective/local
+New-Item -ItemType Directory -Force algorithms/13_prices/local
 
-g++ -std=c++17 -O2 algorithms/11_objective/11.cpp -o algorithms/11_objective/local/solver.exe
+g++ -std=c++17 -O2 algorithms/13_prices/13.cpp -o algorithms/13_prices/local/solver.exe
 python contestant_v1_2_r1/tools/make_submission.py
-g++ -std=c++17 -O2 contestant_v1_2_r1/submission.cpp -o algorithms/11_objective/local/submission.exe
+g++ -std=c++17 -O2 contestant_v1_2_r1/submission.cpp -o algorithms/13_prices/local/submission.exe
 
-python algorithms/11_objective/tests/harness.py --checks
+python algorithms/13_prices/tests/harness.py --checks
 node generators/check.mjs data/sample/sample_1.in data/sample/sample_1.out
 ```
 

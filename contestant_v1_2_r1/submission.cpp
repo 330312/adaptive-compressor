@@ -1,5 +1,5 @@
 // 自动生成：请修改算法或接口源码后运行 tools/make_submission.py。
-// hybrid SHA256 (UTF-8, LF): 0d68785b504a113ccdbe7b1b55930cceea1f3ebc4fb2578dffa30cb0e172b93f
+// hybrid SHA256 (UTF-8, LF): 692109d039d63921bc8a5dc94a526f1658d1d8408e63c8f0742aa5e59ffb170a
 
 // ---- include/strategy.hpp ----
 #include <cstdint>
@@ -106,7 +106,7 @@ struct FastInput {
 // --stats 输出搜索统计；--beam-ms 400 设置近似 DP 软预算，0 表示关闭。
 // 默认每例从读入前计时，1800ms 停止搜索，给输出等留余量；--search-ms 0 取消时限。
 // --no-pair / --no-simple-cuts / --no-schedule 可做消融；--low-hash 为可选实验。
-// 第 11 版：第 9 版基线上比较两种修复路径，按净收益选组并允许中途增价。
+// 第 13 版：在第 11 版上增加指数括界与坐标二分价格搜索，生成批量全局候选。
 // fallback 是可行上界，只有完整可行且按真实目标更优的组合才能更新答案。
 struct Option {
     ll id;
@@ -313,6 +313,58 @@ struct Solver {
             }
         }
         return evaluate(x);
+    }
+
+    // 对坐标价格做指数括界和二分，跨过固定步长难以到达的离散切换点。
+    // 价格只生成全局候选与启发式方向，所有答案仍由整数可行性和完整目标决定。
+    void refinePrices(Clock::time_point end) {
+        if(prices.empty() || Clock::now()>=end)return;
+        int calls=0,limit=max(24,min(96,(int)(12000000/max((size_t)1,prices.size()))));
+        ld ls=guideS,lt=guideT,top=-numeric_limits<ld>::infinity();
+        for(auto [bound,s,t]:priceGuides)top=max(top,bound);
+        auto probe=[&](ld ps,ld pt,Solution& a){
+            if(calls>=limit || Clock::now()>=end)return false;
+            ++calls;++priceRounds;a=choose(0,ps,pt);save(a);
+            ld bound=(ld)(a.cost-costBase)/costScale
+                +ps*(ld)(a.s-capacity)/spaceScale+pt*(ld)(a.t-budget)/timeScale;
+            if(isfinite(bound)){
+                if(bound>top){top=bound;guideS=ps;guideT=pt;}
+                bool duplicate=false;
+                for(auto [v,s,t]:priceGuides)if(s==ps && t==pt)duplicate=true;
+                if(!duplicate){
+                    priceGuides.emplace_back(bound,ps,pt);
+                    sort(priceGuides.begin(),priceGuides.end(),greater<tuple<ld,ld,ld>>());
+                    if(priceGuides.size()>4)priceGuides.resize(4);
+                }
+            }
+            return true;
+        };
+        for(int pass=0;pass<3;++pass){
+            for(int axis=0;axis<2;++axis){
+                auto value=[&](const Solution& a){return axis==0?a.s:a.t;};
+                i128 cap=axis==0?capacity:budget;
+                ld old=axis==0?ls:lt;
+                auto at=[&](ld x,Solution& a){return probe(axis==0?x:ls,axis==1?x:lt,a);};
+                Solution a;
+                if(!at(0,a))return;
+                if(value(a)<=cap){(axis==0?ls:lt)=0;continue;}
+                ld low=0,high=max(1.0L,old);bool bracket=false;
+                for(int step=0;step<48;++step){
+                    if(!at(high,a))return;
+                    if(value(a)<=cap){bracket=true;break;}
+                    low=high;high*=2;
+                    if(!isfinite(high))break;
+                }
+                if(!bracket)continue;
+                for(int step=0;step<16;++step){
+                    ld mid=low+(high-low)/2;
+                    if(mid==low || mid==high)break;
+                    if(!at(mid,a))return;
+                    if(value(a)<=cap)high=mid;else low=mid;
+                }
+                (axis==0?ls:lt)=high;
+            }
+        }
     }
 
     // 原地修复一个可能超限的组合，最多按对象顺序扫描四遍。
@@ -2752,6 +2804,7 @@ struct Solver {
         if(searchLimit>0)
             beamLimit=min(beamLimit,(int)max(0LL,chrono::duration_cast<chrono::milliseconds>(end-Clock::now()).count()/2));
         solveBase(normalStream); beamLimit=oldLimit;
+        if(smallComplete)return found;
         if(Clock::now()>=end)return found;
         Solution cur=found?best:(!near.empty()?near[0]:a);
         const size_t trialLimit=size_t(1)<<28;
@@ -2872,6 +2925,15 @@ struct Solver {
             dt = max((ld)-1, min((ld)1, dt));
             ls = max((ld)0, ls + step * ds);
             lt = max((ld)0, lt + step * dt);
+        }
+
+        // 先跨越价格阈值，批量生成完整组合，再交给原有修复与局部精修。
+        i128 beforeRefine=found?best.cost:0;
+        refinePrices(min(priceEnd,Clock::now()+chrono::milliseconds(120)));
+        if(found && best.cost<beforeRefine && usePriceCut){
+            pruneByPrice(priceEnd);
+            bool fixed=true;for(const auto& item:obj)if(item.opt.size()>1){fixed=false;break;}
+            if(fixed){smallComplete=true;best=evaluate(best.x);return true;}
         }
 
         // 修复时不再修改 near，避免遍历容器时发生失效。
