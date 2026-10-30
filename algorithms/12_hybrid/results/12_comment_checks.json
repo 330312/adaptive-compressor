@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-30",
+  "compiler": "GCC 16.1.0",
+  "flags": "-std=c++17 -O2 -Wall -Wextra",
+  "source_sha256": "e33cda80403f694d5a4d1800868c75a918d1c2a31a97ca9b5a602f40741aca41",
+  "original_sha256": "4ab8d4ffaa9fd938e993957871617ef14cc9185f0fbf763c2da59491c6d497e7",
+  "preprocessed_identical": true,
+  "preprocessed_sha256": "68246790dd2e25a64fb99e2a62a6ce0ccc82d90eee35bb0eb08b0c4199444e55",
+  "checks": [
+    {
+      "name": "official_sample",
+      "result": {
+        "accepted": true,
+        "cases": [
+          {
+            "case": 1,
+            "valid": true,
+            "J": "180051400",
+            "totalStoredBytes": 1100,
+            "totalCompressTimeNs": 300,
+            "totalRestoreTimeNs": 70
+          }
+        ]
+      }
+    },
+    {
+      "name": "legacy_sample",
+      "result": {
+        "valid": true,
+        "cases": [
+          {
+            "case": 1,
+            "n": 2,
+            "options": 5,
+            "stages": 4,
+            "latencyRejectedOptions": 0,
+            "cost": "180051400",
+            "capacitySlack": "0",
+            "timeSlack": "700"
+          }
+        ]
+      }
+    }
+  ]
+}

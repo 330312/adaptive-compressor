@@ -68,6 +68,7 @@ README.md
 | [9_heap](algorithms/9_heap/) | 远端新增的按代价效率堆修复分支，尚未评测 |
 | [10_profit](algorithms/10_profit/) | 成本修复、净收益选组与目标搜索合并实验 |
 | [11_objective](algorithms/11_objective/) | 以第 9 版为基线迁入成本导向，保留第 9 版精修调度；独立对照见该版记录 |
+| [12_hybrid](algorithms/12_hybrid/) | 资源下界与混合搜索、重复结构批量交换；data 全量测试及复现见该版记录 |
 
 当前入口为 [11_objective/11.cpp](algorithms/11_objective/11.cpp)，接口和提交单文件生成工具直接引用它，不保留兼容副本。该版以第 9 版为基线，通过两种修复结果竞争、净收益选组和多对象改进优化最终总代价。[算法说明](algorithms/11_objective/11_report.md)记录开发取舍，[测试记录](algorithms/11_objective/11_test.md)记录独立验证与三版本同期对照。
 

@@ -40,13 +40,22 @@ struct FastInput {
 #endif
 
 // 资源下界剪枝 + 折半 / 模筛选搜索 + 价格差值指导的大范围重选。
-// 编译：g++ -std=c++17 -O2 baseline_hybrid.cpp -o baseline_hybrid.exe
+// 仓库根目录编译：g++ -std=c++17 -O2 algorithms/12_hybrid/12.cpp -o algorithms/12_hybrid/local/solver.exe
+// 正式输入的对象行带 FallbackOptionId，运行时须加 --fallback-input；默认兼容旧格式。
 // --stats 输出搜索统计；--beam-ms 400 设置近似 DP 软预算，0 表示关闭。
 // 默认每例从读入前计时，1800ms 停止搜索，给输出等留余量；--search-ms 0 取消时限。
 // --no-pair / --no-simple-cuts / --no-schedule 可做消融；--low-hash 为可选实验。
-// 不依赖生成器的算法排序，也不保证所有紧预算实例都能找到可行解。
+// 旧格式没有已知可行起点，限时搜索可能失败；正式格式用 seedInitial 登记保底解。
+//
+// 阅读路线：main -> read/prepare -> solve -> solveBase（起点）/polish（可行解优化）。
+// solve 中先安全删项，再按组合数选择搜索；正式输入的 fallback 也要经历后续优化。
+// exactSmall/exactCore 完整求解固定组外的子问题；beam、模筛选、采样和局部选组是启发式。
+// streamCore 只寻找可行搭配，不能用其首次命中来证明目标最优。
+// 以下 n 表示对象数、M 表示候选总数；group/ids 元素均为 obj 的下标，不是真实 ObjectId。
 struct Option {
     ll id;
+    // s：最终存储字节数；t/d：所有阶段压缩/恢复纳秒之和。
+    // cost = Wr*Priority*AccessFrequency*d + Wc*t + Ws*s；阶段原始明细不参与后续搜索。
     i128 s = 0, t = 0, d = 0, cost = 0;
     // 这里只控制启发式排序，用 double 减小候选体积并加快反复扫描。
     // 实际资源、代价及最终决胜仍使用 i128。
@@ -66,6 +75,8 @@ struct Solution {
 struct Solver {
     using Clock = chrono::steady_clock;
     Clock::time_point begin=Clock::now(),deadline=Clock::time_point::max();
+    // 只有全量精确子问题完整结束，或安全删项后已无剩余选择，才设置此标记。
+    // 局部核心完整、找到 fallback、若干轮未改善都不意味着全局目标已最优。
     bool smallComplete = false;
     long long smallNodes = 0;
     int coreTried = 0, coreHits = 0;
@@ -98,6 +109,8 @@ struct Solver {
     ld spaceScale, timeScale;
     vector<Object> obj;
     vector<Option> initial; // 可选的逐对象保底候选；为空时兼容不带 fallback 的输入。
+    // initial 保存候选值而非下标：simplify/resourceBounds/residueBounds 会移动 opt 元素。
+    // 保存起点后只有价格剪枝会永久压缩候选；它负责重映射 best、清空 near 并重建 prices。
     // 价格扫描只读三个浮点数，连续存放，避免每轮跨过整块宽整数候选。
     struct Price { double value,space,time; };
     vector<Price> prices;
@@ -314,6 +327,7 @@ struct Solver {
     struct Node { int prev, choice; }; // 只记录保留状态的父节点，避免复制千个选择
     struct State {
         i128 s = 0, t = 0, d = 0, cost = 0;
+        // path 指向持久父链；rank 是按真实 OptionId 排列的前缀序号；choice 是本层选项下标。
         int path = -1, rank = 0, choice = 0;
         bool base = false; // 当前完整选择对应的前缀，可行或不可行都保留
         ld v = 0; // 用当前选择补齐剩余对象时，整个组合的超限程度
@@ -334,6 +348,7 @@ struct Solver {
         if (!k) return false;
         bool keepBase = feasible(start);
         ld oldV = violation(start.s, start.t);
+        // 从完整解扣除旧组内占用：c/b 是这组对象可使用的总预算，非“替换差值预算”。
         i128 c = capacity - start.s, b = budget - start.t, oldCost = 0;
         for (int i : group) {
             const auto& o = obj[i].opt[start.x[i]];
@@ -359,6 +374,8 @@ struct Solver {
         if (keepBase && (minS[0] > c || minT[0] > b)) return false;
 
         width = max(32, min(4096, width));
+        // 保留约 grid² 个资源格代表、三类极端各 extra 个，以及当前解前缀。
+        // 格内只留一个代表会丢失潜在最优路径；分桶改变保留范围，不舍入真实资源值。
         int extra = min(16, max(1, width / 16));
         int grid = max(1, (int)sqrt(width - 1 - 3 * extra));
         vector<Node> path;
@@ -488,8 +505,10 @@ struct Solver {
 
     struct Candidate {
         ld score = 0;
+        // pool 中 id 是对象下标、choice 是候选下标；只用于建议选组，不是必须执行的替换。
         int id = -1, choice = 0;
     };
+    // 0：降价/修复目标；1：释放空间的配合者；2：释放时间的配合者；3：价格近似平手对象。
     using Pools = array<vector<Candidate>, 4>;
 
     // 每个阶段评分一次。对象不是仅按“能省多少”排名，还要计入实际超限、
@@ -621,6 +640,8 @@ struct Solver {
                     return true;
                 };
                 plannedAdd(target);
+                // 先模拟一个降价目标，再找减少整体超限的配合者；这里只规划入组名单。
+                // 若整组提示方案最终不省钱或仍超预算，撤销本次新增名单，真实 a 始终不变。
                 while((predictedS>capacity || predictedT>budget) && (int)group.size()<rankedLimit){
                     if(Clock::now()>=planEnd)break;
                     Candidate pick;ld top=0;
@@ -768,6 +789,8 @@ struct Solver {
                 Option o;
                 int stages, previous = -1;
                 input >> o.id >> stages;
+                // K=0 不进入阶段循环，因此保持原大小、零压缩时间和零恢复时间。
+                // K>0 时逐阶段推进 o.s，AB 与 BA 使用各自输入测量值，不推算组合压缩比。
                 o.s = original;
                 bool legal = stages >= 0 && stages <= 2;
                 for (int k = 0; k < stages; ++k) {
@@ -779,6 +802,7 @@ struct Solver {
                     o.s = output; o.t += t; o.d += d;
                 }
                 if (!legal || o.d > latency) continue;
+                // 恢复上限在读入时逐对象过滤；此后 feasible 只需检查两项全局预算。
                 // 单个候选就超过全局预算，一定不可能出现在可行解里。
                 // 同时自然处理容量或时间预算为零的情况。
                 if (o.s > capacity || o.t > budget) continue;
@@ -816,6 +840,7 @@ struct Solver {
             costBase+=lo;
         }
         costScale = max((ld)1, costScale);
+        // 全部候选代价相同时仍用尺度 1；归一化缓存不参与最终 cost 的精确累计。
         for (auto& item : obj) {
             i128 lo = item.opt[0].cost;
             for (const auto& o : item.opt) lo = min(lo, o.cost);
@@ -1007,6 +1032,8 @@ struct Solver {
                 opt.erase(remove_if(opt.begin(),opt.end(),[&](const Option& o){
                     for(int h=0;h<q;++h){
                         auto [a,b]=cuts[h];
+                        // 固定本候选后的最小可能加权资源：其他组的最小值之和 + 本候选值。
+                        // 各方向的最小值可来自不同方案；它们是必要条件，不能直接拼成可行解。
                         if(sum[h]-low[h][i]+a*o.s+b*o.t>limit[h])return true;
                     }
                     return false;
@@ -1075,6 +1102,9 @@ struct Solver {
                     sumBase+=base[i];sumHi+=hi[i];
                 }
                 i128 low=lower-sumBase,high=upper-sumBase;
+                // 任意选值都可写为 base_i + g*q_i + r_i，0<=r_i<=hi_i。
+                // 所以总增量在扣除余数包络 [0,sumHi] 后，必须容纳一个 g 的整数倍。
+                // hi 只是余数上界，可能包含不可达余数；包络放宽会少删项，不会误排合法值。
                 if(!containsResourceMultiple(low-sumHi,high,g))return false;
                 // 固定 r 后，R∈[r,r+sumHi-hi[i]]，X-B-R 必须包含 g 的整数倍。
                 // 该判定同时处理环形跨界和精确总量包络内部的余数空洞。
@@ -1145,6 +1175,7 @@ struct Solver {
     // 编码用混合进制，长度由候选组合数决定，不限制对象数或每项占几位。
     static constexpr size_t coreLimit = 1100000;
     static constexpr size_t streamLimit = size_t(1)<<25; // 每半至多约 3355 万组合，只流式访问。
+    // 每个半边组合数受 coreLimit 限制，混合进制 code 可放入 uint32_t；不编码对象真实 ID。
     struct Half { i128 s, t, cost, d; uint32_t code; };
 
     // 按传入 group 的顺序切分，并找两半枚举量最均衡的位置。
@@ -1248,6 +1279,8 @@ struct Solver {
         for(int i=0;i<(int)left.size();++i){
             if((i&4095)==0 && Clock::now()>=end){stopped=true;break;}
             const auto& a=left[i];
+            // 对固定左半，所需右半范围为 t<=b-a.t 且 s<=c-a.s。
+            // 时间扫描负责第一项，空间离散坐标上的树状数组前缀查询负责第二项。
             while(next<right.size() && right[next].t<=b-a.t){
                 int pos=lower_bound(coord.begin(),coord.end(),right[next].s)-coord.begin()+1;
                 for(;pos<(int)bit.size();pos+=pos&-pos)
@@ -1306,6 +1339,8 @@ struct Solver {
         for(int i:group){const auto&o=obj[i].opt[start.x[i]];c+=o.s;b+=o.t;}
         if(c<0 || b<0)return false;
         i128 ws=capacity-lowerSpace,wt=budget-lowerTime;
+        // 全局总量已有下界，组外固定后组内也位于 [c-ws,c] 或 [b-wt,b]。
+        // 这里用全局包络，可能比该固定子问题真实可达范围宽，仍是安全的搜索范围。
         if(c/(ws+1)<8 && b/(wt+1)<8)return false;
         // 分别评估空间或时间轴：减去各组最小值，再除以所有组内差值的 gcd。
         // 返回 {整数上界, 区间宽度, gcd, 总跨度/gcd}，用于选择更值得分桶的坐标轴。
@@ -1340,6 +1375,8 @@ struct Solver {
         ld density=(ld)combinations*(ld)(width+1)/max(1.0L,(ld)axis[3]);
         if(density<1 && !useLowHash)return false;
         ll unit=(ll)(width+1);
+        // unit 是目标闭区间内整数的个数，令总 x 的可行区间至多跨两个商桶。
+        // 按商取模把四表笛卡尔积拆成小批次；后续 carry 处理段内余数相加的进位。
         // 先减去每组共有的资源，再除以全部差值的 gcd，避免单位换算使余数集中。
         // 只改变搜索坐标，候选的真实资源和最终验算不变。
         vector<ll> origin(n);
@@ -1519,6 +1556,7 @@ struct Solver {
                     });
                 }else if(unit==1){
                     // 确定的资源总量：哈希查精确互补值，同值只保留另一项资源最小者。
+                    // 表中未按 cost 保留最优右半，这一步保障搭配可行性，不是目标最优查询。
                     size_t size=1;while(size<rightPairs.size()*2)size*=2;
                     vector<int> slots(size,-1);
                     for(int j=0;j<(int)rightPairs.size();++j){
@@ -1536,6 +1574,8 @@ struct Solver {
                     });
                 }else{
                     // 窄区间：右表按 x 排序，前缀最小 y 同时处理两个预算。
+                    // 查询只显式检查 x 上限；任意实际可行组合都会满足已证明的全局下界。
+                    // 前缀保留最小 y 而非最小 cost，继续扫描虽可改善答案，仍不能证明目标最优。
                     if(end!=Clock::time_point::max() && chrono::duration_cast<chrono::milliseconds>(end-Clock::now()).count()
                         < 10+(ll)rightPairs.size()/5000)return hit;
                     // 按分桶轴 x 升序建前缀最小 y，随后同时满足 x 上限与另一资源预算。
@@ -1778,6 +1818,8 @@ struct Solver {
                 Item l=ls.pop();++streamPairs;
                 uint64_t sl=(uint64_t)part[0][l.x].s+part[1][l.y].s;
                 if(sl>cap)continue;
+                // 左流 t 递减，因此可接纳的右时间上限递增；历史右状态可一直留在 minSpace。
+                // 一个最小空间代表即可回答“有没有解”，但无法比较所有可行组合的 cost。
                 while(!rs.empty() && (uint64_t)rs.top().t<=time-l.t){
                     Item r=rs.pop();++streamPairs;
                     uint64_t sr=(uint64_t)part[2][r.x].s+part[3][r.y].s;
@@ -1977,6 +2019,9 @@ struct Solver {
             low+=v.low;
         }
         i128 lower=low-a*c-t*b,gap=d*(best.cost-sumC)-lower;
+        // 对任意可行组合，d*(cost-sumC) >= lower + Σ(q_i-minQ_i)。
+        // 若固定某候选的单项 regret 已大于 gap，则整份 cost 必定超过当前上界。
+        // 相等时仍可能改善空间/时间等决胜项，故只删严格超过 gap 的候选。
         if(gap<0)return done(false);
         vector<unsigned short> keep(n);size_t pos=0;int removed=0,fixed=0;
         for(int i=0;i<n;++i){
@@ -2098,6 +2143,8 @@ struct Solver {
             if(cur.s+ss[p]>capacity || cur.t+tt[p]>budget || cur.cost+cc[p]>best.cost)return;
             for(const auto& d:directions){
                 i128 lower=D*cur.cost+d.a*cur.s+d.h*cur.t+d.suffix[p]-d.a*capacity-d.h*budget;
+                // cur 只含组外及已选前缀，suffix 是剩余对象的最小加权值之和。
+                // 以全局预算扣除非负资源价格，得到任何可行补全的整数代价下界。
                 if(lower>D*best.cost)return;
             }
             if(p==k){save(cur);return;}
@@ -2401,16 +2448,24 @@ struct Solver {
 
     // 将相同整数资源/目标变化聚合为计数；只配对对象集合不相交的类型。
     // 选型和时间限制属于启发式，最终候选仍从真实对象重建并验算。
+    // 适用结构：大量对象存在相同替换增量，一类降价但占资源，另一类提供资源。
+    // 如 A=(+3,-2,-10,0)，B=(-2,+1,+4,0)，资源无余量时单次 A+B 仍超空间，
+    // 但 2A+3B 的增量为 (0,-1,-8,0)，可整体降价；两个预算必须同时参与数量约束。
+    // 抽样选至多 16 种类型，再全量收集其成员；缺席类型和有成员重叠的类型对都会跳过。
+    // 因此只在选定的互斥类型对内求数量，不能用本阶段未改善声称不存在批量改进。
     bool bulkExchange(Clock::time_point end) {
         end=min(end,deadline);
         if(!useBulkExchange || !found || end-Clock::now()<chrono::milliseconds(15))return false;
         auto start=Clock::now(),searchEnd=end-chrono::milliseconds(10);++bulkCalls;
         auto finish=[&](bool hit){bulkMs+=chrono::duration<double,milli>(Clock::now()-start).count();return hit;};
         using Key=array<i128,4>;
+        // 类型键固定为 (Δ空间,Δ压缩时间,Δ代价,Δ恢复时间)，均相对于本次进入时的 best。
+        // 最后才一次性更新 best，保证统计频次、类型成员和数量公式使用同一基准。
         auto delta=[&](int i,int j){const auto& a=obj[i].opt[best.x[i]];const auto& b=obj[i].opt[j];
             return Key{b.s-a.s,b.t-a.t,b.cost-a.cost,b.d-a.d};};
         map<Key,int> frequency;
         int samples=min(n,2048);
+        // 均匀抽取对象位置，避免先为所有替换建立大 map；只有样本至少出现两次的类型入围。
         for(int p=0;p<samples;++p){
             int i=(long long)p*n/samples;
             for(int j=0;j<(int)obj[i].opt.size();++j)if(j!=best.x[i]){
@@ -2428,6 +2483,7 @@ struct Solver {
             for(int j=0;j<(int)obj[i].opt.size();++j)if(j!=best.x[i]){
                 auto it=index.find(delta(i,j));if(it==index.end())continue;
                 auto& members=types[it->second].members;
+                // 同对象多个候选若四项增量完全相同，保留 OptionId 最小者；数量不能重复计对象。
                 if(!members.empty() && members.back().first==i){
                     int& old=members.back().second;if(obj[i].opt[j].id<obj[i].opt[old].id)old=j;
                 }else members.emplace_back(i,j);
@@ -2436,11 +2492,14 @@ struct Solver {
         }
         bulkTypes=max(bulkTypes,(int)types.size());
         for(auto& t:types){
+            // 成员原本按输入位置递增。同固定数量下，先取会减小 ID 的早位置，再取增大 ID 的晚位置。
+            // 这优化了所选类型内部的编号序列；不同类型对四项总量相同时，下文保留先遇到的一对。
             auto cut=stable_partition(t.members.begin(),t.members.end(),[&](auto x){
                 return obj[x.first].opt[x.second].id<obj[x.first].opt[best.x[x.first]].id;});
             reverse(cut,t.members.end()); // 固定数量时，编号改善优先靠前，编号增大优先靠后。
         }
         types.push_back({Key{0,0,0,0},{}}); // 无需提供者时也可批量应用单类替换。
+        // C++ 负数整数除法向零截断；约束边界需要数学 floor/ceil，且这里除数始终为正。
         auto floorDiv=[](i128 x,i128 d){i128 q=x/d;if(x%d<0)--q;return q;};
         auto ceilDiv=[](i128 x,i128 d){i128 q=x/d;if(x%d>0)++q;return q;};
         struct Pick {int a=-1,b=-1,x=0,y=0;i128 c=0,s=0,t=0,d=0;} chosen;
@@ -2453,10 +2512,14 @@ struct Solver {
                 const auto& B=types[b];
                 if(b==a || (b+1<(int)types.size() && B.d[0]>=0 && B.d[1]>=0))continue;
                 bool overlap=false;for(auto [i,j]:B.members)if(mark[i]==a+1){overlap=true;break;}
+                // 整个类型成员集不相交时，才能独立选择 x/y 个前缀而不让一个对象改两次。
+                // 即便存在可挑选的互斥子集，只要全集相交也放弃此对；这是搜索范围的取舍。
                 if(overlap)continue;
                 for(int x=0;x<=(int)A.members.size();++x){
                     if((x&255)==0 && Clock::now()>=searchEnd){stopped=true;break;}
                     i128 lo=0,hi=B.members.size();
+                    // 固定 A 的数量 x 后，每项资源约束变为 coefficient*y <= rhs。
+                    // 正系数给 y 上界，负系数给 y 下界，零系数则检查 x 本身是否已超限。
                     auto restrict=[&](i128 coefficient,i128 rhs){
                         if(coefficient>0)hi=min(hi,floorDiv(rhs,coefficient));
                         else if(coefficient<0)lo=max(lo,ceilDiv(-rhs,-coefficient));
@@ -2464,6 +2527,8 @@ struct Solver {
                     };
                     restrict(B.d[0],freeS-A.d[0]*x);restrict(B.d[1],freeT-A.d[1]*x);
                     if(lo>hi)continue;
+                    // 四项总量均为 y 的线性函数，按 (cost,s,t,d) 首个非零斜率选择区间端点。
+                    // B 全零时只有虚拟空类型，数量区间就是 [0,0]。
                     i128 slope=B.d[2];if(!slope)slope=B.d[0];if(!slope)slope=B.d[1];if(!slope)slope=B.d[3];
                     int y=(int)(slope<0?hi:lo);
                     i128 c=A.d[2]*x+B.d[2]*y;if(c>=0)continue;
@@ -2478,6 +2543,7 @@ struct Solver {
         for(int p=0;p<chosen.x;++p){auto [i,j]=types[chosen.a].members[p];choices[i]=j;}
         for(int p=0;p<chosen.y;++p){auto [i,j]=types[chosen.b].members[p];choices[i]=j;}
         auto candidate=evaluate(choices);
+        // 聚合只是加速找替换数量；落地仍从具体对象候选重算，只保存严格降价的可行组合。
         if(feasible(candidate) && candidate.cost<best.cost){
             save(candidate);++bulkHits;bulkObjects+=chosen.x+chosen.y;return finish(true);
         }
@@ -2532,7 +2598,8 @@ struct Solver {
 
     // 所有未证明最优的可行解都从这里收尾，而不是各分支找到解就直接退出。
     // 每次替换都保留当前最好答案；两次不同选组均无改善时停止，不必用满时限。
-    // 统一优化已找到的可行解，共用最多 700ms，且受整例和多例分配的优化截止约束。
+    // 基础优化阶段最多 700ms；extendPolish 可继续使用 extendedEnd 之前的剩余时间。
+    // 所有收尾工作同时受整例 deadline 和多例分配的 polishDeadline 约束，并预留 120ms。
     // 先做单点改进、适用的补充搜索和小核心重选，再安全缩核，最后尝试全量双点收尾。
     // ids 传值，是为了删项后重建可调整对象列表而不影响外层；全程保留最好可行答案。
     // 只有覆盖全部剩余选择且完整求完时才标记 smallComplete，不把局部最优当全局最优。
@@ -2645,18 +2712,22 @@ struct Solver {
     // 返回 false 可能是必要条件证实不可能，也可能仅仅是启发式未找到；对外不能一概称无解。
     bool solve() {
         auto end=deadline;
+        // 第一层：不依赖全局搜索的精确删项与直接最优判断。
+        // 逐对象完整目标最小的组合若可行，即达到全局下界，可以直接输出。
         simplify();
         Solution a=choose(1);
         if(feasible(a)){save(a);return true;}
         if(!resourceBounds())return false;
         if(!residueBounds())return false;
         seedInitial();
+        // 正式输入在这里已有可行上界，先给重复结构一次最多 120ms 的批量改进机会。
         if(useBulkExchange && found)bulkExchange(min(end,Clock::now()+chrono::milliseconds(120)));
         a=choose(1); save(a);
         if(feasible(a))return true;
         vector<int> ids;
         for(int i=0;i<n;++i)if(obj[i].opt.size()>1)ids.push_back(i);
         bool normalStream=splitCore(ids,streamLimit)>=0;
+        // 第二层：组合数很小时一次全量精确重选；没有完整结束才继续便宜起点和其他搜索。
         // 固定对象已由组外资源扣除；是否全量精确搜索只看两半候选乘积。
         if(splitCore(ids,coreLimit)>=0){
             smallComplete=exactCore(a,ids,end);
@@ -2671,6 +2742,8 @@ struct Solver {
         Solution cur=found?best:(!near.empty()?near[0]:a);
         const size_t trialLimit=size_t(1)<<28;
         bool extended=!normalStream && splitCore(ids,trialLimit)>=0;
+        // 第三层：以下 !found 分支主要服务没有 fallback 的旧格式；它们先解决可行性。
+        // 正式输入已有 fallback 时跳过这些兜底，在后面的 found 分支进入 polish 降代价。
         // 先拿到便宜起点。超出常规流式范围的实例先给四表试探机会，DFS 放在后面。
         if(!found && !extended && ids.size()<=20){
             exactSmall(ids,end);
@@ -2711,6 +2784,7 @@ struct Solver {
         }
         if(found){polish(ids,end);best=evaluate(best.x);return feasible(best);}
         if(Clock::now()>=end)return false;
+        // 第四层：全量兜底未命中时，固定组外做两轮小核心修复，再续模搜索及随机查询。
         auto pool=buildPools(cur,64,&ids);
         ld logCount=0;
         for(int i:ids)logCount+=logl((ld)obj[i].opt.size());
@@ -2761,6 +2835,9 @@ struct Solver {
         auto priceEnd=deadline;
         if(searchLimit>0)priceEnd=Clock::now()+(deadline-Clock::now())/3;
         ld bestBound=-numeric_limits<ld>::infinity();
+        // 归一化拉格朗日价格迭代：逐对象最小化 value + ls*space + lt*time。
+        // 某资源超预算时提高其价格，低于预算则降价到非负区间；步长随轮数衰减。
+        // guideS/guideT 和 priceGuides 留给选组与整数价格剪枝，浮点下界本身不用于删项。
         for (int round = 0; round < rounds; ++round) {
             if(Clock::now()>=priceEnd)break;
             ++priceRounds;
