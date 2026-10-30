@@ -1,0 +1,30 @@
+{
+  "tested_commit": "355e9a4b59f571cfc414ed79786838dc47df4697",
+  "snapshot_checksums_verified": [
+    "v13d2edd",
+    "ve83924c",
+    "v52a225c"
+  ],
+  "submission_core_hash_verified": true,
+  "random_comparisons": {
+    "residue_and_full_solver": 1200,
+    "congruence_families_included": 200,
+    "incumbent_safety": 2000,
+    "fallback_interface": 400,
+    "pair_exchange": 10000,
+    "remote_contestant_api": 150,
+    "remote_random_neighborhoods": 300,
+    "remote_varying_exchanges": 200
+  },
+  "remote_random_improvements": 145,
+  "remote_varying_improvements": 200,
+  "synthetic_n10000": {
+    "ms": 569.336,
+    "fallback_cost": 44662972,
+    "result_cost": 40840074
+  },
+  "pair_n10000": {
+    "moves": 90000,
+    "ms": 13.4297
+  }
+}

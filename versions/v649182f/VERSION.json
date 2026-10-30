@@ -1,0 +1,31 @@
+{
+  "source_commit": "649182fc4636c74f7d2e9140d362d3ae072a7177",
+  "description": "Saved before integrating repeated pair exchanges.",
+  "hash_format": "UTF-8 text normalized to LF",
+  "sha256": {
+    "README.md": "a8e48dda4b7db4b9a767396f64974a604d5a4bc9fc16c8ba882b8f20bd1d63d6",
+    "algorithms/baseline.cpp": "9048c1bda16af7e4731dacf945fb5f31d87f36281ba75f6dfa64f34da66910e1",
+    "algorithms/baseline.md": "7a077438a1cc465c8ca568a5457219488d80251189b1127eddd7de50aa398647",
+    "algorithms/baseline_beam.cpp": "f5ee4a63481bdac73b01b3850ce99ea8d8e55d74cb4cb89fa46b464bd757a6a0",
+    "algorithms/baseline_beam.md": "36d1c2d70fed22ad33eae1e37644458e8fb97d71f5008685b249ae5d174756f0",
+    "algorithms/baseline_dp.cpp": "18fed6b286ac2ba5341cd932e0cbe69b04592fb78d478947d2abf082eb9314f9",
+    "algorithms/baseline_dp.md": "3a339c6ffdbae3c3ecfee6e623df10596ee596ba40cea2ce9de36e47701945b4",
+    "algorithms/baseline_hybrid.cpp": "2a6c4489252a5bca52b9b2c14a985319cc454663d2ff3d27d01697f8e49f9a09",
+    "algorithms/baseline_hybrid.md": "0a44af467319393f8a5e7c540a9a32eee5816c2d4b5baeea7a411c2ce1c876e4",
+    "contestant_v1_2_r1/README.md": "0ee63a967ee3860f4607114e63ad08389b21e7f68e7acb99ffb1cf3cc20f0a86",
+    "contestant_v1_2_r1/include/metrics.hpp": "eb392f369dbd18a00c36cb3f1c5e1d141679c1ccb64b4d7b8a8dc1ae59096c13",
+    "contestant_v1_2_r1/include/strategy.hpp": "8c994da786a9a096922711612e6a387858fab4cac455bd724fd50a6208f94702",
+    "contestant_v1_2_r1/src/main.cpp": "3c6deff3e41b48720dbd6a201a6f062bb4e902bdd73dfb22e2b50cf3f54f2fd6",
+    "contestant_v1_2_r1/src/strategy.cpp": "66c5e31ea9123fc51eb3dcd328b3e0e5886c537c1e1bd80b8506ea9ef82c4ce0",
+    "contestant_v1_2_r1/submission.cpp": "6819211f77c0d723626901f70a897e72347e4e4cf94c3bf88846fb0f3482670c",
+    "contestant_v1_2_r1/tools/baseline_v1_1.cpp": "e6da60a1d1c545a3e48c4728eb7a6380fcb82471b91d6991140fdcdaf537ca90",
+    "contestant_v1_2_r1/tools/check_suite.py": "bca99c90828869eaf14468a21947913855487b9fded76e716199d35593c449ca",
+    "contestant_v1_2_r1/tools/checker.py": "43d477c1a6c7d32e8726ed580f29c8db434a1d4367f1c4b1c32b8417f1a05218",
+    "contestant_v1_2_r1/tools/common.py": "3f7617faee00c629126879ece602860f8e540bd4e814dd41da2e94cd0e1c7c3e",
+    "contestant_v1_2_r1/tools/make_submission.py": "9f4c4f39c866db770062009ec2d3a2e4480c66bcfe3510a94ac62abd89949439",
+    "generators/incumbent_benchmark.py": "bc19cde6229d88cf7631785543fabd441949bafd76d352083cec4aa229ab1c39",
+    "tests/contestant_api.cpp": "fe91cfae9c5f0c0c820603d394d1d15179aee441a8c473307bc3e74b947c07bd",
+    "tests/incumbent_exchange.cpp": "2e3cf50534a69c53716dd56a3aa637c173eb0b0c5724d207c3d700e8047410ff",
+    "tests/pair_exchange.cpp": "2ee98ac6e3fc808c4ef244e34c06949655c6b924d1c014750eccfb548561ffe5"
+  }
+}
