@@ -93,8 +93,10 @@ def main():
     parser.add_argument('reference', type=Path)
     parser.add_argument('candidate', type=Path)
     parser.add_argument('--split', choices=['development', 'holdout'], required=True)
+    parser.add_argument('--seed-offset', type=int, default=0, help='使用独立新种子，避免复用此前验收样本')
     args = parser.parse_args()
-    folder = ROOT / 'generated' / ('incumbent_'+args.split)
+    suffix = f'_s{args.seed_offset}' if args.seed_offset else ''
+    folder = ROOT / 'generated' / ('incumbent_'+args.split+suffix)
     folder.mkdir(parents=True, exist_ok=True)
     families = ['independent', 'tradeoff', 'cross', 'cooperative', 'integral']
     sizes = [64, 512, 4096] if args.split == 'development' else [96, 768, 6000]
@@ -102,8 +104,10 @@ def main():
     specs = [(f,n,seed_base+100*k+j) for k,f in enumerate(families) for j,n in enumerate(sizes)]
     if args.split == 'holdout':
         specs += [('independent', 100000, 909001), ('cooperative', 100000, 909002)]
+    specs = [(family,n,seed+args.seed_offset) for family,n,seed in specs]
     core = (ROOT/'algorithms/baseline_hybrid.cpp').read_bytes()
     metadata = dict(split=args.split, algorithm_sha256=hashlib.sha256(core).hexdigest(),
+                    seed_offset=args.seed_offset,
                     reference_sha256=hashlib.sha256(args.reference.read_bytes()).hexdigest(),
                     candidate_sha256=hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
                     execution_order='alternating by case',

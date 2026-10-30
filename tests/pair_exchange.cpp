@@ -3,6 +3,19 @@
 #include "../algorithms/baseline_hybrid.cpp"
 #undef main
 #include <cassert>
+
+// 完整枚举一次最优严格降代价双点替换，作为多轮调用的独立参照。
+Solution brutePair(const Solver& v){
+    auto expected=v.best;
+    for(int a=0;a<v.n;++a)for(int b=a+1;b<v.n;++b)
+        for(int j=0;j<(int)v.obj[a].opt.size();++j)if(j!=v.best.x[a])
+            for(int k=0;k<(int)v.obj[b].opt.size();++k)if(k!=v.best.x[b]){
+                auto x=v.best.x;x[a]=j;x[b]=k;auto cur=v.evaluate(x);
+                if(cur.cost<v.best.cost && v.feasible(cur) && v.better(cur,expected))expected=cur;
+            }
+    return expected;
+}
+
 int main(){
     mt19937 rng(20261030);
     for(int tc=0;tc<10000;++tc){
@@ -16,7 +29,7 @@ int main(){
             x[i]=rng()%m;
         }
         v.best=v.evaluate(x);v.capacity=v.best.s+rng()%10;v.budget=v.best.t+rng()%10;
-        auto expected=v.best;
+        auto initial=v.best,expected=v.best;
         for(int a:ids)for(int b=a+1;b<v.n;++b)
             for(int j=0;j<(int)v.obj[a].opt.size();++j)if(j!=x[a])
                 for(int k=0;k<(int)v.obj[b].opt.size();++k)if(k!=x[b]){
@@ -25,8 +38,19 @@ int main(){
                 }
         v.improvePair(ids,Solver::Clock::now()+chrono::seconds(5));
         if(v.best.x!=expected.x){cerr<<"Mismatch "<<tc<<'\n';return 1;}
+        if(tc<300){
+            v.best=initial;
+            for(int round=0;round<4;++round)v.best=brutePair(v);
+            auto repeated=v.best;v.best=initial;
+            v.improvePairs(ids,Solver::Clock::now()+chrono::seconds(5));
+            assert(v.best.x==repeated.x);
+            auto saved=v.best;
+            v.improvePairs(ids,Solver::Clock::now());
+            assert(v.best.x==saved.x);
+        }
     }
     cerr<<"10000 randomized exhaustive comparisons passed\n";
+    cerr<<"300 repeated-pair exhaustive comparisons and expired-budget checks passed\n";
     Solver v;v.n=10000;v.obj.resize(v.n);v.found=true;
     vector<int> ids(v.n);iota(ids.begin(),ids.end(),0);
     for(int i:ids){

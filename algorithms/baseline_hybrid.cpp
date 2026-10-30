@@ -2146,6 +2146,23 @@ struct Solver {
         pairMs+=chrono::duration<double,milli>(Clock::now()-begin).count();
     }
 
+    // 一次双点查询只应用最好的一对；更新答案后，其他交换可能继续带来收益。
+    // 只有上一轮完整扫完且确实改进才重启，避免大规模输入反复排序却扫不完。
+    // 最多四轮，共用已有收尾截止；额外一轮还需留出上一轮两倍耗时的余量。
+    void improvePairs(const vector<int>& ids,Clock::time_point end) {
+        end=min(end,deadline);
+        size_t moves=0;for(int i:ids)moves+=obj[i].opt.size()-1;
+        if(!found || moves<2)return;
+        for(int round=0;round<4 && Clock::now()<end;++round){
+            auto begin=Clock::now();
+            int hits=pairHits;long long checks=pairChecks;
+            improvePair(ids,end);
+            if(pairHits==hits || pairChecks-checks!=(long long)moves)break;
+            auto elapsed=Clock::now()-begin;
+            if(end-Clock::now()<max(Clock::duration(chrono::milliseconds(5)),elapsed*2))break;
+        }
+    }
+
     // 所有未证明最优的可行解都从这里收尾，而不是各分支找到解就直接退出。
     // 每次替换都保留当前最好答案；两次不同选组均无改善时停止，不必用满时限。
     // 统一优化已找到的可行解，共用最多 700ms，且受整例和多例分配的优化截止约束。
@@ -2229,7 +2246,7 @@ struct Solver {
         if(useIncumbent && !smallComplete && !chainPool[0].empty()
             && end-Clock::now()>chrono::milliseconds(5))
             improveIncumbent(chainPool,min(end,Clock::now()+chrono::milliseconds(60)));
-        if(usePair && !smallComplete)improvePair(ids,finish);
+        if(usePair && !smallComplete)improvePairs(ids,finish);
         polishMs=chrono::duration<double,milli>(Clock::now()-start).count();
     }
 
