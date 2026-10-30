@@ -1,5 +1,5 @@
 // 自动生成：请修改算法或接口源码后运行 tools/make_submission.py。
-// hybrid SHA256 (UTF-8, LF): 42f77c138f0ab8bdc80337f404df1e4a425805028d57c8abd34db9a9e5da2ee1
+// hybrid SHA256 (UTF-8, LF): 617584c8d4dab6055f953627d1aa8569e2ceda29bad827e80e7046abd6b961cc
 
 // ---- include/strategy.hpp ----
 #include <cstdint>
@@ -135,6 +135,7 @@ struct Solver {
     long long streamPairs = 0;
     bool streamComplete = false; // 只表示全量可行性检查结束，不表示目标最优。
     int boundRemoved = 0;
+    int residueRemoved = 0;
     i128 lowerSpace=0,lowerTime=0; // 任意可行解的资源总量下界，由整数必要条件推出。
     long long modPairs=0;
     int modRounds=0,modHits=0;
@@ -652,7 +653,44 @@ struct Solver {
         ld excessS = (ld)max((i128)0, a.s - capacity) / spaceScale;
         ld excessT = (ld)max((i128)0, a.t - budget) / timeScale;
         int primary = !pool[0].empty() ? 0 : (excessT > excessS ? 2 : 1);
-        take(primary, limit / 2, true);
+        if(feasible(a) && primary==0){
+            // 按实际资源缺口组装收益者与提供者，不预设两者的数量比例。
+            // 只影响选组；联合搜索仍保留组内全部候选，组外仍固定为当前解。
+            const auto& targets=pool[0];
+            auto planEnd=min(deadline,Clock::now()+chrono::milliseconds(5));
+            for(int p=0;p<(int)targets.size() && (int)group.size()<rankedLimit;++p){
+                if(Clock::now()>=planEnd)break;
+                const auto& target=targets[(round*max(1,limit/4)+p)%targets.size()];
+                if(used[target.id])continue;
+                size_t before=group.size();i128 oldS=predictedS,oldT=predictedT;
+                i128 deltaCost=0;
+                auto plannedAdd=[&](const Candidate& c){
+                    if(!add(c,true))return false;
+                    deltaCost+=obj[c.id].opt[c.choice].cost-obj[c.id].opt[a.x[c.id]].cost;
+                    return true;
+                };
+                plannedAdd(target);
+                while((predictedS>capacity || predictedT>budget) && (int)group.size()<rankedLimit){
+                    if(Clock::now()>=planEnd)break;
+                    Candidate pick;ld top=0;
+                    ld oldV=violation(predictedS,predictedT);
+                    for(int kind=1;kind<=2;++kind)for(const auto& c:pool[kind]){
+                        if(used[c.id])continue;
+                        const auto& x=obj[c.id].opt[a.x[c.id]];const auto& y=obj[c.id].opt[c.choice];
+                        ld gain=oldV-violation(predictedS+y.s-x.s,predictedT+y.t-x.t);
+                        ld score=gain/(1+(ld)max((i128)0,y.cost-x.cost)/max(1.0L,(ld)a.cost/max(1,n)));
+                        if(score>top){top=score;pick=c;}
+                    }
+                    if(pick.id<0)break;
+                    plannedAdd(pick);
+                }
+                if(predictedS>capacity || predictedT>budget || deltaCost>=0){
+                    while(group.size()>before){used[group.back()]=false;group.pop_back();}
+                    predictedS=oldS;predictedT=oldT;
+                }
+            }
+        }
+        if(group.empty())take(primary, limit / 2, true);
         // 一半轮次沿用资源收益选组，一半轮次给不确定对象留四分之一位置。
         // 保留互补资源和少量随机名额，避免所有轮次都围着同一批对象搜索。
         if(useRegret && round%2==1)take(3,limit/4,true);
@@ -1035,6 +1073,55 @@ struct Solver {
             if(!changed)break;
         }
         recordBounds();return true;
+    }
+
+    // 若资源下界已证明总量必须精确等于预算，可对候选差值取模。
+    // 模数仅从高频资源差值挑选；正确性来自余数总和区间，不依赖频率假设。
+    bool residueBounds() {
+        auto end=min(deadline,Clock::now()+chrono::milliseconds(120));
+        for(int axis=0;axis<2;++axis){
+            i128 target=axis?budget:capacity;
+            if((axis?lowerTime:lowerSpace)!=target)continue;
+            auto value=[&](const Option&o){return axis?o.t:o.s;};
+            unordered_map<ll,int> frequency;
+            for(int i=0;i<n;++i){
+                if((i&255)==0 && Clock::now()>=end)return true;
+                vector<i128> x;for(const auto&o:obj[i].opt)x.push_back(value(o));
+                sort(x.begin(),x.end());x.erase(unique(x.begin(),x.end()),x.end());
+                auto record=[&](i128 d){if(d>1 && d<=LLONG_MAX)++frequency[(ll)d];};
+                for(size_t j=1;j<x.size();++j)record(x[j]-x[j-1]);
+                if(x.size()>2)record(x.back()-x.front());
+            }
+            vector<pair<int,ll>> mods;
+            for(auto [g,count]:frequency)mods.emplace_back(count,g);
+            sort(mods.begin(),mods.end(),greater<pair<int,ll>>());
+            if(mods.size()>6)mods.resize(6);
+            for(auto [count,g]:mods){
+                if(Clock::now()>=end)return true;
+                vector<i128> base(n),hi(n);i128 sumBase=0,sumHi=0;
+                for(int i=0;i<n;++i){
+                    base[i]=value(obj[i].opt[0]);
+                    for(const auto&o:obj[i].opt)base[i]=min(base[i],value(o));
+                    for(const auto&o:obj[i].opt)hi[i]=max(hi[i],(value(o)-base[i])%g);
+                    sumBase+=base[i];sumHi+=hi[i];
+                }
+                auto mod=[&](i128 x){x%=g;return x<0?x+g:x;};
+                i128 first=mod(target-sumBase);
+                if(first>sumHi)return false;
+                i128 last=sumHi-mod(sumHi-first);
+                // 所有组的最小余数均为 0；其和必须在 [first,last] 且同余。
+                for(int i=0;i<n;++i){
+                    auto& opts=obj[i].opt;size_t old=opts.size();
+                    opts.erase(remove_if(opts.begin(),opts.end(),[&](const Option&o){
+                        i128 r=(value(o)-base[i])%g;
+                        return r>last || r+sumHi-hi[i]<first;
+                    }),opts.end());
+                    residueRemoved+=(int)(old-opts.size());
+                    if(opts.empty())return false;
+                }
+            }
+        }
+        return true;
     }
 
     // 小规模 DFS：不离散化资源。完整搜完才标记 smallComplete。
@@ -2301,6 +2388,7 @@ struct Solver {
         Solution a=choose(1);
         if(feasible(a)){save(a);return true;}
         if(!resourceBounds())return false;
+        if(!residueBounds())return false;
         seedInitial();
         a=choose(1); save(a);
         if(feasible(a))return true;
@@ -2526,6 +2614,7 @@ int main(int argc, char** argv) {
         }
         if (stats)
             cerr << "Case #" << tc << ": bound_removed=" << solver.boundRemoved
+                 << " residue_removed=" << solver.residueRemoved
                  << " mod_rounds=" << solver.modRounds << " mod_pairs=" << solver.modPairs
                  << " mod_hits=" << solver.modHits
                  << " mod_resumes=" << solver.modResumes << " mod_cursor=" << solver.modCursor
