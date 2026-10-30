@@ -1,14 +1,16 @@
 # 自适应压缩策略优化：参赛选手材料 v1.2-r1
 
-当前算法为数字版本 **9**，源码放在 [algorithms/9.cpp](../algorithms/9.cpp)，兼容入口与提交单文件保持同步。历史版本使用 [versions/1～8](../versions/)；本轮验证见 [第9版报告](../reports/VERSION_9_REPORT.md)。
+当前算法为数字版本 **10（本地合并实验版）**，源码放在 [algorithms/10_profit/10.cpp](../algorithms/10_profit/10.cpp)，接口直接引用该文件，提交单文件由生成工具同步。历史版本使用 [第 1～9 版](../algorithms/)；合并版验证见 [第 10 版测试](../algorithms/10_profit/10_test.md)。
 
 本包可向参赛者提供。数据为抽象算法A/B/C的合成参数，不需要真实压缩或原始业务数据。输入协议兼容带FallbackOptionId的v1.1。本次只整理和补齐发布材料，不改变已有输入、目标或优化权重。
 
+合并了远端第 9 版与本地目标优化实验。以下历史验收记录仅对应其原始版本；合并版验证另见 [第 10 版说明](../algorithms/10_profit/10_merge.md)。
+
 ## 仓库中的 hybrid 接口适配
 
-`src/strategy.cpp` 已实现官方 `OptimizeCompressionStrategy` 接口，调用仓库中的 `../algorithms/baseline_hybrid.cpp`。每次调用独立创建求解器，将逐阶段候选汇总后进行搜索，返回与输入顺序一致的真实对象编号、方案编号和两项资源总量。权重、总代价和搜索中的资源统计使用 128 位整数。
+`src/strategy.cpp` 已实现官方 `OptimizeCompressionStrategy` 接口，调用仓库中的 `../algorithms/10_profit/10.cpp`。每次调用独立创建求解器，将逐阶段候选汇总后进行搜索，返回与输入顺序一致的真实对象编号、方案编号和两项资源总量。权重、总代价和搜索中的资源统计使用 128 位整数。
 
-当前单文件已同步共用算法，并加入多方向上界剪枝、重复缩核及多对象分支搜索；验证见 [改进说明](../reports/INCUMBENT_IMPROVEMENT.md)。此前 `f62daaf` 引入的双点交换采用离线扫描与树状数组，复杂度为 `O(K log K)`，其中 `K` 为可替换方案数。保底处理与官方函数签名保持一致。生成文件开头记录算法源码的 SHA256（UTF-8、LF），用于核对其是否与共用源码同步。
+当前单文件已同步共用算法，并加入多方向上界剪枝、重复缩核及多对象分支搜索；验证见 [改进说明](https://github.com/330312/adaptive-compressor/blob/b80a0d5f3f2146a4f8529f737dc00bcb2601020e/versions/1/reports/INCUMBENT_IMPROVEMENT.md)。此前 `f62daaf` 引入的双点交换采用离线扫描与树状数组，复杂度为 `O(K log K)`，其中 `K` 为可替换方案数。保底处理与官方函数签名保持一致。生成文件开头记录算法源码的 SHA256（UTF-8、LF），用于核对其是否与共用源码同步。
 
 以下为远端版本 e83924c 的方法与历史验收记录，合并后的结果另见新版报告：
 
@@ -31,7 +33,7 @@ g++ -std=c++17 -O2 submission.cpp -o submission
 
 `submission.cpp` 已展开共用算法，可独立提交；修改算法或接口后需重新生成。模块化编译需要保留本目录与仓库 `algorithms/` 的相对位置。每次函数调用的搜索软预算为 1600 毫秒，包含候选转换；主程序使用按块快读，剩余时间留给读写、分配和清理开销。多用例会分别计时，软预算不能保证任意机器上整程序严格不超过 2 秒。
 
-独立运行 `algorithms/baseline_hybrid.cpp` 时，加 `--fallback-input` 读取发布包格式；不加此参数仍读取仓库已有的七字段对象行。两种格式不能直接混读。
+独立运行 `algorithms/10_profit/10.cpp` 时，加 `--fallback-input` 读取发布包格式；不加此参数仍读取仓库已有的七字段对象行。两种格式不能直接混读。
 
 先读docs/01_PROBLEM_zh.md（完整题面），国际参赛者可读docs/01_PROBLEM_en.md与docs/05_QUICKSTART_en.md；格式重点见docs/02_FORMAT_AND_FALLBACK.md，代码使用见docs/03_STARTER_AND_SUBMISSION.md。
 
@@ -48,8 +50,8 @@ python3 tools/check_suite.py ./bin/baseline --suite optimization --report report
 
 最终公开公告应明确哪种语言的题面具有解释优先级。此包不含隐藏输入、隐藏答案、生成种子、强参考算法、最优性证明或内部标定报告。SHA256SUMS可用于文件完整性校验。
 
-最新单文件已同步整数余数剪枝与按资源缺口选组，详见 [新版报告](../reports/RESIDUE_IMPROVEMENT.md)。旧版及其报告保存在 [历史快照](../versions/1/)。公开三轮得分为 14.923646、14.915942、14.914349 / 15；这不是隐藏集得分保证，个别用例实际代价仍有退步。
+最新单文件已同步整数余数剪枝与按资源缺口选组，详见 [新版报告](https://github.com/330312/adaptive-compressor/blob/b80a0d5f3f2146a4f8529f737dc00bcb2601020e/versions/7/reports/RESIDUE_IMPROVEMENT.md)。旧版及其报告保存在 [历史快照](../algorithms/1_exchange/)。公开三轮得分为 14.923646、14.915942、14.914349 / 15；这不是隐藏集得分保证，个别用例实际代价仍有退步。
 
-最终已合并远端有界交换方法并重新验证，见 [最终合并版报告](../reports/RESIDUE_MERGED_TEST_REPORT.md)。公开三轮为 14.917074、14.929512、14.917074 / 15；52 个独立用例全部通过，共 84 次运行无超时。合并前记录及旧版均保留。
+最终已合并远端有界交换方法并重新验证，见 [最终合并版报告](https://github.com/330312/adaptive-compressor/blob/b80a0d5f3f2146a4f8529f737dc00bcb2601020e/versions/7/reports/RESIDUE_MERGED_TEST_REPORT.md)。公开三轮为 14.917074、14.929512、14.917074 / 15；52 个独立用例全部通过，共 84 次运行无超时。合并前记录及旧版均保留。
 
-第二次合并远端重复双点交换后的[最终上传版报告](../reports/RESIDUE_FINAL_TEST_REPORT.md)：52/52 公开用例通过，本轮 14.927128 / 15，X 组四例达到目标。前文三轮分数属于之前合并版；各版源码和报告均保留。
+第二次合并远端重复双点交换后的[最终上传版报告](https://github.com/330312/adaptive-compressor/blob/b80a0d5f3f2146a4f8529f737dc00bcb2601020e/versions/6/reports/RESIDUE_FINAL_TEST_REPORT.md)：52/52 公开用例通过，本轮 14.927128 / 15，X 组四例达到目标。前文三轮分数属于之前合并版；各版源码和报告均保留。

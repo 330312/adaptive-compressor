@@ -1,0 +1,9 @@
+{
+  "id": "F01_minimum_size_max_budget",
+  "suite": "practice",
+  "N": 1,
+  "options": 1,
+  "Jbase": "1",
+  "Jtarget": "1",
+  "target_status": "proven_optimal_enumeration"
+}

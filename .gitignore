@@ -1,4 +1,5 @@
-/generated/
+/data/local/
+/algorithms/*/local/
 /solver
 /gen
 /*.out
@@ -12,3 +13,5 @@
 .vscode/
 __pycache__/
 /contestant_v1_2_r1/bin/
+
+/generators/bin/

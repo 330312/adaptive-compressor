@@ -12,17 +12,17 @@ const cases=JSON.parse(fs.readFileSync(new URL('cases.json',import.meta.url)));
 const selected=cases.filter(c=>c.file===selection||c.file.startsWith(selection+'/'));
 if(!selected.length)throw Error('找不到参数：'+selection);
 for(const c of selected){
-    const output=path.join(root,'generated',c.file),m=c.params;
+    const output=path.join(root,'data/local',c.file),m=c.params;
     fs.mkdirSync(path.dirname(output),{recursive:true});
     if(c.type==='strong'){
-        const exe=path.join(root,process.platform==='win32'?'gen.exe':'gen');
+        const exe=path.join(root,process.platform==='win32'?'generators/bin/synthetic.exe':'generators/bin/synthetic');
         const args=['--group',m.group,'--mode',m.mode,'--n',String(m.n),'--options',String(m.options),
             '--seed',m.seed,'--cases',String(m.cases),'--slack-ppm',String(m.slackPpm),'--scale',String(m.scale),'--out',output];
         if(m.mode==='extreme-hard')args.push('--jitter-ppm',String(m.jitterPpm));
         const r=spawnSync(exe,args,{cwd:root,stdio:'inherit',windowsHide:true});
         if(r.error)throw r.error;if(r.status!==0)throw Error('生成失败：'+c.file);
     }else generate(m,path.dirname(output));
-    const check=spawnSync(process.execPath,[path.join(root,'check.mjs'),output],{cwd:root,encoding:'utf8',windowsHide:true});
+    const check=spawnSync(process.execPath,[path.join(root,'generators/check.mjs'),output],{cwd:root,encoding:'utf8',windowsHide:true});
     if(check.status!==0)throw Error(check.stderr);
     const hash=createHash('sha256');for await(const chunk of fs.createReadStream(output))hash.update(chunk);
     if(hash.digest('hex')!==c.sha256)throw Error('输入 SHA256 不符：'+c.file);

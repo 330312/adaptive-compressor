@@ -1,0 +1,9 @@
+{
+  "id": "A06_order_ab_ba",
+  "suite": "practice",
+  "N": 1,
+  "options": 3,
+  "Jbase": "37",
+  "Jtarget": "37",
+  "target_status": "proven_optimal_enumeration"
+}

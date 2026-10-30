@@ -1,0 +1,9 @@
+{
+  "id": "F02_free_restore_positive_compute",
+  "suite": "practice",
+  "N": 1,
+  "options": 3,
+  "Jbase": "10",
+  "Jtarget": "2",
+  "target_status": "proven_optimal_enumeration"
+}

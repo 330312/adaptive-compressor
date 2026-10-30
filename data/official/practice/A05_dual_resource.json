@@ -1,0 +1,9 @@
+{
+  "id": "A05_dual_resource",
+  "suite": "practice",
+  "N": 2,
+  "options": 6,
+  "Jbase": "27",
+  "Jtarget": "27",
+  "target_status": "proven_optimal_enumeration"
+}

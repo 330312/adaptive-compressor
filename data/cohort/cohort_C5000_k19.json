@@ -1,0 +1,15 @@
+{
+  "id": "cohort_C5000_k19",
+  "family": "hack_hybrid1",
+  "N": 95000,
+  "options": 285000,
+  "Jbase": "950000000",
+  "Jtarget": "945000000",
+  "target_status": "proven_optimal_construction",
+  "target_source": "cohort_construction",
+  "exact_optimal": true,
+  "cohorts": 5000,
+  "group_size": 19,
+  "base_cost": 10000,
+  "minus_extra": 500
+}

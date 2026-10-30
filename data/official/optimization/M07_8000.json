@@ -1,0 +1,9 @@
+{
+  "id": "M07_8000",
+  "suite": "optimization",
+  "N": 8000,
+  "options": 80000,
+  "Jbase": "638843130670",
+  "Jtarget": "522342757071",
+  "target_status": "best_known_feasible_no_optimality_claim"
+}

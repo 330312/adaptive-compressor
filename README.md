@@ -1,39 +1,92 @@
 # 自适应压缩策略优化
 
-为每个对象选择一个压缩方案，在空间、总压缩时间和单对象恢复时延约束下最小化加权代价。正式题目与接口以 [contestant_v1_2_r1](contestant_v1_2_r1/) 为准。
+每个对象选择一个压缩方案，在空间、压缩时间及恢复时延约束下最小化加权总代价。正式题面和函数接口见 [发布包](contestant_v1_2_r1/README.md)。
 
-## 当前版本：9
+```text
+algorithms/                  算法、说明与测试结果
+  1_exchange/
+    1.cpp
+    1_report.md
+    1_test.md
+    results/
+  …
+  10_profit/                 当前本地合并实验版
+    10.cpp
+    10_report.md
+    10_test.md
+    10_merge.md
+    10_experiments.md
+    tests/                   独立验证与评测工具
+    results/
+contestant_v1_2_r1/           原发布包；仅同步源码路径与提交单文件
+data/                       按来源和结构分组的数据
+  README.md                  每份数据的规模、特性与输入格式
+  sample/                    sample_1.in、sample_1.out
+  cohort/                    解压后的多对象协同反例
+  official/                  官方公开数据的完整副本
+  local/                     本地生成数据，Git 忽略
+generators/                 生成、复现与整数校验
+README.md
+```
 
-- 算法源码：[algorithms/9.cpp](algorithms/9.cpp)。
-- 兼容入口：[baseline_hybrid.cpp](algorithms/baseline_hybrid.cpp)，与 9.cpp 内容一致。
-- 官方单文件：[submission.cpp](contestant_v1_2_r1/submission.cpp)，由共用算法及接口生成。
-- 改进说明：[algorithms/9.md](algorithms/9.md)。版本及摘要：[VERSION.json](algorithms/VERSION.json)。
+## 工作区整理规范
 
-第 9 版保留基础搜索，并让未证明最优的用例继续使用剩余预算：轮换核心、逐步提高节点预算，同时保留输入输出余量。
+| 位置 | 存放内容与命名 |
+| --- | --- |
+| `algorithms/<编号>_<简短单词>/` | 一版一个目录。单词描述主要改动，如 `7_bounds`、`9_schedule`，不统一命名为 hybrid。 |
+| `<编号>.cpp` | 该版本可独立编译的算法源码，尽量保持单文件。 |
+| `<编号>_report.md` | 算法思路、实现要点和适用边界。 |
+| `<编号>_test.md` | 被测代码、验证方法、结果和未验证事项；没有测试记录就明确注明。 |
+| `results/`、`tests/` | 前者放必要的测试汇总，后者放验证和评测工具，均归属对应算法版本。 |
+| `data/<数据族>/` | 输入、答案及必要构造参数，如 `sample/sample_1.in`、`sample/sample_1.out`。每份数据的特性统一写入 `data/README.md`。 |
+| `data/official/` | 官方公开数据副本，保留官方文件名、子目录和内容，纳入 Git；原件仍在发布包中。 |
+| `generators/` | 仅放数据生成、复现、校验及其必要参数；算法评测工具放进算法版本的 `tests/`。 |
+| `contestant_v1_2_r1/` | 保留发布包目录结构。需要同步算法时，只更新引用、构建依赖、相关说明及生成的提交单文件。 |
 
-## 数字版本与历史
+新算法沿用递增编号，说明、源码和测试记录放在一起；`0_greedy`、`0_dp`、`0_beam` 是并列的基础方案。不要把不同版本的代码和报告堆在 `algorithms/` 顶层，也不额外维护兼容源码副本。
 
-旧版保存到 [versions/1](versions/1/)～[versions/8](versions/8/)，仅保留可独立编译的算法、提交单文件和对应报告。第 8 版是本轮改进前的版本。旧目录到数字目录的映射见 [版本索引](versions/README.md)。以后修改算法前先归档当前版本，再递增数字编号。
+数据输入用 `.in`，对应答案或见证用 `.out`。官方和已有反例保留原始文件名，不强制改名；新建普通数据族优先使用 `<数据族>_<序号>.in/.out`。答案是否最优需在数据说明中注明，不能仅凭扩展名认定。
 
-冻结归档的内容与原报告保持不变，其中旧目录链接可通过索引中的映射查找。Git 来源提交及规范化 SHA256 保存在各版 reports/ARCHIVE.json。
+编译产物、临时脚本、过期对照程序和重复归档不纳入仓库。运行时将这些文件写入 `algorithms/<版本>/local/` 或 `generators/bin/`；本地随机输入和逐例输出写入 `data/local/`，这些目录均由 Git 忽略。需要长期保留的汇总结果整理到对应版本的 `results/`，无需保留整套临时工作目录。
 
-## 编译和接口
+## 算法目录
 
-需要支持 128 位整数的 GNU C++17。
+| 目录 | 主要内容 |
+| --- | --- |
+| [0_greedy](algorithms/0_greedy/) | 简单价格选择、修复与单点改进 |
+| [0_dp](algorithms/0_dp/) | 小范围联合 DP 重选 |
+| [0_beam](algorithms/0_beam/) | 大范围近似状态重选 |
+| [1_exchange](algorithms/1_exchange/) | 可行解上的多对象交换 |
+| [2_bounded](algorithms/2_bounded/) | 有界多对象搜索 |
+| [3_residue](algorithms/3_residue/) | 精确资源总量的同余剪枝 |
+| [4_combined](algorithms/4_combined/) | 合并同余预处理与有界交换 |
+| [5_repeat](algorithms/5_repeat/) | 连续多轮双点改进 |
+| [6_verified](algorithms/6_verified/) | 合并后的验证快照 |
+| [7_bounds](algorithms/7_bounds/) | 多方向下界与完整核心缓存 |
+| [8_interval](algorithms/8_interval/) | 窄区间同余必要条件 |
+| [9_schedule](algorithms/9_schedule/) | 利用剩余时间轮换搜索核心 |
+| [9_heap](algorithms/9_heap/) | 远端新增的按代价效率堆修复分支，尚未评测 |
+| [10_profit](algorithms/10_profit/) | 成本修复、净收益选组与目标搜索合并实验 |
 
-~~~powershell
-g++ -std=c++17 -O2 -Wall -Wextra algorithms/9.cpp -o solver.exe
-g++ -std=c++17 -O2 -Wall -Wextra contestant_v1_2_r1/submission.cpp -o submission.exe
-~~~
+当前入口为 [10_profit/10.cpp](algorithms/10_profit/10.cpp)，接口和提交单文件生成工具直接引用它，不保留兼容副本。[合并说明](algorithms/10_profit/10_merge.md)记录远端第 9 版与本地 C3 实验的取舍；[测试记录](algorithms/10_profit/10_test.md)记录本次 11 组独立验证。
 
-独立算法入口使用 --fallback-input 读取正式发布包的 fallback 格式；不加该参数读取仓库原有格式。官方 submission.exe 不需要此参数。完整输入协议见 [正式题面](contestant_v1_2_r1/docs/01_PROBLEM_zh.md) 与 [格式说明](contestant_v1_2_r1/docs/02_FORMAT_AND_FALLBACK.md)。修改算法后用 tools/make_submission.py 重新生成提交单文件。
+第 10 版尚未经过与第 9 版的独立性能对照，不声称普遍提分。第 1～9 版保留原始算法源码、主要说明与测试结果，过期单文件及辅助资料可从对应测试记录列出的 Git 提交恢复。历史分数只属于当时版本。
 
-## 验证与报告
+## 编译与验证
 
-本轮独立随机对照和公开回归见 [第 9 版报告](reports/VERSION_9_REPORT.md)。前一版本复测见 [旧版报告](reports/RETEST_E51AA9B_REPORT.md)；历史报告与原始 JSON 继续保留在 reports 及各版快照中。
+需要支持 128 位整数的 GNU C++17。在仓库根目录运行：
 
-独立验证位于 tests，生成与回归工具位于 generators。tests/core_bounds_cache.cpp 检查多方向下界、缓存复用及失效、完整决胜和中断边界。算法设计与参数选择不依赖公开用例编号或答案。
+```powershell
+New-Item -ItemType Directory -Force algorithms/10_profit/local
 
-其他算法思路保留在 algorithms/baseline.cpp、baseline_dp.cpp、baseline_beam.cpp 及各自说明中，不与当前数字版本号混用。
+g++ -std=c++17 -O2 algorithms/10_profit/10.cpp -o algorithms/10_profit/local/solver.exe
+python contestant_v1_2_r1/tools/make_submission.py
+g++ -std=c++17 -O2 contestant_v1_2_r1/submission.cpp -o algorithms/10_profit/local/submission.exe
 
-每个历史版本仅保留 code/algorithm.cpp、code/submission.cpp 与 reports/。测试、生成器和辅助工具统一保留在主仓库，不在每版重复归档。
+python algorithms/10_profit/tests/run_checks.py
+node generators/check.mjs data/sample/sample_1.in data/sample/sample_1.out
+```
+
+独立算法不加参数读取早期格式，加 `--fallback-input` 读取带保底方案的正式格式。官方提交程序直接读取正式格式，无需该参数。数据及见证的用途见 [data/README.md](data/README.md)；生成方法见 [generators/README.md](generators/README.md)。
+
+官方公开数据纳入仓库。独立随机开发集、逐例运行产物及编译文件仍写入忽略目录；这次整理没有使用官方数据调参或重新评分。

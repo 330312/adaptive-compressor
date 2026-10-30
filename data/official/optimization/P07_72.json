@@ -1,0 +1,9 @@
+{
+  "id": "P07_72",
+  "suite": "optimization",
+  "N": 72,
+  "options": 720,
+  "Jbase": "773471",
+  "Jtarget": "115567",
+  "target_status": "proven_optimal_J_by_resource_DP"
+}

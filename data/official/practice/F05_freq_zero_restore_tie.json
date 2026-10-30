@@ -1,0 +1,9 @@
+{
+  "id": "F05_freq_zero_restore_tie",
+  "suite": "practice",
+  "N": 1,
+  "options": 3,
+  "Jbase": "4",
+  "Jtarget": "4",
+  "target_status": "proven_optimal_enumeration"
+}

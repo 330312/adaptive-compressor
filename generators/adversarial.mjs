@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const at=rel=>path.resolve(ROOT,rel);
 
-const dir=at('generated/adversarial');
+const dir=at('data/local/adversarial');
 // 固定的 32 位随机数发生器，保证重新生成的输入逐字节相同。
 function random(seed) {
     let x = seed >>> 0;
@@ -92,11 +92,11 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
     const selected=family==='adversarial'?configs:cases.filter(c=>c.file.startsWith('generalization/')).map(c=>c.params);
     const result=[];
     for(const c of selected){
-        const file=generate(c,at('generated/'+family));
-        const check=spawnSync(process.execPath,[at('check.mjs'),file],{cwd:ROOT,encoding:'utf8',windowsHide:true});
+        const file=generate(c,at('data/local/'+family));
+        const check=spawnSync(process.execPath,[at('generators/check.mjs'),file],{cwd:ROOT,encoding:'utf8',windowsHide:true});
         if(check.status!==0)throw Error(check.stderr);
         result.push({...c,sha256:createHash('sha256').update(fs.readFileSync(file)).digest('hex')});
         console.log(c.name+': generated, witness valid');
     }
-    fs.writeFileSync(at('generated/'+family+'/generation.json'),JSON.stringify(result,null,2)+'\n');
+    fs.writeFileSync(at('data/local/'+family+'/generation.json'),JSON.stringify(result,null,2)+'\n');
 }

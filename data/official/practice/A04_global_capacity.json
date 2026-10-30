@@ -1,0 +1,9 @@
+{
+  "id": "A04_global_capacity",
+  "suite": "practice",
+  "N": 2,
+  "options": 4,
+  "Jbase": "113",
+  "Jtarget": "17",
+  "target_status": "proven_optimal_enumeration"
+}

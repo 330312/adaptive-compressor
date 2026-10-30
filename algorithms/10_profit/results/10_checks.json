@@ -1,0 +1,68 @@
+[
+  {
+    "test": "objective_search",
+    "passed": true,
+    "seconds": 1.504,
+    "output": "200 indexes / 10000 exact queries passed\n160 complete objective streams matched brute force; improved 133 feasible starts\n50 objective modular searches matched brute force; improved 33 feasible starts\n40 nonzero-width modular searches matched brute force\nSampling continues to cost optimum; expired search preserves incumbent\nShortlist preserves incumbent, complete candidate arrays and exact ID mapping\nFull pipeline runs global objective search with an existing fallback\n"
+  },
+  {
+    "test": "profit_neighborhood",
+    "passed": true,
+    "seconds": 1.315,
+    "output": "200 varying cost repairs and profit groups match exact net gain\n"
+  },
+  {
+    "test": "core_bounds_cache",
+    "passed": true,
+    "seconds": 0.34,
+    "output": "800 random local cores match exhaustive complete-tie optima\nCache reuse, invalidation, interrupted-search and completion checks passed\nSingle-direction nodes=28386, multiple-direction nodes=28094; fewer/equal/more=33/767/0\n"
+  },
+  {
+    "test": "residue_bounds",
+    "passed": true,
+    "seconds": 0.546,
+    "output": "1200 residue safety/full-solver comparisons passed (200 varied congruence families)\n"
+  },
+  {
+    "test": "narrow_residue",
+    "passed": true,
+    "seconds": 1.069,
+    "output": "75330 signed interval checks; large-i128 boundary checks passed\n1200 narrow grouped problems match exhaustive complete-tie optima; feasible combinations preserved=27454\n200 varied positive-width families; candidates excluded=1148\n"
+  },
+  {
+    "test": "incumbent_search",
+    "passed": true,
+    "seconds": 0.357,
+    "output": "2000 exhaustive safety/core comparisons passed\n"
+  },
+  {
+    "test": "extra_schedule",
+    "passed": true,
+    "seconds": 0.901,
+    "output": "12 generated scheduling problems: feasible/non-worsening and bounded time; expired/disabled/proven-optimal calls unchanged\nRaised node budgets preserve interrupted-search cache safety\n"
+  },
+  {
+    "test": "fallback_interface",
+    "passed": true,
+    "seconds": 1.882,
+    "output": "N=10000 interface: 1527.87ms, fallback=44662972, result=40824384\n400 exhaustive fallback interface comparisons passed\n"
+  },
+  {
+    "test": "contestant_api",
+    "passed": true,
+    "seconds": 0.65,
+    "output": "150 API calls match exhaustive optimum and resource totals\n"
+  },
+  {
+    "test": "pair_exchange",
+    "passed": true,
+    "seconds": 1.886,
+    "output": "10000 randomized exhaustive comparisons passed\n300 repeated-pair exhaustive comparisons and expired-budget checks passed\n10000 objects / 90000 moves: 24.007ms, queries=90000\n"
+  },
+  {
+    "test": "incumbent_exchange",
+    "passed": true,
+    "seconds": 0.816,
+    "output": "300 independent random neighborhoods: feasible and non-worsening; improved 144\n200 varying multi-object exchanges: improved 200/200\n"
+  }
+]

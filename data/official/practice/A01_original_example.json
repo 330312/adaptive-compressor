@@ -1,0 +1,9 @@
+{
+  "id": "A01_original_example",
+  "suite": "practice",
+  "N": 2,
+  "options": 5,
+  "Jbase": "180051400",
+  "Jtarget": "180051400",
+  "target_status": "proven_optimal_enumeration"
+}

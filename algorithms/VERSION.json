@@ -1,8 +1,0 @@
-{
-  "version": 9,
-  "parent_version": 8,
-  "source": "9.cpp",
-  "compatibility_source": "baseline_hybrid.cpp",
-  "sha256_utf8_lf": "1ec52a39fc4208c3d417972ddd51768f2f6a0ee39778548f218c5780a3ea4cd8",
-  "description": "Use remaining search budget for diverse cores and larger node budgets"
-}

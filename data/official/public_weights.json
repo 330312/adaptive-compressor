@@ -1,0 +1,98 @@
+[
+  {
+    "id": "P01_24",
+    "group": "P",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "P04_48",
+    "group": "P",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "P07_72",
+    "group": "P",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "P10_48",
+    "group": "P",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "X01_18",
+    "group": "X",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "X04_48",
+    "group": "X",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "X07_384",
+    "group": "X",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "X10_3072",
+    "group": "X",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "L01_32",
+    "group": "L",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "L04_256",
+    "group": "L",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "L07_2048",
+    "group": "L",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "L10_16384",
+    "group": "L",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "M01_128",
+    "group": "M",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "M04_1000",
+    "group": "M",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "M07_8000",
+    "group": "M",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  },
+  {
+    "id": "M10_50000",
+    "group": "M",
+    "visibility": "public",
+    "quality_weight": "3/160"
+  }
+]

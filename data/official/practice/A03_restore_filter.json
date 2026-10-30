@@ -1,0 +1,9 @@
+{
+  "id": "A03_restore_filter",
+  "suite": "practice",
+  "N": 1,
+  "options": 3,
+  "Jbase": "69",
+  "Jtarget": "69",
+  "target_status": "proven_optimal_enumeration"
+}

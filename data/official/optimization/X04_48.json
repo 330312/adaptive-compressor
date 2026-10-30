@@ -1,0 +1,9 @@
+{
+  "id": "X04_48",
+  "suite": "optimization",
+  "N": 48,
+  "options": 480,
+  "Jbase": "70801",
+  "Jtarget": "66220",
+  "target_status": "proven_optimal_J_by_modular_counting"
+}

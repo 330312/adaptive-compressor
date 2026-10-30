@@ -1,0 +1,15 @@
+{
+  "id": "cohort_C300_k19",
+  "family": "hack_hybrid1",
+  "N": 5700,
+  "options": 17100,
+  "Jbase": "57000000",
+  "Jtarget": "56700000",
+  "target_status": "proven_optimal_construction",
+  "target_source": "cohort_construction",
+  "exact_optimal": true,
+  "cohorts": 300,
+  "group_size": 19,
+  "base_cost": 10000,
+  "minus_extra": 500
+}

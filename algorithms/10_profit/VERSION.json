@@ -1,0 +1,8 @@
+{
+  "version": 10,
+  "parent_version": 9,
+  "source": "10.cpp",
+  "status": "merged-experimental",
+  "sha256_utf8_lf": "72e12a6025e03473f40f25547a4d91e68fa11ea2912ec860cb982dfda6ededcb",
+  "description": "Merge remote version 9 with local objective-oriented C3 experiments"
+}
