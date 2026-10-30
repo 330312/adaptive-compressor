@@ -1,5 +1,5 @@
 // 自动生成：请修改算法或接口源码后运行 tools/make_submission.py。
-// hybrid SHA256 (UTF-8, LF): 617584c8d4dab6055f953627d1aa8569e2ceda29bad827e80e7046abd6b961cc
+// hybrid SHA256 (UTF-8, LF): 3adc984c460fa2bdcfd3c7d03a9f7421722c8b7f02894a7c4983c9f9f67e89ef
 
 // ---- include/strategy.hpp ----
 #include <cstdint>
@@ -173,6 +173,9 @@ struct Solver {
     long long pairChecks=0;
     int pairHits=0,simpleCuts=0,modCursor=0,modResumes=0;
     double pairMs=0;
+    bool useIncumbent=true;
+    int chainTried=0,chainHits=0;
+    double chainMs=0;
     vector<uint64_t> modKey; // 范围和候选的精确记录，续搜不依赖哈希碰撞概率。
     bool modPending=false; // 未完成的余数批次可以在其他方法试过后继续。
 
@@ -2185,6 +2188,78 @@ struct Solver {
         return {};
     }
 
+    // 在最好可行解附近尝试一组互相配合的替换，不要求试探中的每一步都可行。
+    // 先锁定一至两个降代价目标，再从释放空间/时间的候选池中贪心补足资源。
+    // 每次最多补八步；始终只在完整组合可行且严格降代价时更新 best。
+    // 失败、超时都丢弃副本，不影响已保存的答案；它是启发式，不是精确邻域枚举。
+    // 复用局部重选已经建立的评分池，避免为大规模输入额外扫描全部候选。
+    void improveIncumbent(const Pools& pool,Clock::time_point end) {
+        if(!found || Clock::now()>=end)return;
+        auto begin=Clock::now();end=min(end,deadline);
+        for(int pass=0;pass<2 && Clock::now()<end;++pass){
+            vector<int> donors;
+            vector<char> listed(n);
+            // 两类资源都留名额；不能只按总代价或单一资源挑配合对象。
+            for(int type:{1,2})for(int k=0;k<min(64,(int)pool[type].size());++k){
+                int i=pool[type][k].id;
+                if(!listed[i]){listed[i]=true;donors.push_back(i);}
+            }
+            bool changed=false;
+            int targets=min(24,(int)pool[0].size());
+            for(int p=0;p<targets && Clock::now()<end;++p){
+                for(int count=1;count<=2 && Clock::now()<end;++count){
+                    Solution cur=best;
+                    vector<char> locked(n);
+                    // 一次或两次收益替换：两项目标也可能共同支付一次腾挪的代价。
+                    for(int k=p;k<min(p+count,(int)pool[0].size());++k){
+                        auto goal=pool[0][k];int i=goal.id,j=goal.choice;
+                        if(obj[i].opt[j].cost>=obj[i].opt[cur.x[i]].cost)continue;
+                        replace(cur,i,j);locked[i]=true;
+                    }
+                    if(cur.cost>=best.cost)continue;
+                    ++chainTried;
+                    for(int step=0;step<=8 && Clock::now()<end;++step){
+                        if(feasible(cur)){
+                            // 从原始候选重算，只有验算后的可行改进才能进入全局答案。
+                            cur=evaluate(cur.x);
+                            if(feasible(cur) && better(cur,best)){
+                                save(cur);++chainHits;changed=true;
+                            }
+                            break;
+                        }
+                        if(step==8)break;
+                        int pick=-1,choice=-1;
+                        ld bestRatio=numeric_limits<ld>::infinity(),bestGain=0;
+                        i128 ds=max((i128)0,cur.s-capacity),dt=max((i128)0,cur.t-budget);
+                        for(int i:donors){
+                            if(locked[i])continue;
+                            const auto& old=obj[i].opt[cur.x[i]];
+                            for(int j=0;j<(int)obj[i].opt.size();++j){
+                                const auto& o=obj[i].opt[j];
+                                i128 dc=o.cost-old.cost;
+                                // 已花掉全部目标收益的试探不继续扩大；这里只限制启发式路径。
+                                if(cur.cost+dc>=best.cost)continue;
+                                i128 ns=max((i128)0,cur.s+o.s-old.s-capacity);
+                                i128 nt=max((i128)0,cur.t+o.t-old.t-budget);
+                                // 先用整数计算超限量的变化，避免大数相减后才转浮点。
+                                ld gain=(ld)(ds-ns)/spaceScale+(ld)(dt-nt)/timeScale;
+                                if(gain<=0)continue;
+                                ld ratio=(ld)dc/gain;
+                                if(ratio<bestRatio || (ratio==bestRatio && gain>bestGain)){
+                                    bestRatio=ratio;bestGain=gain;pick=i;choice=j;
+                                }
+                            }
+                        }
+                        if(pick<0)break;
+                        replace(cur,pick,choice);
+                    }
+                }
+            }
+            if(!changed)break;
+        }
+        chainMs+=chrono::duration<double,milli>(Clock::now()-begin).count();
+    }
+
     // 用离线二维前缀查询搜索不同对象的双点交换，不依赖小候选池。
     // 对当前 best 搜索不同对象的双点替换，只接受严格降代价且双预算仍可行的组合。
     // K 为替换总数；排序 O(K log K)，扫描最多使用本次剩余的 50ms。
@@ -2329,11 +2404,13 @@ struct Solver {
             if(smallComplete){polishMs=chrono::duration<double,milli>(Clock::now()-start).count();return;}
         }
         const size_t limit=200000;
+        Pools chainPool; // 复用最后一次有效评分；候选缩核后必须清空，不能沿用旧下标。
         // 先做完整候选上的局部改进，取得更紧的上界，再安全缩核。
         // 这样也保留已有搜索路径，避免候选减少后选组变化反而错过一次改进。
         for(int phase=0;phase<3;++phase){
             if(phase){
                 if(usePriceCut)pruneByPrice(end);
+                chainPool=Pools{};
                 ids.clear();for(int i=0;i<n;++i)if(obj[i].opt.size()>1)ids.push_back(i);
                 if(ids.empty()){smallComplete=true;break;}
                 // 只有确实能跑双点检查时才预留时间，避免大核白白损失搜索预算。
@@ -2371,8 +2448,14 @@ struct Solver {
                     if(end-Clock::now()>poolBudget+chrono::milliseconds(80))pool=buildPools(best,64,&ids);
                 }else if(++stale>=2)break;
             }
+            if(useIncumbent)chainPool=move(pool);
             if(smallComplete)break;
         }
+        // 先保留精确小核的机会，再用未耗尽的局部预算做多对象微调。
+        // 评分池不重复全量扫描；双点收尾预留的时间也不挪用。
+        if(useIncumbent && !smallComplete && !chainPool[0].empty()
+            && end-Clock::now()>chrono::milliseconds(5))
+            improveIncumbent(chainPool,min(end,Clock::now()+chrono::milliseconds(60)));
         if(usePair && !smallComplete)improvePair(ids,finish);
         polishMs=chrono::duration<double,milli>(Clock::now()-start).count();
     }
@@ -2557,6 +2640,7 @@ int main(int argc, char** argv) {
     int searchLimit = 1800;
     bool useMod=true,useRegret=true,usePriceCut=true,useShortlist=true;
     bool usePair=true,useSimpleCuts=true,useSchedule=true,useLowHash=false,useSmallShortlist=false;
+    bool useIncumbent=true;
     for (int i = 1; i < argc; ++i) {
         string arg = argv[i];
         if (arg == "--stats") stats = true;
@@ -2567,6 +2651,7 @@ int main(int argc, char** argv) {
         else if(arg=="--no-shortlist")useShortlist=false;
         else if(arg=="--pair")usePair=true;
         else if(arg=="--no-pair")usePair=false;
+        else if(arg=="--no-incumbent")useIncumbent=false;
         else if(arg=="--simple-cuts")useSimpleCuts=true;
         else if(arg=="--no-simple-cuts")useSimpleCuts=false;
         else if(arg=="--schedule")useSchedule=true;
@@ -2579,7 +2664,7 @@ int main(int argc, char** argv) {
             beamLimit = max(0, min(60000, atoi(argv[++i])));
         else if (arg == "--search-ms" && i + 1 < argc)
             searchLimit = max(0, min(60000, atoi(argv[++i])));
-        else { cerr << "Usage: baseline_hybrid [--fallback-input] [--stats] [--beam-ms 400] [--search-ms 1800] [--no-mod] [--no-regret] [--no-price-cut] [--no-shortlist] [--pair] [--simple-cuts] [--schedule] [--low-hash] [--small-shortlist]\n"; return 1; }
+        else { cerr << "Usage: baseline_hybrid [--fallback-input] [--stats] [--beam-ms 400] [--search-ms 1800] [--no-mod] [--no-regret] [--no-price-cut] [--no-shortlist] [--pair] [--no-incumbent] [--simple-cuts] [--schedule] [--low-hash] [--small-shortlist]\n"; return 1; }
     }
     int q;
     if (!(input >> q)) return 0;
@@ -2594,6 +2679,7 @@ int main(int argc, char** argv) {
         solver.useMod=useMod;solver.useRegret=useRegret;
         solver.usePriceCut=usePriceCut;solver.useShortlist=useShortlist;
         solver.usePair=usePair;solver.useSimpleCuts=useSimpleCuts;solver.useSchedule=useSchedule;
+        solver.useIncumbent=useIncumbent;
         solver.useLowHash=useLowHash;solver.useSmallShortlist=useSmallShortlist;
         if (!solver.read(hasFallback)) {
             cerr << "Case #" << tc << ": invalid input or no legal candidate\n";
@@ -2620,6 +2706,7 @@ int main(int argc, char** argv) {
                  << " mod_resumes=" << solver.modResumes << " mod_cursor=" << solver.modCursor
                  << " simple_cuts=" << solver.simpleCuts
                  << " pair_checks=" << solver.pairChecks << " pair_hits=" << solver.pairHits << " pair_ms=" << solver.pairMs
+                 << " chain_tried=" << solver.chainTried << " chain_hits=" << solver.chainHits << " chain_ms=" << solver.chainMs
                  << " stream_pairs=" << solver.streamPairs << " stream_complete=" << solver.streamComplete
                  << " small_complete=" << solver.smallComplete << " small_nodes=" << solver.smallNodes
                  << " sample_queries=" << solver.sampleQueries
