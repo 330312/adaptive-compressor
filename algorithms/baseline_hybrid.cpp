@@ -11,10 +11,16 @@ struct FastInput {
     char buf[size];
     int pos = 0, len = 0;
     bool good = true;
+    // 取出一个字节；缓冲区用完才调用 fread，避免每个字符一次系统读入。
+    // 返回 unsigned char 转成的非负整数，文件结束返回 EOF，二者不会混淆。
+    // 这个函数只移动读指针，是否把 EOF 视为读入失败由整数读取函数决定。
     int get() {
         if (pos == len) { len = fread(buf, 1, size, stdin); pos = 0; }
         return pos < len ? (unsigned char)buf[pos++] : EOF;
     }
+    // 跳过空白并读取一个十进制整数，写入 x；返回自身以支持连续 >>。
+    // T 可以是普通整数或 i128。若开始读取前已经到 EOF，则令 x=0 并将 good 置为 false。
+    // 这是面向题目规范输入的快速解析器，不负责完整校验输入格式和取值范围。
     template<class T> FastInput& operator>>(T& x) {
         int c;
         do { c = get(); } while (c != EOF && c <= ' ');
@@ -26,6 +32,8 @@ struct FastInput {
         x = neg ? (T)(-v) : (T)v;
         return *this;
     }
+    // 供 if(input) 或 if(!(input >> x)) 检查读取状态。
+    // good 只表示是否曾在开始读整数时遇到 EOF，不等价于候选是否合法。
     explicit operator bool() const { return good; }
 } input;
 
@@ -102,11 +110,17 @@ struct Solver {
     bool modPending=false; // 未完成的余数批次可以在其他方法试过后继续。
 
     // 目标相同后，依次比较空间、压缩时间、解压时间、方案编号。
+    // 比较同一对象的两个候选，返回 a 是否按题目完整决胜顺序严格更优。
+    // 顺序为 cost、s、t、d、原始方案编号；完全相同返回 false。
+    // 这里只比较目标，不检查双预算，也不能单独用它判断资源支配。
     static bool lessOption(const Option& a, const Option& b) {
         return tie(a.cost, a.s, a.t, a.d, a.id)
              < tie(b.cost, b.s, b.t, b.d, b.id);
     }
 
+    // 比较两份完整组合，先比较四项总量，再按对象输入顺序比较真实方案编号。
+    // a.x/b.x 必须是当前 obj 中的有效候选下标，不能拿删项前的下标调用。
+    // 不检查可行性，既用于可行解比较，也用于超限程度相同的起点决胜；耗时最坏 O(N)。
     bool better(const Solution& a, const Solution& b) const {
         auto ka = tie(a.cost, a.s, a.t, a.d);
         auto kb = tie(b.cost, b.s, b.t, b.d);
@@ -118,16 +132,24 @@ struct Solver {
         return false;
     }
 
+    // 用精确整数检查总空间、总压缩时间是否均未超预算，耗时 O(1)。
+    // 前提是 a 的汇总量来自合法候选；这里不重新扫描选择，也不再次检查单对象恢复时延。
     bool feasible(const Solution& a) const {
         return a.s <= capacity && a.t <= budget;
     }
 
     // V 只负责搜索方向；真正的预算检查始终用整数。
+    // 计算归一化超限指标 V：空间正超限/空间尺度 + 时间正超限/时间尺度。
+    // 尺度在 read 中设为 max(1,预算)，避免零预算除零；满足的资源项贡献为零。
+    // 只用于比较修复方向，浮点结果不能替代 feasible 的整数判定。
     ld violation(i128 s, i128 t) const {
         return (ld)max((i128)0, s - capacity) / spaceScale
              + (ld)max((i128)0, t - budget) / timeScale;
     }
 
+    // 根据完整选择 x 从头汇总 s/t/d/cost，并把选择复制进返回值，耗时 O(N)。
+    // x[i] 是候选数组下标；函数不替调用者检查下标或预算。
+    // 恢复枚举结果及最终输出前使用它，避免增量维护或状态编码出错后直接输出。
     Solution evaluate(const vector<int>& x) const {
         Solution a;
         a.x = x;
@@ -138,6 +160,9 @@ struct Solver {
         return a;
     }
 
+    // 将组合 a 中第 i 个对象改选候选 j，按新旧差值 O(1) 更新四项总量。
+    // 同时更新 a.x[i]，但不判断替换是否可行、是否改善，也不更新全局 best。
+    // 调用者必须先计算接受条件，并确保 a 原来的汇总值与当前选择一致。
     void replace(Solution& a, int i, int j) const {
         const auto& old = obj[i].opt[a.x[i]];
         const auto& now = obj[i].opt[j];
@@ -148,6 +173,9 @@ struct Solver {
         a.x[i] = j;
     }
 
+    // 统一登记完整组合：可行时维护全局 best/found，并记录首次可行时间。
+    // 不可行时，去重后只保留 V 最小的三个 near 起点，供后续修复使用。
+    // 可能复制选择向量，但不会修改传入的 a，也不会把不可行组合登记为答案。
     void save(const Solution& a) {
         if (feasible(a)) {
             if(!found)firstMs=chrono::duration<double,milli>(Clock::now()-begin).count();
@@ -156,6 +184,7 @@ struct Solver {
             return;
         }
         for (const auto& b : near) if (a.x == b.x) return;
+        // near 的排序规则：先比较浮点超限程度，V 相同时再按完整目标顺序决胜。
         auto closer = [&](const Solution& x, const Solution& y) {
             ld vx = violation(x.s, x.t), vy = violation(y.s, y.t);
             return vx != vy ? vx < vy : better(x, y);
@@ -168,12 +197,17 @@ struct Solver {
     }
 
     // mode：0 为价格选择，1/2/3 分别为最小代价/空间/时间起点。
+    // 逐对象独立选择并返回完整汇总组合，耗时 O(M)，不负责满足总预算或保存结果。
+    // mode=0 使用归一化价格分数；1、2、3 分别取最小代价、最小空间、最小时间。
+    // 价格模式要求 prices 已按当前候选顺序连续建立；ls/lt 是归一化坐标中的价格。
+    // 非价格模式同值时也调用 lessOption，保证起点的决胜顺序一致。
     Solution choose(int mode, ld ls = 0, ld lt = 0) const {
         vector<int> x(n, 0);
         double ps = (double)ls, pt = (double)lt;
         const Price* price=prices.data();
         for (int i = 0; i < n; ++i) {
             const auto& opt = obj[i].opt;
+            // 价格模式只读取连续缓存里的三个浮点数；真实目标值最后由 evaluate 汇总。
             auto score = [&](const Price& o) {
                 return o.value + ps * o.space + pt * o.time;
             };
@@ -204,6 +238,10 @@ struct Solver {
         return evaluate(x);
     }
 
+    // 原地修复一个可能超限的组合，最多按对象顺序扫描四遍。
+    // 每次只接受 V 严格下降的单对象替换，允许一种资源增加以换取另一种资源减少。
+    // 达到可行、整遍无变化或整例截止时停止；返回后的 a 仍可能不可行。
+    // 此函数不调用 save，外层应在检查 feasible 后登记结果。
     void repair(Solution& a) const {
         for (int pass = 0; pass < 4 && !feasible(a); ++pass) {
             bool changed = false;
@@ -231,6 +269,9 @@ struct Solver {
         }
     }
 
+    // 对已有可行组合做最多两遍单点改进，原地更新 a。
+    // 每次替换都保持两个预算成立，并按 lessOption 改善代价或同代价决胜项。
+    // 遇到整例截止提前返回；不枚举多点交换，也不单独更新全局 found 标记。
     void improve(Solution& a) const {
         for (int pass = 0; pass < 2; ++pass) {
             bool changed = false;
@@ -263,6 +304,11 @@ struct Solver {
     // 固定组外选择，联合重选 group 中的对象。成功前不修改 start。
     // 修复允许分批降低 V，不要求这一组对象独自消除全部超限。
     // 优化时保持可行；超时或没有改善时，start 不变。
+    // 联合重选 group 中的对象，组外沿用 start；group 传值后按输入位置排序。
+    // end 是绝对截止时间，width 是每层保留状态的目标上限，内部限制为 32～4096。
+    // start 可行时只接受保持可行的完整目标改进；不可行时可接受分批降低 V 的结果。
+    // 返回 true 仅表示本次 DP 完成，不保证修改了 start；false 也不表示原问题无解。
+    // 组内分桶会丢状态，因此这是启发式。结果由真实候选重算，调用者负责 save。
     bool beam(Solution& start, vector<int> group, Clock::time_point end, int width = 256) {
         ++beamTried;
         sort(group.begin(), group.end()); // 编号决胜按对象输入顺序比较
@@ -330,6 +376,8 @@ struct Solver {
             }
             if (next.empty()) return false;
             // 此时 rank 是父前缀的字典序排名，加上当前 optionId 即可决胜。
+            // 比较 next 中两个前缀：修复时先看用当前选择补齐后的整份 V，再看真实目标。
+            // rank 是父前缀的字典序排名，与本层 optionId 合起来即可比较编号序列。
             auto betterNext = [&](int x, int y) {
                 const auto& a = next[x]; const auto& z = next[y];
                 if (!keepBase && a.v != z.v) return a.v < z.v;
@@ -342,6 +390,7 @@ struct Solver {
                 iota(selected.begin(), selected.end(), 0);
             } else {
                 vector<char> used(next.size());
+                // 将 next[i] 放进本层保留集合；格子、极端状态和保底前缀可能重复，需统一去重。
                 auto add = [&](int i) {
                     if (!used[i]) { used[i] = true; selected.push_back(i); }
                 };
@@ -363,6 +412,7 @@ struct Solver {
                 vector<int> order(next.size());
                 iota(order.begin(), order.end(), 0);
                 for (int mode = 0; mode < 3; ++mode) {
+                    // mode=0 取综合排名，mode=1/2 优先取最省空间/时间的极端状态，保留资源多样性。
                     auto cmp = [&](int x, int y) {
                         if (mode == 1 && next[x].s != next[y].s) return next[x].s < next[y].s;
                         if (mode == 2 && next[x].t != next[y].t) return next[x].t < next[y].t;
@@ -374,6 +424,7 @@ struct Solver {
                 }
             }
             // 按前缀编号序列重新排名，下一层比较时只需两个整数。
+            // 只按选择序列重新分配 rank，不改变状态的真实资源；下一层不必复制整条路径作决胜。
             sort(selected.begin(), selected.end(), [&](int x, int y) {
                 return make_pair(next[x].rank, opt[next[x].choice].id)
                      < make_pair(next[y].rank, opt[next[y].choice].id);
@@ -425,6 +476,10 @@ struct Solver {
 
     // 每个阶段评分一次。对象不是仅按“能省多少”排名，还要计入实际超限、
     // 代价增加及对另一种紧张资源的需求。choice 只作为选组提示，不限制 DP。
+    // 为组合 a 建立四类选组评分池：直接收益、释放空间、释放时间、价格不确定性。
+    // scope 为空时扫描全部对象，否则只重评其中的对象下标；不修改 a 或候选。
+    // limit 用于控制每类池保留规模，不表示最终必须选入多少对象。
+    // Candidate.id 是对象数组下标，choice 只是预测资源需求的提示，后续搜索仍枚举全部候选。
     Pools buildPools(const Solution& a, int limit, const vector<int>* scope = nullptr) const {
         Pools pool;
         bool repairing = !feasible(a);
@@ -476,6 +531,7 @@ struct Solver {
                 pool[3].push_back({score,i,pick==a.x[i]?alternate:pick});
             }
         }
+        // 评分越大越优先，同分按对象下标稳定决胜，供截取和排序共用。
         auto cmp = [](const Candidate& x, const Candidate& y) {
             return x.score != y.score ? x.score > y.score : x.id < y.id;
         };
@@ -490,6 +546,10 @@ struct Solver {
         return pool;
     }
 
+    // 从可调整对象 ids 中挑选至多 limit 个对象，返回对象下标列表，不直接改方案。
+    // 先取目标对象，再按预计缺少的空间/时间加入配合者；奇数轮补充价格不确定对象。
+    // round 改变排名起点和固定随机序列，减少重复选组；随机补充不超过实际组大小的 5%。
+    // 返回组可能不足 limit，也未保证有序；枚举函数会按自身需要排序。
     vector<int> selectGroup(const Solution& a, const Pools& pool, const vector<int>& ids,
                             int limit, int round) const {
         if ((int)ids.size() <= limit) return ids;
@@ -498,6 +558,8 @@ struct Solver {
         int randomCount = limit / 20; // 随机对象至多 5%，小组可以完全不随机
         int rankedLimit = limit - randomCount;
         i128 predictedS = a.s, predictedT = a.t;
+        // 尝试加入一个尚未选中的对象。predict=true 时累加提示替换的资源差值，
+        // 仅用于估计还需要哪些配合者，不会真正改变 a；重复或名额已满返回 false。
         auto add = [&](const Candidate& candidate, bool predict) {
             int i = candidate.id;
             if (used[i] || (int)group.size() >= rankedLimit) return false;
@@ -511,6 +573,7 @@ struct Solver {
             }
             return true;
         };
+        // 从指定评分池按本轮轮转顺序取对象；重复项不占成功取出的名额。
         auto take = [&](int kind, int count, bool predict) {
             const auto& v = pool[kind];
             int taken = 0;
@@ -555,6 +618,10 @@ struct Solver {
         return group;
     }
 
+    // 管理分阶段近似搜索，在 beamLimit 与整例 deadline 的共同预算内运行。
+    // 以 best 或 near 为起点，依次尝试最多 1000、160、16 个对象的联合重选。
+    // 第一阶段全量评分，后续主要重评评分靠前及已尝试对象，避免反复扫描百万候选。
+    // 通过 save 维护全局答案；部分修复结果可留给下一阶段，超时不代表不可行。
     void largeSearch() {
         if (beamLimit <= 0) return;
         auto begin = Clock::now(), end = min(deadline,begin + chrono::milliseconds(beamLimit));
@@ -567,6 +634,7 @@ struct Solver {
         }
         if (ids.empty() || (!found && near.empty())) return;
         vector<Solution> starts = near;
+        // 优先修复超限较少的起点；V 相同时选完整目标较好的起点。
         sort(starts.begin(), starts.end(), [&](const Solution& a, const Solution& b) {
             ld va = violation(a.s, a.t), vb = violation(b.s, b.t);
             return va != vb ? va < vb : better(a, b);
@@ -580,6 +648,7 @@ struct Solver {
         Pools pool = buildPools(found ? best : starts[seed], min(1000, (int)ids.size()));
         vector<int> shortlist;
         vector<char> listed(n);
+        // 把评分池或实际选组出现过的对象加入后续重评范围，listed 保证只记录一次。
         auto remember = [&](int i) {
             if (!listed[i]) { listed[i] = true; shortlist.push_back(i); }
         };
@@ -617,6 +686,11 @@ struct Solver {
         if (found && beamHit) improve(best);
     }
 
+    // 从全局快读器读取一例输入，建立 obj，汇总每个候选的最终大小及两类时间。
+    // 过滤阶段链错误、恢复时延超限、单项资源超过全局预算的候选，再计算 i128 代价。
+    // 为价格搜索建立归一化指标：代价减去本组最小值，再除以全体代价变化范围。
+    // 返回 false 表示读入失败或有对象没有可用候选，不表示一般组合搜索已经证明无解。
+    // 阶段字段 input 是局部的输入大小，::input 才是全局 FastInput 对象。
     bool read() {
         ll c, b, wr, wc, ws;
         input >> n >> c >> b >> wr >> wc >> ws;
@@ -681,6 +755,9 @@ struct Solver {
 
     // 安全支配删除：资源都不更多，且完整决胜顺序更优时，才可替代。
     // 不按浮点价格或“接近”关系删除候选。
+    // 在每个对象内部删除被安全支配的候选，原地压缩 opt，耗时 O(Σm_i²)。
+    // 替代者必须空间、压缩时间、代价都不更差，且完整目标顺序严格更优。
+    // 只删除有证明可替代的选项；调用时尚未建立答案，压缩后的下标由后续重新选择。
     void simplify() {
         vector<char> keep;
         for (auto& item : obj) {
@@ -704,6 +781,11 @@ struct Solver {
 
     // 其余对象即使各取最小资源，该候选仍超预算，就不可能出现在可行解里。
     // 删除后立即更新下界，使一个对象的确定选择继续约束其他对象。
+    // 检查并传播联合资源必要条件，允许安全删除候选和固定对象，最多传播八遍。
+    // 对每个非负方向 (a,b)，维护各组 min(a*s+b*t)；与预算比较得到删项依据。
+    // 同时更新 lowerSpace/lowerTime 与候选试探所用的紧方向 tightS/tightT。
+    // 返回 false 表示必要条件已证实无可行组合；true 只表示没有被这些条件排除。
+    // 在保存搜索起点之前调用；调用者随后重新 choose，不能沿用删项前的下标。
     bool resourceBounds() {
         vector<i128> ms(n), mt(n);
         i128 sumS=0,sumT=0;
@@ -721,6 +803,7 @@ struct Solver {
             span[i]=(ld)(hiS-ms[i])/spaceScale+(ld)(hiT-mt[i])/timeScale;
         }
         // 大影响对象先处理，减少下界传播需要的扫描次数。
+        // 优先传播资源变化幅度大的对象，使其删项引起的下界变化尽早约束其他对象。
         sort(order.begin(),order.end(),[&](int x,int y){
             return span[x]!=span[y]?span[x]>span[y]:x<y;
         });
@@ -728,6 +811,9 @@ struct Solver {
         // 任意非负整数 a、b 都给出必要条件 sum(a*s+b*t)<=a*C+b*B。
         // 下界取每组最小加权资源；排除一个候选时，其他组仍按最乐观情况计算。
         vector<pair<ll,ll>> cuts={{1,0},{0,1},{1,1}};
+        // 加入一个非负整数资源方向：先约分，再按需补充连分数给出的小整数方向。
+        // 大系数缩小只是在选另一个必要条件方向；不对候选资源进行舍入。
+        // 最后去重，避免对同一方向重复扫描所有候选。
         auto addCut=[&](ll a,ll b){
             ll g=gcd(a,b);a/=g;b/=g;
             if(useSimpleCuts){
@@ -765,6 +851,7 @@ struct Solver {
             const auto& opt=obj[order[p]].opt;
             vector<int> sorted(opt.size()),hull;
             iota(sorted.begin(),sorted.end(),0);
+            // 按空间、时间排序后建立资源下凸包，边法向量描述候选之间的资源取舍。
             sort(sorted.begin(),sorted.end(),[&](int x,int y){return tie(opt[x].s,opt[x].t)<tie(opt[y].s,opt[y].t);});
             for(int j:sorted){
                 if(!hull.empty() && (opt[j].s==opt[hull.back()].s || opt[j].t>=opt[hull.back()].t))continue;
@@ -806,6 +893,8 @@ struct Solver {
             }
             if(maxGap>limit[h]-sum[h])canPrune=true;
         }
+        // 由当前加权资源下界 U 和余量 H=a*C+b*B-U 推出总空间/时间的必要下界。
+        // 这些是分别成立的下界，不承诺存在一个组合能同时取到每个最小值。
         auto recordBounds=[&](){
             lowerSpace=sum[0];lowerTime=sum[1];
             for(int h=0;h<q;++h){
@@ -821,6 +910,7 @@ struct Solver {
             bool changed=false;
             for(int i:order){
                 auto& opt=obj[i].opt;size_t old=opt.size();
+                // 任何一个已维护的方向都足以证实候选不可行；谓词内只读下界，删后再更新。
                 opt.erase(remove_if(opt.begin(),opt.end(),[&](const Option& o){
                     for(int h=0;h<q;++h){
                         auto [a,b]=cuts[h];
@@ -845,6 +935,11 @@ struct Solver {
 
     // 小规模 DFS：不离散化资源。完整搜完才标记 smallComplete。
     // N=20、每组10项仍可能很难，因此同时限制节点和时间。
+    // 在 ids 上做不离散化资源的分支限界，组外采用逐对象最小代价选择。
+    // 调用者通常传入全部可调整对象，组外因此都是固定对象；否则结果只针对该固定子问题。
+    // 后缀四项最小值用于乐观剪枝，找到叶子时调用 save 更新全局答案。
+    // 同时受传入绝对截止、500ms 阶段预算和累计 300 万节点限制。
+    // 无返回值；smallComplete 仅在完整搜完时为 true，到时退出不能声称最优或无解。
     void exactSmall(const vector<int>& ids, Clock::time_point deadline) {
         int k=ids.size();
         vector<i128> s(k + 1), t(k + 1), c(k + 1), d(k + 1);
@@ -855,6 +950,7 @@ struct Solver {
             for (const auto& o : opt) { ms = min(ms,o.s); mt = min(mt,o.t); mc = min(mc,o.cost); md = min(md,o.d); }
             s[i]=s[i+1]+ms; t[i]=t[i+1]+mt; c[i]=c[i+1]+mc; d[i]=d[i+1]+md;
             order[i].resize(opt.size()); iota(order[i].begin(),order[i].end(),0);
+            // 先尝试局部目标更好的候选，争取较早取得上界，加强后续分支剪枝。
             sort(order[i].begin(),order[i].end(),[&](int x,int y){return lessOption(opt[x],opt[y]);});
         }
         auto end = min(deadline,Clock::now() + chrono::milliseconds(500));
@@ -864,6 +960,9 @@ struct Solver {
             const auto&o=obj[i].opt[cur.x[i]];
             cur.s-=o.s;cur.t-=o.t;cur.d-=o.d;cur.cost-=o.cost;
         } // 只保留组外固定部分；DFS 不会递归遍历固定对象。
+        // cur 的汇总量只包含组外和已选前缀，i 是下一个组内对象位置。
+        // 剩余最小资源仍超预算，或乐观目标已输给 best 时剪枝；叶子才是一份完整组合。
+        // 回溯撤销四项汇总；选择下标会在下一分支覆盖，不需复制整个向量。
         function<void(int)> dfs = [&](int i) {
             if (stopped) return;
             ++smallNodes;
@@ -889,12 +988,16 @@ struct Solver {
     static constexpr size_t streamLimit = size_t(1)<<25; // 每半至多约 3355 万组合，只流式访问。
     struct Half { i128 s, t, cost, d; uint32_t code; };
 
-    // 按原输入顺序切分，并找两半枚举量最均衡的位置。
+    // 按传入 group 的顺序切分，并找两半枚举量最均衡的位置。
     // 超限时直接拒绝；不会只枚举一部分却声称精确。
+    // 只估算组合数，不枚举方案：在 group 的现有顺序中寻找最均衡的两半。
+    // 返回切分位置 p，左侧为 [0,p)，右侧为 [p,k)；空半边的组合数视为 1。
+    // 两半均必须不超过 limit，无合法切分返回 -1；模搜索可能先打乱 group 的顺序。
     int splitCore(const vector<int>& group, size_t limit) const {
         int k = group.size(), split = -1;
         size_t bestCount = limit + 1;
         vector<size_t> prefix(k+1,1), suffix(k+1,1);
+        // 把超过上限的乘积饱和为 limit+1，既能判准入，又避免直接乘法溢出；候选数 b 非零。
         auto multiply = [&](size_t a,size_t b) { return a > limit/b ? limit+1 : a*b; };
         for (int i=0;i<k;++i) prefix[i+1]=multiply(prefix[i],obj[group[i]].opt.size());
         for (int i=k-1;i>=0;--i) suffix[i]=multiply(suffix[i+1],obj[group[i]].opt.size());
@@ -909,6 +1012,11 @@ struct Solver {
     // 右半按时间加入树状数组，查询剩余空间内代价最优的右半状态。
     // 不要求资源之间有等式关系，余量、扰动、多阶段方案统一处理。
     // 返回“是否完整搜索结束”，与“是否找到解”是两个不同概念。
+    // 对 group 枚举全部候选，组外固定为 start 的选择；end 为绝对截止时间。
+    // 用右半时间扫描和空间树状数组求双预算内的最优配对，完整决胜也用整数比较。
+    // 有可行结果时按需改善 start，并通过 save 维护全局 best；中断前也可能已有改进。
+    // 返回值只表示是否完整搜完，而非是否找到解；完整搜完但没有解也会返回 true。
+    // 只有 group 覆盖全部可调整对象时，完整结果才能推广为全局最优或不可行证明。
     bool exactCore(Solution& start, vector<int> group, Clock::time_point end) {
         sort(group.begin(),group.end());
         int k=group.size(), mid=splitCore(group,coreLimit);
@@ -920,11 +1028,14 @@ struct Solver {
             const auto& opt=obj[group[p]].opt;
             c+=opt[start.x[group[p]]].s; b+=opt[start.x[group[p]]].t;
             choices[p].resize(opt.size()); iota(choices[p].begin(),choices[p].end(),0);
+            // 用方案编号的升序排名作混合进制数字，使编码顺序与该半边编号字典序一致。
             sort(choices[p].begin(),choices[p].end(),[&](int x,int y){return opt[x].id<opt[y].id;});
         }
         if (c<0 || b<0) return true; // 连组外资源都超预算，本核心不可能修好。
         bool stopped=false;
         size_t nodes=0;
+        // 枚举 group[lo,hi) 的半边状态，写入 v；候选按 optionId 排名后编码。
+        // 先用剩余最小空间/时间剪掉不可能符合组内预算的前缀，超时则设置 stopped。
         auto enumerate=[&](int lo,int hi,vector<Half>& v) {
             size_t count=1;
             for(int p=lo;p<hi;++p) count*=choices[p].size();
@@ -935,6 +1046,8 @@ struct Solver {
                 for(const auto&o:obj[group[p]].opt){ms=min(ms,o.s);mt=min(mt,o.t);}
                 minS[p]=minS[p+1]+ms; minT[p]=minT[p+1]+mt;
             }
+            // h 是已选半边前缀的真实总量与混合进制编码；到 hi 才写入半边表。
+            // 每个状态独立传值，不修改完整起点，编码中的数字是 choices 内的排名。
             function<void(int,Half)> dfs=[&](int p,Half h) {
                 if(stopped)return;
                 if((++nodes&4095)==0 && Clock::now()>=end){stopped=true;return;}
@@ -956,12 +1069,16 @@ struct Solver {
         // 排序不能中途打断。剩余时间很少时，避免再开始一大批可选排序。
         if(end!=Clock::time_point::max() && chrono::duration_cast<chrono::milliseconds>(end-Clock::now()).count()
             < 15+(ll)(left.size()+right.size())/4000)return false;
+        // 左时间递减使允许的右时间不断增大；右表升序加入树状数组，避免重复插入。
         sort(left.begin(),left.end(),[](const Half& x,const Half& y){return x.t>y.t;});
+        // 右表由小到大提供时间扫描顺序，符合当前时间上限的状态只插入一次。
         sort(right.begin(),right.end(),[](const Half& x,const Half& y){return x.t<y.t;});
         vector<i128> coord; coord.reserve(right.size());
         for(const auto& h:right)coord.push_back(h.s);
         sort(coord.begin(),coord.end()); coord.erase(unique(coord.begin(),coord.end()),coord.end());
         vector<int> bit(coord.size()+1,-1);
+        // 比较右表下标对应的完整目标；y=-1 表示树状数组节点尚无候选。
+        // 右半 code 按输入位置和有序 optionId 编码，所以同四项总量时可直接比较 code。
         auto betterHalf=[&](int x,int y){
             if(y<0)return true;
             const auto&a=right[x];const auto&z=right[y];
@@ -990,6 +1107,8 @@ struct Solver {
         }
         if(li>=0){
             vector<int> x=start.x;
+            // 从低位依次取混合进制数字，再通过 choices 把排名还原成 obj.opt 的实际下标。
+            // 只覆盖组内相应半边，组外选择继续保留 start.x。
             auto decode=[&](uint32_t code,int lo,int hi){
                 for(int p=hi-1;p>=lo;--p){
                     x[group[p]]=choices[p][code%choices[p].size()]; code/=choices[p].size();
@@ -1008,6 +1127,11 @@ struct Solver {
     // 模筛选四列表：适用于能证明某项资源总量落在窄区间内的情况。
     // 区间来自整数下界，不假设 s+t 固定，也不依赖生成器参数。
     // 每轮只搜索部分余数，失败不代表无解；最后仍按两个真实预算验算。
+    // 在已证明的窄资源区间内做四列表模筛选，组外仍固定为 start 的选择。
+    // 只访问部分余数/分组，因此返回 false 包含不适用、超时和未命中，不是无解证明。
+    // 返回 true 表示本次至少命中一份实际可行解；start 保存本次发现的较优组合，
+    // 全局 best 则由 save 保证不退步。续搜进度由 modKey/modCursor/modPending 管理。
+    // 小表、右表、累计配对数及绝对截止共同限制投入；找到解后只追加有限优化工作。
     bool modularCore(Solution& start, vector<int> group, Clock::time_point end) {
         modPending=false;
         const size_t tableLimit=size_t(1)<<18,pairLimit=1600000;
@@ -1024,6 +1148,9 @@ struct Solver {
         if(c<0 || b<0)return false;
         i128 ws=capacity-lowerSpace,wt=budget-lowerTime;
         if(c/(ws+1)<8 && b/(wt+1)<8)return false;
+        // 分别评估空间或时间轴：减去各组最小值，再除以所有组内差值的 gcd。
+        // 返回 {整数上界, 区间宽度, gcd, 总跨度/gcd}，用于选择更值得分桶的坐标轴。
+        // gcd=0 表示该轴没有可变差值；这里只换坐标，不修改真实候选资源。
         auto normalized=[&](bool space){
             i128 base=0,span=0;ll g=0;
             for(int i:group){
@@ -1066,6 +1193,8 @@ struct Solver {
         mt19937 rng(20261025);
         bool hit=false;
         long long stopAt=workLimit;
+        // 将整数键混合成 64 位哈希，用于槽位、标签和位过滤器；最终仍核对真实资源键。
+        // 不用于修改资源数值，也不用于判定两个方案在数学上相等。
         auto hashValue=[](uint64_t x){
             x+=0x9e3779b97f4a7c15ULL;
             x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;
@@ -1096,6 +1225,8 @@ struct Solver {
             array<vector<Entry>,4> part;
             bool stopped=false;size_t nodes=0;
             for(int h=0;h<4;++h){
+                // 枚举第 h 段：x 使用去公共量并除 gcd 的坐标，y 保留另一资源的真实值。
+                // 只保留不超过组内预算的前缀；编码按该段各对象的实际候选数累积。
                 function<void(int,Entry)> dfs=[&](int p,Entry z){
                     if(stopped)return;
                     if((++nodes&4095)==0 && Clock::now()>=end){stopped=true;return;}
@@ -1126,6 +1257,10 @@ struct Solver {
                 vector<int> pos=begin[h];
                 for(int j=0;j<(int)v.size();++j)order[h][pos[(v[j].x/unit)&mask]++]=j;
             }
+            // 生成第 h 个半边在指定商余数桶内的真实配对，consume 决定如何处理每一对。
+            // 考虑两段余数相加的进位，再用真实配对的商重新过滤，不能只把两段商相加。
+            // 返回 -1 表示截止或配对预算耗尽，0 表示本次遍历结束，1 表示回调请求提前停止。
+            // 这些返回码是枚举控制信号，不直接代表找到了可行解。
             auto visit=[&](int h,const vector<int>& residues,auto consume){
                 const auto& a=part[h*2];const auto& v=part[h*2+1];
                 for(int i=0;i<(int)a.size();++i){
@@ -1162,12 +1297,16 @@ struct Solver {
                 vector<Pair> rightPairs;
                 rightPairs.reserve(min(pairLimit,(size_t)(pairs/mod)*rightResidues.size()+100));
                 bool overflow=false;
+                // 右半消费者：收集状态建表；达到表大小上限时返回 true，让 visit 停止这一批。
                 int status=visit(1,rightResidues,[&](Pair z){
                     if(rightPairs.size()==pairLimit){overflow=true;return true;}
                     rightPairs.push_back(z);return false;
                 });
                 if(status<0)return hit;
                 if(overflow || rightPairs.empty()){modCursor=serial+1;continue;}
+                // 把左右半的四段编码恢复为完整选择，整数重算并验算双预算，再维护本次和全局答案。
+                // 首次命中后缩短后续搜索预算，避免为继续降代价耗尽收尾时间。
+                // 返回 false 表示让 visit 继续枚举，即使命中了也如此；是否找到解看 hit/found。
                 auto restore=[&](const Pair& l,const Pair& rr){
                     vector<int> x=start.x;uint32_t code[4]={l.a,l.b,rr.a,rr.b};
                     for(int h=0;h<4;++h)for(int p=cut[h+1]-1;p>=cut[h];--p){
@@ -1208,6 +1347,8 @@ struct Solver {
                         if(!slots[p] || rightPairs[j].y<rightPairs[(uint32_t)slots[p]-1].y)
                             slots[p]=(uint64_t(tag)<<32)|uint32_t(j+1);
                     }
+                    // 左半消费者：查找右表中可配合的状态，另一预算通过后交给 restore 验算。
+                    // restore 命中后仍返回 false 以继续有限优化，不能把回调返回值当作命中标志。
                     status=visit(0,vector<int>{r},[&](Pair l){
                         ll target=capX-l.x;uint64_t h=hashValue(target);uint32_t tag=h>>32;
                         size_t p=h&(size-1),f=tag&mask;
@@ -1227,6 +1368,8 @@ struct Solver {
                         while(slots[p]>=0 && rightPairs[slots[p]].x!=rightPairs[j].x)p=(p+1)&(size-1);
                         if(slots[p]<0 || rightPairs[j].y<rightPairs[slots[p]].y)slots[p]=j;
                     }
+                    // 左半消费者：查找右表中可配合的状态，另一预算通过后交给 restore 验算。
+                    // restore 命中后仍返回 false 以继续有限优化，不能把回调返回值当作命中标志。
                     status=visit(0,vector<int>{r},[&](Pair l){
                         ll target=capX-l.x;size_t p=hashValue(target)&(size-1);
                         while(slots[p]>=0 && rightPairs[slots[p]].x!=target)p=(p+1)&(size-1);
@@ -1236,14 +1379,18 @@ struct Solver {
                     // 窄区间：右表按 x 排序，前缀最小 y 同时处理两个预算。
                     if(end!=Clock::time_point::max() && chrono::duration_cast<chrono::milliseconds>(end-Clock::now()).count()
                         < 10+(ll)rightPairs.size()/5000)return hit;
+                    // 按分桶轴 x 升序建前缀最小 y，随后同时满足 x 上限与另一资源预算。
                     sort(rightPairs.begin(),rightPairs.end(),[](const Pair& a,const Pair& b){return a.x<b.x;});
                     vector<int> bestPrefix(rightPairs.size());int best=0;
                     for(int j=0;j<(int)rightPairs.size();++j){
                         if(rightPairs[j].y<rightPairs[best].y)best=j;
                         bestPrefix[j]=best;
                     }
+                    // 左半消费者：查找右表中可配合的状态，另一预算通过后交给 restore 验算。
+                    // restore 命中后仍返回 false 以继续有限优化，不能把回调返回值当作命中标志。
                     status=visit(0,vector<int>{r},[&](Pair l){
                         auto it=upper_bound(rightPairs.begin(),rightPairs.end(),capX-l.x,
+                            // 返回首个 z.x 大于查询上限的位置，前一个前缀包含全部可用右状态。
                             [](ll x,const Pair& z){return x<z.x;});
                         if(it==rightPairs.begin())return false;
                         const auto& rr=rightPairs[bestPrefix[it-rightPairs.begin()-1]];
@@ -1261,6 +1408,11 @@ struct Solver {
     // 四段折半：只保存四张小表，用堆按时间生成两半的组合。
     // 左半时间递减，右半时间递增；所有已满足时间的右状态中，只需记最小空间。
     // 它精确检查可行性，不比较全部可行组合的目标值。
+    // 对 group 做四段流式可行性搜索，组外固定；halfLimit 限制两半组合数而非小表大小。
+    // 四张小表保留完整真实状态，大半边按时间逐个生成，只维护可配合右状态的最小空间。
+    // 命中时更新 start、调用 save 并返回 true；找到第一份可行解就停，不追求最小代价。
+    // 返回 false 可能是不适用、超时或搜完无解，需结合 streamComplete 区分。
+    // 只有覆盖全部可调整对象并完整扫完，才能据 streamComplete 判整个问题不可行。
     bool streamCore(Solution& start, const vector<int>& group, Clock::time_point end, size_t halfLimit=streamLimit) {
         int mid=splitCore(group,halfLimit),k=group.size();
         if(mid<0 || Clock::now()>=end)return false;
@@ -1287,6 +1439,8 @@ struct Solver {
         bool stopped=false;
         size_t nodes=0;
         for(int h=0;h<4;++h){
+            // 为第 h 段枚举真实状态；exchange 决定是否交换空间/时间的角色。
+            // 前缀已超任一组内预算就不继续，只有完整到达本段末尾才放入小表。
             function<void(int,Entry)> dfs=[&](int p,Entry a){
                 if(stopped)return;
                 if((++nodes&4095)==0 && Clock::now()>=end){stopped=true;return;}
@@ -1301,6 +1455,7 @@ struct Solver {
             };
             dfs(cut[h],{0,0,0});
             if(stopped || part[h].empty())return false;
+            // 小表按扫描轴排序；固定另一段的状态后，可直接形成一条有序配对行。
             sort(part[h].begin(),part[h].end(),[](const Entry& x,const Entry& y){
                 return tie(x.t,x.s,x.code)<tie(y.t,y.s,y.code);
             });
@@ -1320,19 +1475,29 @@ struct Solver {
             uint64_t base=0;
             unsigned shift=0;
             size_t cell=0;
+            // 堆比较器：让统一整数 key 最小的行位于堆顶。
+            // 降序流使用 limit-t 作为 key，因此小 key 对应更大的真实时间。
             bool cmp(int x,int y)const{return key[x]>key[y];}
+            // 把第 i 行当前待访问元素挂入对应高位桶的链表，不直接插入当前桶的小堆。
+            // 每行只有一个活跃元素，next 保存同桶的下一行下标。
             void enqueue(int i){
                 size_t h=key[i]>>shift;
                 next[i]=head[h];head[h]=i;
             }
+            // 当前堆为空时，跳过空桶，把下一个非空桶的所有活跃行一次建成小根堆。
+            // 各行 key 单调增加，故 cell 只向后推进；所有桶耗尽后 heap 保持空。
             void prepare(){
                 if(!heap.empty())return;
                 while(cell<head.size() && head[cell]<0)++cell;
                 if(cell==head.size())return;
                 for(int i=head[cell];i>=0;i=next[i])heap.push_back(i);
                 head[cell]=-1;
+                // 堆内存的是行下标，实际顺序统一交给 cmp 比较该行的当前 key。
                 make_heap(heap.begin(),heap.end(),[&](int x,int y){return cmp(x,y);});
             }
+            // 建立两张按 t 升序小表的配对流，只访问 after < t_a+t_b <= limit 的组合。
+            // 每行固定一个 a 状态，用二分定位 b 的合法范围；descending 决定行内前进方向。
+            // 仅保存每行当前元素与桶头，不物化两表的整个笛卡尔积；构造完成后即可查询堆顶。
             Stream(const vector<Entry>& a,const vector<Entry>& b,ll limit,bool descending,ll after=-1)
                 :a(a),b(b),limit(limit),after(after),descending(descending){
                 if(limit<=after)return;
@@ -1340,8 +1505,10 @@ struct Solver {
                 for(int i=0;i<(int)a.size();++i){
                     if(a[i].t>limit)continue;
                     int lo=after>=a[i].t ? upper_bound(b.begin(),b.end(),after-a[i].t,
+                        // 排除总时间不大于 after 的前缀，保证流只访问严格位于区间内的状态。
                         [](ll t,const Entry& e){return t<e.t;})-b.begin():0;
                     int hi=upper_bound(b.begin(),b.end(),limit-a[i].t,
+                        // 取总时间不超过 limit 的末端，使每行合法位置为 [lo,hi)。
                         [](ll t,const Entry& e){return t<e.t;})-b.begin();
                     if(lo>=hi)continue;
                     pairs+=hi-lo;
@@ -1363,8 +1530,14 @@ struct Solver {
                 }
                 prepare();
             }
+            // 判断流是否耗尽。构造和 pop 都会调用 prepare，因此无需调用者手动装载下一桶。
             bool empty()const{return heap.empty();}
+            // 只读当前最早待处理的配对，不推进流；调用前必须保证 !empty()。
+            // 返回内部引用，后续 pop 可能改变其内容，需要保留时应复制 Item。
             const Item& top()const{return row[heap[0]];}
+            // 取出并返回当前配对，再推进同一行的 b 下标，保持每行最多一个活跃元素。
+            // 新元素仍在当前桶时原地向下调整堆；跨桶时先挂入桶链表，行结束则从堆中移除。
+            // 最后 prepare 下一桶。调用前必须保证非空，返回值仍是推进之前的旧配对。
             Item pop(){
                 int cur=heap[0];Item z=row[cur];
                 int j=z.y+(descending?-1:1);
@@ -1411,6 +1584,7 @@ struct Solver {
             borders.push_back((ll)max((ld)-1,min((ld)b,floorl(target+q*sigma/2))));
         sort(borders.begin(),borders.end());borders.erase(unique(borders.begin(),borders.end()),borders.end());
         vector<int> bands(borders.size()-1);iota(bands.begin(),bands.end(),0);
+        // 只改变互不重叠时间区间的访问次序：先搜估计位置附近；不据概率估计删区间。
         sort(bands.begin(),bands.end(),[&](int x,int y){
             return fabsl(((ld)borders[x]+borders[x+1])/2-target)
                  < fabsl(((ld)borders[y]+borders[y+1])/2-target);
@@ -1433,6 +1607,7 @@ struct Solver {
             for(int i=0;i<(int)part[2].size();++i){
                 if(part[2][i].t>rightAfter)continue;
                 int j=upper_bound(part[3].begin(),part[3].end(),rightAfter-part[2][i].t,
+                    // 查询整个右前缀的时间上限，再用 prefix 找其中空间最小的真实状态。
                     [](ll t,const Entry& e){return t<e.t;})-part[3].begin();
                 if(!j)continue;
                 j=prefix[j-1];
@@ -1470,6 +1645,11 @@ struct Solver {
     // 右半按时间排序，前缀最小空间可回答“有没有可行搭配”，每次 O(log M)。
     // 左半每次只改一个对象，O(1) 更新资源，因此能查询远多于 M 个组合。
     // 这里只找可行解，不声称已遍历全部组合，也不要求恰好取满任何预算。
+    // 固定组外选择，在一个较大核心中“右半精确建表 + 左半随机游走”寻找可行解。
+    // group 中应只包含至少有两个候选的对象，保证左半随机换项时存在其他选择。
+    // 右半状态数不超过 coreLimit，左半每次改一个对象并用剩余双预算查询右表。
+    // 返回 true 才会更新 start 并 save；false 包含不可建表、超时及有限采样未命中。
+    // 它不完整枚举左半，不证明无解或目标最优；查询次数还有独立工作量上限。
     bool sampleCore(Solution& start, vector<int> group, Clock::time_point end) {
         sort(group.begin(),group.end());
         int k=group.size(), mid=k;
@@ -1487,6 +1667,8 @@ struct Solver {
         vector<Entry> right;right.reserve(count);
         bool stopped=false;
         size_t nodes=0;
+        // 仅枚举 [mid,k) 的右半；记录资源和选择编码即可，暂不保存目标代价。
+        // 通过前缀预算过滤保证紧凑的 int64 资源记录安全，最终命中仍用 i128 重新汇总。
         function<void(int,Entry)> dfs=[&](int p,Entry h){
             if(stopped)return;
             if((++nodes&4095)==0 && Clock::now()>=end){stopped=true;return;}
@@ -1501,6 +1683,7 @@ struct Solver {
         };
         dfs(mid,{0,0,0});
         if(stopped || right.empty())return false;
+        // 保留完整右表，只按时间排序；每个时间前缀随后维护可用的最小空间及其编码。
         sort(right.begin(),right.end(),[](const Entry& x,const Entry& y){return x.t<y.t;});
         vector<ll> times(right.size()),space(right.size());
         vector<uint32_t> codes(right.size());
@@ -1520,6 +1703,8 @@ struct Solver {
         for(uint64_t v=range;v;v>>=1)++rangeBits;
         int buckets=1<<bucketBits,shift=max(0,rangeBits-bucketBits);
         ll lo=times.front();
+        // 把不小于 lo 的时间映射到查询索引桶；低于 lo 的查询由调用者单独处理。
+        // 桶只缩短 upper_bound 的范围，所有真实时间和前缀最小空间都保留，没有近似合并。
         auto cellOf=[&](ll value){return (int)min((uint64_t)buckets-1,(uint64_t)(value-lo)>>shift);};
         vector<int> begin(buckets+1);
         size_t next=0;
@@ -1572,14 +1757,22 @@ struct Solver {
     // Q=D*c+A*s+H*t，L=sum(min Q)-A*capacity-H*budget。
     // 若 Q-min Q>D*UB-L 就可删除；严格大于才删，保留同代价的决胜方案。
     // 每组先减去各项最小值，减少量级。浮点只用来选整数系数，删除条件全部用整数。
+    // 仅在 found=true、已有可行上界时执行；价格来自之前的启发式，但删除判据用整数。
+    // 把价格转成有理数，检查运算范围，再删除不可能属于 cost<=best.cost 可行解的候选。
+    // 成功删项后重映射 best.x、清空旧 near、重建 prices，防止候选压缩导致下标失效。
+    // 返回 true 表示确实应用了删项；false 也可能是没必要、时间不足或整数范围不足。
+    // 所有检查完成前不修改候选，当前最好答案和所有同代价潜在决胜解都必须保留。
     bool pruneByPrice(Clock::time_point end) {
         if(!found)return false;
         size_t m=0;for(const auto& item:obj)m+=item.opt.size();
         if(end-Clock::now()<chrono::milliseconds(80+m/2000))return false;
         auto start=Clock::now();
+        // 统一累计本次剪枝耗时并原样返回 changed，覆盖中途跳过和成功两种退出。
         auto done=[&](bool changed){priceCutMs+=chrono::duration<double,milli>(Clock::now()-start).count();return changed;};
         const i128 limit=i128(1)<<120;
+        // 安全累加非负量：只有 x+y 不超过预设 limit 时才写回，失败不进行危险加法。
         auto add=[&](i128& x,i128 y){if(y<0 || y>limit-x)return false;x+=y;return true;};
+        // 仅判断非负乘积是否在 limit 内，不实际乘法；先处理 x=0，避免除零和乘法溢出。
         auto mul=[&](i128 x,i128 y){return !x || y<=limit/x;};
         struct Base { i128 c,s,t,low; };
         vector<Base> base(n);
@@ -1647,6 +1840,9 @@ struct Solver {
     }
 
     // 调度前检查替代搜索是否真的能执行；只有局部修复可用时，不抢占模搜索预算。
+    // 只读地判断候选试探是否真的能运行，供预算调度和 shortlist 共用。
+    // ids 应是全部可调整对象下标；检查最少二选一的组合数、联合资源余量/跨度和剩余时间。
+    // true 只表示值得且能够进入试探，不保证有可行解；false 时不应为它抢走模搜索预算。
     bool canShortlist(const vector<int>& ids,Clock::time_point end) const {
         const size_t halfLimit=size_t(1)<<(useSmallShortlist?25:27);
         if(!useShortlist||found||!tightS||!tightT||ids.empty())return false;
@@ -1656,6 +1852,7 @@ struct Solver {
             v*=2;
         }
         i128 low=0,range=0;
+        // 沿已选紧方向计算候选的真实加权资源；组内排序等价于按相对最小值的额外占用排序。
         auto value=[&](const Option&o){return tightS*o.s+tightT*o.t;};
         for(const auto& item:obj){i128 lo=value(item.opt[0]),hi=lo;
             for(const auto&o:item.opt){lo=min(lo,value(o));hi=max(hi,value(o));}
@@ -1669,9 +1866,15 @@ struct Solver {
 
     // 联合资源余量很紧时，先在少量低额外占用候选中试探；失败后恢复完整候选。
     // 只用于完整候选集已超出流式搜索范围的实例，不把子空间搜完当作无解证明。
+    // 在暂时缩小的候选集里试探：每组取低额外占用的两项，再按差值补少量第三项。
+    // 进入前先用 canShortlist 判适用性；暂存完整 opt，组外固定对象不参与限制。
+    // 返回 true 表示子空间命中并已还原 start/best 的原候选下标；否则只表示试探未命中。
+    // 无论成败都恢复完整候选，且恢复 streamComplete，不能把子空间无解当作全局无解。
+    // prices 和 near 仍对应原候选顺序，恢复前不拿它们做价格扫描或再次修复。
     bool shortlist(Solution& start,const vector<int>& ids,Clock::time_point end) {
         const size_t halfLimit=size_t(1)<<(useSmallShortlist?25:27);
         if(!canShortlist(ids,end))return false;
+        // 沿已选紧方向计算候选的真实加权资源；组内排序等价于按相对最小值的额外占用排序。
         auto value=[&](const Option&o){return tightS*o.s+tightT*o.t;};
         auto begin=Clock::now();++shortTried;
         vector<vector<int>> order(ids.size());
@@ -1680,6 +1883,7 @@ struct Solver {
         for(int p=0;p<(int)ids.size();++p){
             int i=ids[p];full[p]=move(obj[i].opt);
             auto& rank=order[p];rank.resize(full[p].size());iota(rank.begin(),rank.end(),0);
+            // rank 保存完整候选中的下标：先选低加权资源，再按真实目标完整决胜。
             sort(rank.begin(),rank.end(),[&](int x,int y){
                 i128 a=value(full[p][x]),b=value(full[p][y]);
                 return a!=b?a<b:lessOption(full[p][x],full[p][y]);
@@ -1709,6 +1913,9 @@ struct Solver {
 
     // 规模过大时重新选一组更少的对象，保持收益、互补资源的选组比例。
     // 不能排序后按编号删末尾，否则会破坏之前的评分结果。
+    // 按评分选精确重选的核心；若组内两半组合数超 limit，就减小数量后重新选组。
+    // 每次重选都保留收益与互补资源的名额，再按输入位置排序，不按编号截掉末尾对象。
+    // 返回首个符合组合数限制的非空组；没有可用组时返回空向量，不修改答案。
     vector<int> coreGroup(const Solution& a,const Pools& pool,const vector<int>& ids,
                           int count,int round,size_t limit) const {
         for(;count>0;--count){
@@ -1721,6 +1928,11 @@ struct Solver {
 
     // 缩核后替换数较少时，全量检查不同对象的双点交换，不再依赖小候选池。
     // 超过工作量上限就跳过；即使到时没扫完，也可接受已经验算通过的改进。
+    // 对当前 best 枚举不同对象的双点替换，只接受严格降代价且双预算仍可行的组合。
+    // ids 为当前可调整对象；替换数 K 超过 6000 直接跳过，否则最多检查 50ms。
+    // 所有差值都相对同一份旧 best 计算，扫描中不逐对修改答案，结束后只应用最好的一对。
+    // 同代价配对按 s/t/d/编号完整决胜；通过 evaluate/feasible 复核后才 save。
+    // 到时中断也可使用已经找到的改善，不能据此声称扫完或全局最优；耗时 O(K²)。
     void improvePair(const vector<int>& ids,Clock::time_point end) {
         if(!found || Clock::now()>=end)return;
         size_t count=0;for(int i:ids)count+=obj[i].opt.size()-1;
@@ -1769,11 +1981,17 @@ struct Solver {
 
     // 所有未证明最优的可行解都从这里收尾，而不是各分支找到解就直接退出。
     // 每次替换都保留当前最好答案；两次不同选组均无改善时停止，不必用满时限。
+    // 统一优化已找到的可行解，共用最多 700ms，且受整例和多例分配的优化截止约束。
+    // 先做单点改进、适用的补充搜索和小核心重选，再安全缩核，最后尝试全量双点收尾。
+    // ids 传值，是为了删项后重建可调整对象列表而不影响外层；全程保留最好可行答案。
+    // 只有覆盖全部剩余选择且完整求完时才标记 smallComplete，不把局部最优当全局最优。
     void polish(vector<int> ids,Clock::time_point end) {
         auto start=Clock::now();
         end=min({end-chrono::milliseconds(120),polishDeadline,start+chrono::milliseconds(700)});
         if(!found || ids.empty() || end-start<chrono::milliseconds(40))return;
         auto finish=end;
+        // 只有 K 在双点检查范围内且还有时间，才从当前优化截止中预留一小段收尾预算。
+        // 返回是否已预留；缩核前 K 过大时不扣时间，缩核成功后可以再检查一次。
         auto reservePair=[&](){
             if(!usePair)return false;
             size_t count=0;for(int i:ids){count+=obj[i].opt.size()-1;if(count>6000)return false;}
@@ -1840,6 +2058,11 @@ struct Solver {
         polishMs=chrono::duration<double,milli>(Clock::now()-start).count();
     }
 
+    // 本例总调度入口：安全预处理/直接最优判断、组合数允许的精确搜索、便宜起点，
+    // 再按适用条件调度流式搜索、模筛选、候选试探、局部核心和随机查询。
+    // 没有全局替代策略时保留模搜索预算；有可行解后统一交给 polish，并重新求和。
+    // 返回 true 表示已经找到并通过整数预算检查的答案，不表示一定最优。
+    // 返回 false 可能是必要条件证实不可能，也可能仅仅是启发式未找到；对外不能一概称无解。
     bool solve() {
         auto end=deadline;
         simplify();
@@ -1933,6 +2156,10 @@ struct Solver {
         return false;
     }
 
+    // 建立三种简单起点，运行资源价格迭代，再修复 near 中接近可行的组合。
+    // exactNext=true 表示后面已有常规全量流式搜索：尚未可行时先跳过昂贵近似 DP，
+    // 让全局配对尽早开始；已有可行解时仍可用 largeSearch 做联合改进。
+    // 所有好结果经 save 保留；返回是否已有可行解，不代表后续搜索不再有改进空间。
     bool solveBase(bool exactNext=false) {
         Solution a = choose(1);
         save(a);
@@ -1986,6 +2213,10 @@ struct Solver {
     }
 };
 
+// 程序入口：解析开关，读取用例数，为每例创建独立 Solver 并分配共享总时间。
+// read/solve 失败时向 stderr 说明原因并返回非零，不输出该例超预算的伪答案。
+// 成功时从实际候选再汇总，用原对象编号和方案编号缓冲输出；统计只写 stderr。
+// 默认每例搜索软截止 1800ms，多例共享 18500ms；--search-ms 0 取消这两层截止。
 int main(int argc, char** argv) {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
