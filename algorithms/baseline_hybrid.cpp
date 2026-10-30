@@ -1967,17 +1967,17 @@ struct Solver {
         return {};
     }
 
-    // 缩核后替换数较少时，全量检查不同对象的双点交换，不再依赖小候选池。
-    // 超过工作量上限就跳过；即使到时没扫完，也可接受已经验算通过的改进。
-    // 对当前 best 枚举不同对象的双点替换，只接受严格降代价且双预算仍可行的组合。
-    // ids 为当前可调整对象；替换数 K 超过 6000 直接跳过，否则最多检查 50ms。
+    // 用离线二维前缀查询搜索不同对象的双点交换，不依赖小候选池。
+    // 对当前 best 搜索不同对象的双点替换，只接受严格降代价且双预算仍可行的组合。
+    // K 为替换总数；排序 O(K log K)，扫描最多使用本次剩余的 50ms。
     // 所有差值都相对同一份旧 best 计算，扫描中不逐对修改答案，结束后只应用最好的一对。
     // 同代价配对按 s/t/d/编号完整决胜；通过 evaluate/feasible 复核后才 save。
-    // 到时中断也可使用已经找到的改善，不能据此声称扫完或全局最优；耗时 O(K²)。
+    // 每个树状数组节点保留不同对象的前两名，排除同对象配对；空间 O(K)。
+    // 到时中断可使用已找到的改善；排序不能中断，不保证严格毫秒截止。
     void improvePair(const vector<int>& ids,Clock::time_point end) {
         if(!found || Clock::now()>=end)return;
         size_t count=0;for(int i:ids)count+=obj[i].opt.size()-1;
-        if(count<2 || count>6000)return;
+        if(count<2)return;
         auto begin=Clock::now();end=min(end,begin+chrono::milliseconds(50));
         struct Move {int i,j;i128 s,t,c,d;};
         vector<Move> moves;moves.reserve(count);
@@ -1989,16 +1989,14 @@ struct Solver {
             }
         }
         int pa=-1,pb=-1;i128 dc=0,ds=0,dt=0,dd=0;
-        bool stopped=false;
-        for(int a=0;a<(int)moves.size() && !stopped;++a)for(int b=a+1;b<(int)moves.size();++b){
-            if((++pairChecks&8191)==0 && Clock::now()>=end){stopped=true;break;}
+        auto consider=[&](int a,int b){
             const auto&x=moves[a];const auto&y=moves[b];
-            if(x.i==y.i)continue;
-            i128 c=x.c+y.c;if(c>=0 || c>dc)continue;
+            if(x.i==y.i)return;
+            i128 c=x.c+y.c;if(c>=0 || c>dc)return;
             i128 s=x.s+y.s,t=x.t+y.t,d=x.d+y.d;
-            if(best.s+s>capacity || best.t+t>budget)continue;
+            if(best.s+s>capacity || best.t+t>budget)return;
             auto value=make_tuple(c,s,t,d),old=make_tuple(dc,ds,dt,dd);
-            if(pa>=0 && value>old)continue;
+            if(pa>=0 && value>old)return;
             if(pa>=0 && value==old){
                 // 两个组合只可能在这四个位置不同，不必复制整条答案作字典序比较。
                 array<int,4> pos={x.i,y.i,moves[pa].i,moves[pb].i};sort(pos.begin(),pos.end());
@@ -2008,9 +2006,62 @@ struct Solver {
                     int v=i==moves[pa].i?moves[pa].j:i==moves[pb].i?moves[pb].j:best.x[i];
                     if(obj[i].opt[u].id!=obj[i].opt[v].id){win=obj[i].opt[u].id<obj[i].opt[v].id;break;}
                 }
-                if(!win)continue;
+                if(!win)return;
             }
             pa=a;pb=b;dc=c;ds=s;dt=t;dd=d;
+        };
+        // 相同数值时比较单次替换后的完整编号序列。固定查询替换后，
+        // 这个次序仍成立，因此节点只需保留不同对象的前两名。
+        auto lessMove=[&](int a,int b){
+            if(b<0)return true;
+            const auto& x=moves[a];const auto& y=moves[b];
+            auto vx=make_tuple(x.c,x.s,x.t,x.d),vy=make_tuple(y.c,y.s,y.t,y.d);
+            if(vx!=vy)return vx<vy;
+            if(x.i==y.i)return obj[x.i].opt[x.j].id<obj[y.i].opt[y.j].id;
+            int i=min(x.i,y.i);
+            ll u=obj[i].opt[i==x.i?x.j:best.x[i]].id;
+            ll v=obj[i].opt[i==y.i?y.j:best.x[i]].id;
+            return u<v;
+        };
+        struct Top { int a=-1,b=-1; };
+        auto insert=[&](Top& top,int v){
+            if(top.a>=0 && moves[top.a].i==moves[v].i){
+                if(lessMove(v,top.a))top.a=v;
+            }else if(top.b>=0 && moves[top.b].i==moves[v].i){
+                if(lessMove(v,top.b))top.b=v;
+            }else if(top.a<0 || lessMove(v,top.a)){top.b=top.a;top.a=v;}
+            else if(top.b<0 || lessMove(v,top.b))top.b=v;
+            if(top.b>=0 && lessMove(top.b,top.a))swap(top.a,top.b);
+        };
+        vector<int> order(moves.size());iota(order.begin(),order.end(),0);
+        sort(order.begin(),order.end(),[&](int a,int b){return moves[a].s<moves[b].s;});
+        vector<i128> times;times.reserve(count);
+        for(const auto& m:moves)times.push_back(m.t);
+        sort(times.begin(),times.end());times.erase(unique(times.begin(),times.end()),times.end());
+        vector<Top> bit(times.size()+1);
+        i128 rs=capacity-best.s,rt=budget-best.t;
+        size_t pos=0;
+        // 空间阈值 rs-ds 随倒序查询单调增大；负差值同样适用。
+        for(auto it=order.rbegin();it!=order.rend();++it){
+            if(Clock::now()>=end)break;
+            int a=*it;
+            while(pos<order.size() && moves[order[pos]].s<=rs-moves[a].s){
+                int b=order[pos++];
+                size_t p=lower_bound(times.begin(),times.end(),moves[b].t)-times.begin()+1;
+                for(;p<bit.size();p+=p&-p)insert(bit[p],b);
+                if((pos&1023)==0 && Clock::now()>=end)break;
+            }
+            if(Clock::now()>=end)break;
+            Top top;
+            size_t p=upper_bound(times.begin(),times.end(),rt-moves[a].t)-times.begin();
+            for(;p;p-=p&-p){
+                if(bit[p].a>=0)insert(top,bit[p].a);
+                if(bit[p].b>=0)insert(top,bit[p].b);
+            }
+            ++pairChecks;
+            int b=top.a;
+            if(b>=0 && moves[b].i==moves[a].i)b=top.b;
+            if(b>=0)consider(a,b);
         }
         if(pa>=0){
             auto x=best.x;x[moves[pa].i]=moves[pa].j;x[moves[pb].i]=moves[pb].j;
@@ -2031,11 +2082,11 @@ struct Solver {
         end=min({end-chrono::milliseconds(120),polishDeadline,start+chrono::milliseconds(700)});
         if(!found || ids.empty() || end-start<chrono::milliseconds(40))return;
         auto finish=end;
-        // 只有 K 在双点检查范围内且还有时间，才从当前优化截止中预留一小段收尾预算。
-        // 返回是否已预留；缩核前 K 过大时不扣时间，缩核成功后可以再检查一次。
+        // 有至少两项替换且还有时间时，为全量双点查询预留一小段收尾预算。
+        // 返回是否已预留；缩核后可以再次检查。
         auto reservePair=[&](){
             if(!usePair)return false;
-            size_t count=0;for(int i:ids){count+=obj[i].opt.size()-1;if(count>6000)return false;}
+            size_t count=0;for(int i:ids)count+=obj[i].opt.size()-1;
             if(count<2)return false;
             auto left=chrono::duration_cast<chrono::milliseconds>(end-Clock::now()).count();
             if(left<10)return false;

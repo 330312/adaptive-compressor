@@ -1,5 +1,7 @@
 # 题目 15：当前算法与代码仓库报告
 
+更新说明：双点收尾已改为 `O(K log K)` 的离线查询并移除 6000 个替换上限。本文以下平方复杂度、规模限制及历史实验结果保留为原版本记录；新版实现与本轮验证见 [算法说明](algorithms/baseline_hybrid.md#离线双点查询验证)。
+
 报告日期：2026 年 10 月 30 日。算法快照：[`a27a42c`](https://github.com/330312/adaptive-compressor/commit/a27a42c)。
 
 仓库：[adaptive-compressor](https://github.com/330312/adaptive-compressor)。主程序：[baseline_hybrid.cpp](algorithms/baseline_hybrid.cpp)。

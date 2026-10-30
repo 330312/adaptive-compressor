@@ -56,3 +56,6 @@ node generators/stress.mjs ./solver.exe --family final-validation
 `--no-pair`、`--no-simple-cuts`、`--no-schedule` 分别关闭默认三项新增方法。`--low-hash`、`--small-shortlist` 开启实验功能；`--search-ms 0` 取消整例搜索截止，适合离线分析。不能把全部开启视为最优配置，未知数据上的收益仍需独立验证。
 
 模搜索根据整数下界证明的资源区间触发，覆盖精确平衡、扰动、余量、比例变化及固定对象等情况。普通数据继续使用价格与近似搜索，详见算法说明中的泛化测试。
+
+
+双点收尾现使用离线扫描和树状数组，复杂度为 `O(K log K)`，不再受 6000 个替换上限限制。新增随机枚举对照测试及万级对象基准，见 [算法说明](algorithms/baseline_hybrid.md#离线双点查询验证)。历史报告中的平方复杂度及规模上限描述对应修改前版本。
