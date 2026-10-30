@@ -1,0 +1,32 @@
+{
+  "version": 9,
+  "tested_commit": "48543e77dc4384246bf065291616039768fda905",
+  "core_sha256": "1ec52a39fc4208c3d417972ddd51768f2f6a0ee39778548f218c5780a3ea4cd8",
+  "numbered_source_and_submission_match": true,
+  "archive_versions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "archive_files_verified": 117,
+  "archive_layout": "code and reports only",
+  "checks": {
+    "generated_scheduling_states": 12,
+    "feasibility_and_non_worsening": true,
+    "expired_disabled_proven_optimal_calls_unchanged": true,
+    "temporary_deadline_restored": true,
+    "raised_node_budget_interruption_not_cached": true,
+    "core_cache_exhaustive": 800,
+    "fallback_interface_exhaustive": 400,
+    "synthetic_n10000": {
+      "ms": 1423.93,
+      "fallback_cost": 44662972,
+      "result_cost": 40835486
+    }
+  }
+}
