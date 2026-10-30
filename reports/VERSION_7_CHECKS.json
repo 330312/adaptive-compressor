@@ -1,0 +1,258 @@
+{
+  "version": 7,
+  "complete": true,
+  "source_commit": "58d2df722ff9c1957398ce527aada32c22242f28",
+  "source_note": "Independent tests compiled before the commit; normalized source SHA256 matches this committed algorithm.",
+  "core_source": "algorithms/baseline_hybrid.cpp",
+  "core_sha256": "6a8498e4af8e46c23c6f1b42b6c675db342b0d366652f3ebcb6b371d12bd1061",
+  "compiler": "g++ (Rev5, Built by MSYS2 project) 16.1.0",
+  "method": "Independent generated property tests only. No public inputs, answers, or metadata read. Compiles and executions are serial.",
+  "checks": [
+    {
+      "name": "core_bounds_cache",
+      "source": "tests/core_bounds_cache.cpp",
+      "source_sha256": "26b07073be05acb05e29fe35b69f93645a87cb47a912168f6dec82a97c1b06e1",
+      "binary": "generated/version-7/unit-core_bounds_cache.exe",
+      "compile": {
+        "command": "g++",
+        "args": [
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "tests/core_bounds_cache.cpp",
+          "-o",
+          "generated/version-7/unit-core_bounds_cache.exe"
+        ],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 3986.116,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "command": "generated/version-7/unit-core_bounds_cache.exe",
+        "args": [],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 321.294,
+        "stdout": "",
+        "stderr": "800 random local cores match exhaustive complete-tie optima\r\nCache reuse, invalidation, interrupted-search and completion checks passed\r\nSingle-direction nodes=28386, multiple-direction nodes=28094; fewer/equal/more=33/767/0\r\n"
+      }
+    },
+    {
+      "name": "residue_bounds",
+      "source": "tests/residue_bounds.cpp",
+      "source_sha256": "bb77211922b39fb26b25ff92d424d95b79d4bd53250ff3441bcb133b9ac42cb0",
+      "binary": "generated/version-7/unit-residue_bounds.exe",
+      "compile": {
+        "command": "g++",
+        "args": [
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "tests/residue_bounds.cpp",
+          "-o",
+          "generated/version-7/unit-residue_bounds.exe"
+        ],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 8687.078,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "command": "generated/version-7/unit-residue_bounds.exe",
+        "args": [],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 454.372,
+        "stdout": "",
+        "stderr": "1200 residue safety/full-solver comparisons passed (200 varied congruence families)\r\n"
+      }
+    },
+    {
+      "name": "pair_exchange",
+      "source": "tests/pair_exchange.cpp",
+      "source_sha256": "2ee98ac6e3fc808c4ef244e34c06949655c6b924d1c014750eccfb548561ffe5",
+      "binary": "generated/version-7/unit-pair_exchange.exe",
+      "compile": {
+        "command": "g++",
+        "args": [
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "tests/pair_exchange.cpp",
+          "-o",
+          "generated/version-7/unit-pair_exchange.exe"
+        ],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 8240.821,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "command": "generated/version-7/unit-pair_exchange.exe",
+        "args": [],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 799.32,
+        "stdout": "",
+        "stderr": "10000 randomized exhaustive comparisons passed\r\n300 repeated-pair exhaustive comparisons and expired-budget checks passed\r\n10000 objects / 90000 moves: 13.6562ms, queries=90000\r\n"
+      }
+    },
+    {
+      "name": "incumbent_search",
+      "source": "tests/incumbent_search.cpp",
+      "source_sha256": "9d814afb83801b186ba5cb6af2fbaa46f19720d9e35a15e220b38425496ce8a4",
+      "binary": "generated/version-7/unit-incumbent_search.exe",
+      "compile": {
+        "command": "g++",
+        "args": [
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "tests/incumbent_search.cpp",
+          "-o",
+          "generated/version-7/unit-incumbent_search.exe"
+        ],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 2862.143,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "command": "generated/version-7/unit-incumbent_search.exe",
+        "args": [],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 322.271,
+        "stdout": "",
+        "stderr": "2000 exhaustive safety/core comparisons passed\r\n"
+      }
+    },
+    {
+      "name": "fallback_interface",
+      "source": "tests/fallback_interface.cpp",
+      "source_sha256": "ed82a8ba18e67076e827bf8be5d9d5e4eb4cf7917a18dfc2af226a4caf777b5a",
+      "binary": "generated/version-7/unit-fallback_interface.exe",
+      "compile": {
+        "command": "g++",
+        "args": [
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Icontestant_v1_2_r1/include",
+          "tests/fallback_interface.cpp",
+          "-o",
+          "generated/version-7/unit-fallback_interface.exe"
+        ],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 7737.824,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "command": "generated/version-7/unit-fallback_interface.exe",
+        "args": [],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 950.351,
+        "stdout": "",
+        "stderr": "N=10000 interface: 634.66ms, fallback=44662972, result=40839820\r\n400 exhaustive fallback interface comparisons passed\r\n"
+      }
+    },
+    {
+      "name": "contestant_api",
+      "source": "tests/contestant_api.cpp",
+      "source_sha256": "fe91cfae9c5f0c0c820603d394d1d15179aee441a8c473307bc3e74b947c07bd",
+      "binary": "generated/version-7/unit-contestant_api.exe",
+      "compile": {
+        "command": "g++",
+        "args": [
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Icontestant_v1_2_r1/include",
+          "tests/contestant_api.cpp",
+          "contestant_v1_2_r1/src/strategy.cpp",
+          "-o",
+          "generated/version-7/unit-contestant_api.exe"
+        ],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 8264.639,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "command": "generated/version-7/unit-contestant_api.exe",
+        "args": [],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 266.847,
+        "stdout": "150 API calls match exhaustive optimum and resource totals\r\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "incumbent_exchange",
+      "source": "tests/incumbent_exchange.cpp",
+      "source_sha256": "2e3cf50534a69c53716dd56a3aa637c173eb0b0c5724d207c3d700e8047410ff",
+      "binary": "generated/version-7/unit-incumbent_exchange.exe",
+      "compile": {
+        "command": "g++",
+        "args": [
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "tests/incumbent_exchange.cpp",
+          "-o",
+          "generated/version-7/unit-incumbent_exchange.exe"
+        ],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 2605.101,
+        "stdout": "",
+        "stderr": ""
+      },
+      "run": {
+        "command": "generated/version-7/unit-incumbent_exchange.exe",
+        "args": [],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 288.274,
+        "stdout": "300 independent random neighborhoods: feasible and non-worsening; improved 145\r\n200 varying multi-object exchanges: improved 200/200\r\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "numbered_source": "algorithms/7.cpp",
+  "numbered_source_sha256": "6a8498e4af8e46c23c6f1b42b6c675db342b0d366652f3ebcb6b371d12bd1061",
+  "numbered_source_matches": true,
+  "passed": 7,
+  "total": 7,
+  "core_source_unchanged": true,
+  "source_base_commit": "7974db87983cce3ee294ee035b6f37c10655f028",
+  "snapshot_checks": {
+    "versions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "files": 198,
+    "all_hashes_match": true
+  }
+}
