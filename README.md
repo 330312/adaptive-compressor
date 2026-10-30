@@ -59,3 +59,5 @@ node generators/stress.mjs ./solver.exe --family final-validation
 
 
 双点收尾现使用离线扫描和树状数组，复杂度为 `O(K log K)`，不再受 6000 个替换上限限制。新增随机枚举对照测试及万级对象基准，见 [算法说明](algorithms/baseline_hybrid.md#离线双点查询验证)。历史报告中的平方复杂度及规模上限描述对应修改前版本。
+
+最新官方接口与提交程序测试见 [测试报告](reports/LATEST_TEST_REPORT.md)：52 个公开用例均通过，优化集三轮得分为 12.823640、12.823569、12.805526 / 15；附逐次原始记录与复现脚本。
